@@ -14,6 +14,7 @@ test('injects the native updater and aligns the browser version with the OTA rel
   const inputHtml = [
     '<html><body>',
     "<script>const CURRENT_APP_VERSION = '0.5.0';</script>",
+    '<script>function checkRemoteAppUpdate() {}</script>',
     '<main>App content</main>',
     '</body></html>',
   ].join('\n');
