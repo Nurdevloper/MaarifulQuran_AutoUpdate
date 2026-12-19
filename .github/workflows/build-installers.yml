@@ -1,0 +1,146 @@
+name: Build Initial APK and IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Test OTA injector
+        run: node --test scripts/inject-ota.test.js
+
+      - name: Prepare Capacitor Android app
+        run: |
+          VERSION="1.0.${{ github.run_number }}"
+          node scripts/inject-ota.js web dist_web "$VERSION"
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capgo/capacitor-updater@7
+          npx cap init "Maarif ul Quran" "com.noorstudios.maarif" --web-dir dist_web
+          node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));c.plugins={CapacitorUpdater:{autoUpdate:false}};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));"
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Android APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cd ..
+          cp android/app/build/outputs/apk/debug/app-debug.apk MaarifulQuran-Android.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaarifulQuran-Android-APK
+          path: MaarifulQuran-Android.apk
+          if-no-files-found: error
+
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Test OTA injector
+        run: node --test scripts/inject-ota.test.js
+
+      - name: Prepare Capacitor iOS app
+        run: |
+          VERSION="1.0.${{ github.run_number }}"
+          node scripts/inject-ota.js web dist_web "$VERSION"
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7 @capgo/capacitor-updater@7
+          npx cap init "Maarif ul Quran" "com.noorstudios.maarif" --web-dir dist_web
+          node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));c.plugins={CapacitorUpdater:{autoUpdate:false}};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));"
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Build unsigned iOS IPA
+        run: |
+          if [ -d "ios/App/App.xcworkspace" ]; then
+            xcodebuild -workspace ios/App/App.xcworkspace \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build
+          else
+            xcodebuild -project ios/App/App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build
+          fi
+          mkdir -p ipa_out/Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app ipa_out/Payload/
+          (cd ipa_out && zip -rq ../MaarifulQuran-iOS-unsigned.ipa Payload)
+
+      - name: Upload iOS IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaarifulQuran-iOS-IPA
+          path: MaarifulQuran-iOS-unsigned.ipa
+          if-no-files-found: error
+
+  publish-release:
+    runs-on: ubuntu-latest
+    needs: [build-android, build-ios]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: MaarifulQuran-Android-APK
+          path: release_assets
+
+      - name: Download iOS IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: MaarifulQuran-iOS-IPA
+          path: release_assets
+
+      - name: Publish installer release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view installers >/dev/null 2>&1; then
+            gh release upload installers release_assets/MaarifulQuran-Android.apk release_assets/MaarifulQuran-iOS-unsigned.ipa --clobber
+          else
+            gh release create installers \
+              release_assets/MaarifulQuran-Android.apk \
+              release_assets/MaarifulQuran-iOS-unsigned.ipa \
+              --title "Maariful Quran Initial Installers" \
+              --notes "Android APK and unsigned iOS IPA with OTA updates enabled."
+          fi

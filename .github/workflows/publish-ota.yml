@@ -1,0 +1,55 @@
+name: Publish OTA Update
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'scripts/inject-ota.js'
+      - 'scripts/inject-ota.test.js'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Test OTA injector
+        run: node --test scripts/inject-ota.test.js
+
+      - name: Create versioned OTA bundle
+        run: |
+          set -euo pipefail
+          VERSION="1.0.${{ github.run_number }}"
+          node scripts/inject-ota.js web dist_web "$VERSION"
+          touch dist_web/.nojekyll
+          (cd dist_web && zip -rq ../bundle.zip .)
+          mv bundle.zip dist_web/bundle.zip
+          SHA="$(sha256sum dist_web/bundle.zip | cut -d ' ' -f1)"
+          PUBLISHED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          cat > dist_web/version.json <<EOF
+          {
+            "version": "$VERSION",
+            "url": "https://nurdevloper.github.io/MaarifulQuran_AutoUpdate/bundle.zip",
+            "sha256": "$SHA",
+            "published_at": "$PUBLISHED_AT"
+          }
+          EOF
+          ls -lh dist_web/bundle.zip dist_web/version.json
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist_web
+          force_orphan: true

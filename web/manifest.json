@@ -1,0 +1,10 @@
+{
+  "name": "পবিত্র কোরআনুল করীম — মারিফুল কোরআন",
+  "short_name": "মারিফুল কোরআন",
+  "description": "Maarif-ul-Quran Tafseer Reader (Ultra-HD iOS & Web Edition)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#154632",
+  "orientation": "portrait"
+}
