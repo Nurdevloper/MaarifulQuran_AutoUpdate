@@ -17,7 +17,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-outer: radial-gradient(circle at 50% 20%, #e5ebe6 0%, #d1dbd4 100%);
@@ -1193,6 +1193,203 @@
     body.ios-safe-top #readerView.active ~ #aiOrbBtn {
       bottom: calc(68px + var(--sab));
     }
+    /* ===== V0.6.0 LUXURY READER HEADER & BOTTOM DOCK (ANDROID + iOS UNIFIED) ===== */
+    .reader-v6-header {
+      flex-shrink: 0;
+      background: #f6f2e8;
+      color: var(--accent-primary);
+      padding: calc(10px + var(--sat)) 14px 8px;
+      border-bottom: 1px solid rgba(21, 70, 50, 0.12);
+      z-index: 25;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    body.theme-dark .reader-v6-header {
+      background: #141c18;
+      color: #e8efe9;
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    .reader-v6-subrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+    .reader-v6-dock-wrap {
+      flex-shrink: 0;
+      background: #f6f2e8;
+      padding: 8px 10px calc(10px + var(--sab));
+      border-top: 1px solid rgba(21, 70, 50, 0.08);
+      z-index: 25;
+    }
+    body.theme-dark .reader-v6-dock-wrap {
+      background: #141c18;
+      border-top-color: rgba(255, 255, 255, 0.08);
+    }
+    .reader-v6-dock {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: stretch;
+      background: rgba(232, 241, 234, 0.92);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 4px 2px;
+      box-shadow: 0 2px 10px rgba(16, 48, 34, 0.06);
+    }
+    body.theme-dark .reader-v6-dock {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 2px;
+      border-radius: 13px;
+      color: var(--accent-primary);
+      font-size: 10.5px;
+      font-weight: 600;
+      position: relative;
+      transition: background 0.16s ease, transform 0.12s ease, color 0.16s ease;
+    }
+    body.theme-dark .dock-item {
+      color: #d9e8df;
+    }
+    .dock-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: var(--accent-border);
+    }
+    .dock-item:hover, .dock-item.active {
+      background: rgba(21, 70, 50, 0.13);
+    }
+    body.theme-dark .dock-item.active {
+      background: rgba(253, 230, 138, 0.18);
+      color: #fde68a;
+    }
+    .dock-item:active {
+      transform: scale(0.92);
+    }
+    /* Override old iOS flex-order so Android & iOS share the exact clean V6 dock layout */
+    body.ios-safe-top .reader-view .ios-reader-title-strip {
+      display: none !important;
+    }
+    .reader-view .reader-stage {
+      order: 2 !important;
+      padding-bottom: 0 !important;
+    }
+    .reader-view .highlight-toolbar {
+      order: 3 !important;
+    }
+    .reader-view .quick-search-bar {
+      order: 4 !important;
+    }
+    .reader-view .reader-v6-header {
+      order: 1 !important;
+    }
+    .reader-view .reader-v6-dock-wrap {
+      order: 5 !important;
+    }
+    #readerView.active ~ #aiOrbBtn {
+      bottom: calc(88px + var(--sab)) !important;
+    }
+
+    /* ===== DUAL ISLAMIC (HIJRI) + GREGORIAN DATE CARD ===== */
+    .date-hero-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 13px 16px;
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 10px 28px rgba(16, 48, 34, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .date-hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, var(--accent-soft) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* ===== HAFEZI & TRANSLATED QURAN VIEWS ===== */
+    .quran-sub-view {
+      position: absolute;
+      inset: 0;
+      z-index: 32;
+      background: #f6f2e8;
+      color: #162b22;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(24px);
+      transition: opacity 0.25s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .quran-sub-view.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+    body.theme-dark .quran-sub-view {
+      background: #121916;
+      color: #e8efe9;
+    }
+    .mushaf-frame {
+      border: 2px solid var(--accent-primary);
+      padding: 6px;
+      border-radius: 14px;
+      background: #fbf8f1;
+    }
+    body.theme-dark .mushaf-frame {
+      background: #18211d;
+    }
+    .mushaf-inner {
+      border: 1px solid #c9a44c;
+      border-radius: 9px;
+      padding: 20px 16px;
+    }
+    .arabic-mushaf {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      text-align: center;
+      line-height: 2.35;
+      font-size: 25px;
+      color: #112b20;
+    }
+    body.theme-dark .arabic-mushaf {
+      color: #f4efe3;
+    }
+    .ayah-num-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1.5px solid #154632;
+      color: #154632;
+      margin: 0 5px;
+      vertical-align: middle;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+    body.theme-dark .ayah-num-circle {
+      border-color: #fde68a;
+      color: #fde68a;
+    }
   </style>
 </head>
 <body>
@@ -1240,17 +1437,7 @@
             <button id="homeBtnMenu" type="button" aria-label="মেনু" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm active:scale-90 transition">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
-            <div class="flex items-center gap-1">
-              <button id="homeBtnThemeTop" type="button" aria-label="থিম ও রঙ" title="থিম ও রঙ" class="p-2 rounded-xl hover:bg-white/15 active:scale-90 transition">
-                <i data-lucide="palette" class="w-5 h-5"></i>
-              </button>
-              <button id="homeBtnBookmarksTop" type="button" aria-label="বুকমার্ক" title="বুকমার্ক" class="p-2 rounded-xl hover:bg-white/15 active:scale-90 transition">
-                <i data-lucide="bookmark" class="w-5 h-5"></i>
-              </button>
-              <button id="homeBtnSettingsTop" type="button" aria-label="সেটিংস" title="সেটিংস" class="p-2 rounded-xl hover:bg-white/15 active:scale-90 transition">
-                <i data-lucide="settings" class="w-5 h-5"></i>
-              </button>
-            </div>
+
           </div>
 
           <!-- Center-Aligned Greeting in Clean Left Space -->
@@ -1277,18 +1464,28 @@
           </div>
         </div>
 
-                <!-- Floating Search Pill -->
+                <!-- Dual Islamic (Hijri) & Gregorian Date Card -->
         <div class="search-float-wrap">
-          <form id="homeSearchForm" class="flex items-center rounded-2xl shadow-lg px-3.5 py-2.5 gap-2.5 border" style="background: var(--bg-card); border-color: var(--accent-border);">
-            <svg class="w-5 h-5 flex-shrink-0 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="7.5" fill="var(--accent-soft)"/>
-              <path d="m20 20-3.8-3.8"/>
-            </svg>
-            <input id="homeSearchInput" type="text" placeholder="পৃষ্ঠা নম্বর বা বিষয় খুঁজুন..." class="flex-1 bg-transparent text-[13.5px] focus:outline-none" style="color: var(--text-main);" />
-            <button type="submit" class="px-3.5 py-1.5 rounded-xl accent-bg text-white text-[12px] font-semibold hover:opacity-90 active:scale-95 transition">খুঁজুন</button>
-          </form>
-          <!-- Live Search Dropdown Results -->
-          <div id="homeSearchResults" class="hidden mt-1.5 rounded-2xl shadow-xl border max-h-56 overflow-y-auto p-1.5 space-y-1" style="background: var(--bg-card); border-color: var(--accent-border);"></div>
+          <div class="date-hero-card">
+            <div class="relative z-10 flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
+                <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div id="hijriDateText" class="text-[15.5px] font-bold accent-text leading-tight truncate">আরবি তারিখ...</div>
+                <div id="todayWeekdayText" class="text-[11.5px] font-medium mt-0.5 truncate" style="color: var(--text-sub);">আজকের দিন</div>
+              </div>
+            </div>
+            <div class="relative z-10 text-right flex-shrink-0 pl-3 border-l accent-border">
+              <div id="engDateDay" class="text-[18px] font-bold leading-none" style="color: var(--text-main);">--</div>
+              <div id="engDateMonthYear" class="text-[10.5px] font-semibold mt-1" style="color: var(--text-sub);">--- ----</div>
+            </div>
+          </div>
+          <!-- Hidden anchor kept solely so Quick Action Search doesn't crash -->
+          <div id="homeSearchResults" class="hidden"></div>
+          <input id="homeSearchInput" type="hidden" />
         </div>
 
         <!-- Main Content Area -->
@@ -1329,7 +1526,35 @@
             </button>
           </div>
 
-          <!-- Bookmarks, Highlights, Notes Grid -->
+          <!-- Two New Quran Modes: Hafezi Quran & Translated Quran with Audio Preview -->
+          <div class="grid grid-cols-2 gap-3">
+            <button id="cardHafeziQuran" type="button" class="home-card p-3.5 flex items-center gap-3 text-left">
+              <div class="w-11 h-11 rounded-2xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
+                <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                  <path d="M12 6v6M9 9h6" stroke-opacity="0.7"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div id="hafeziCardTitle" class="text-[13.5px] font-bold leading-tight">হাফেজি কোরআন</div>
+                <div id="hafeziCardSub" class="text-[11px] mt-0.5 truncate" style="color: var(--text-sub);">পরিষ্কার তেলাওয়াত</div>
+              </div>
+            </button>
+
+            <button id="cardTranslatedQuran" type="button" class="home-card p-3.5 flex items-center gap-3 text-left">
+              <div class="w-11 h-11 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
+                <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 0 1 6.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div id="transCardTitle" class="text-[13.5px] font-bold leading-tight">সহজ অনুবাদ কোরআন</div>
+                <div id="transCardSub" class="text-[11px] mt-0.5 truncate" style="color: var(--text-sub);">অর্থ ও অডিও তেলাওয়াত</div>
+              </div>
+            </button>
+          </div>
+
+                    <!-- Bookmarks, Highlights, Notes Grid -->
           <div class="grid grid-cols-3 gap-2.5">
             <button id="cardBookmarks" type="button" class="home-card py-3.5 px-2 flex flex-col items-center justify-center gap-2 text-center hover:border-amber-500/40">
               <div class="relative w-10 h-10 rounded-xl accent-soft-bg flex items-center justify-center">
@@ -1365,27 +1590,6 @@
               </div>
               <span class="text-[12.5px] font-semibold">নোটস</span>
             </button>
-          </div>
-
-          <!-- Continue Reading Card -->
-          <div id="cardContinueReading" class="home-card p-3.5 flex items-center gap-3.5 cursor-pointer">
-            <div class="w-12 h-16 rounded-xl flex items-center justify-center flex-shrink-0 text-amber-200 shadow-sm border border-amber-300/35" style="background: var(--hero-grad);">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
-                <path d="M12 6.5a3 3 0 0 0-2.5 2.8c0 1.7 1.3 3 3 3 .5 0 1-.1 1.4-.4A2.5 2.5 0 0 1 12 6.5Z" fill="rgba(253,230,138,0.3)"/>
-              </svg>
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="text-[11px] font-semibold uppercase tracking-wide" style="color: var(--text-sub);">পড়া চালিয়ে যান</div>
-              <div id="continueTitle" class="text-[15px] font-bold truncate mt-0.5">সূরা আল-ফাতিহা</div>
-              <div id="continueMeta" class="text-[11.5px] mt-0.5" style="color: var(--text-sub);">পৃষ্ঠা ১ / ২৪</div>
-              <div class="w-full h-1.5 rounded-full mt-2 overflow-hidden" style="background: var(--accent-soft);">
-                <div id="continueProgress" class="h-full rounded-full accent-bg transition-all duration-300" style="width: 4%"></div>
-              </div>
-            </div>
-            <div class="w-9 h-9 rounded-full accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
-              <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
-            </div>
           </div>
 
           <!-- Quick Actions Card (4 Distinct, Individually Hoverable & Pressable Tiles) -->
@@ -1442,55 +1646,66 @@
           <!-- Home-Only Live Update Test Note (zero interference with Reader/Settings/AI) -->
           <div id="homeLiveTestNote" class="rounded-2xl px-3.5 py-2.5 text-center text-[11.5px] font-semibold border flex items-center justify-center gap-2" style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-primary);">
             <span style="width:7px;height:7px;border-radius:999px;background:var(--accent-primary);display:inline-block;flex-shrink:0;"></span>
-            <span id="homeLiveTestNoteText">নতুন আপডেট চলছে — আপনি কি আমার লেখাটা দেখতে পাচ্ছেন?</span>
+            <span id="homeLiveTestNoteText">নতুন আপডেট চলছে। কোনো ভুল ধরা পড়লে কর্তৃপক্ষকে অবশ্যই জানাবেন।</span>
           </div>
         </div>
       </div>
 
       <!-- ==================== FULL-SCREEN READER VIEW ==================== -->
       <div id="readerView" class="reader-view">
-        <!-- iOS-Only Safe-Area Minimal Title Strip (keeps controls at the bottom for easy thumb reach) -->
-        <div id="iosReaderTitleStrip" class="ios-reader-title-strip">
-          <span class="font-bold text-[13.5px] tracking-tight">মারিফুল কোরআন</span>
-          <span id="iosTopSubtitle" class="text-[11px] text-amber-200/90 truncate ml-2">সূরা আল-ফাতিহা • পৃষ্ঠা ১ / ২৪</span>
-        </div>
-        <header class="top-bar">
-          <div class="flex items-center gap-1 min-w-0">
-            <button id="btnBackHome" type="button" aria-label="হোমে ফিরুন" class="p-2 rounded-xl hover:bg-white/10 active:bg-white/20 transition">
-              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        <!-- V6 Soft Ivory Top Header (matching reference UI) -->
+        <header class="reader-v6-header">
+          <div class="flex items-center justify-between">
+            <button id="btnBackHome" type="button" aria-label="হোমে ফিরুন" class="p-1.5 -ml-1.5 rounded-xl hover:bg-black/5 active:scale-90 transition">
+              <i data-lucide="arrow-left" class="w-5.5 h-5.5"></i>
             </button>
-            <button id="btnOpenDrawer" type="button" aria-label="সূচিপত্র" class="p-2 rounded-xl hover:bg-white/10 active:bg-white/20 transition">
-              <i data-lucide="menu" class="w-4.5 h-4.5"></i>
-            </button>
-            <div class="min-w-0 leading-tight ml-0.5">
-              <h2 class="text-[14.5px] font-bold tracking-tight truncate">মারিফুল কোরআন</h2>
-              <p id="topSubtitle" class="text-[10.5px] text-amber-200/90 truncate">সূরা আল-ফাতিহা • পৃষ্ঠা ১ / ২৪</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-0.5 flex-shrink-0">
-            <button id="btnToggleBookmark" type="button" title="বুকমার্ক করুন" class="p-2 rounded-xl hover:bg-white/10 transition">
-              <i data-lucide="bookmark" class="w-4.5 h-4.5"></i>
-            </button>
-            <button id="btnToggleHighlight" type="button" title="হাইলাইট মোড" class="p-2 rounded-xl hover:bg-white/10 transition">
-              <i data-lucide="highlighter" class="w-4.5 h-4.5"></i>
-            </button>
-            <button id="btnOpenPageNote" type="button" title="এই পৃষ্ঠায় নোট" class="px-2 py-1.5 rounded-xl hover:bg-white/10 transition flex items-center gap-1">
-              <span id="noteBtnIconWrap" class="flex items-center justify-center">
-                <i data-lucide="notebook-pen" class="w-4.5 h-4.5"></i>
-              </span>
-              <span id="noteBtnBadge" class="hidden text-[10.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-400 text-[#1a1204]">নোট</span>
-            </button>
-            <button id="btnToggleSearch" type="button" title="পৃষ্ঠা খুঁজুন" class="p-2 rounded-xl hover:bg-white/10 transition">
-              <i data-lucide="search" class="w-4.5 h-4.5"></i>
-            </button>
-            <button id="btnOpenSettings" type="button" title="সেটিংস" class="p-2 rounded-xl hover:bg-white/10 transition">
-              <i data-lucide="sliders-horizontal" class="w-4.5 h-4.5"></i>
+            <h2 id="readerV6Title" class="text-[19px] font-bold tracking-tight" style="font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;">মারিফুল কোরআন</h2>
+            <button id="btnReaderMore" type="button" aria-label="অপশন" class="p-1.5 -mr-1.5 rounded-xl hover:bg-black/5 active:scale-90 transition">
+              <i data-lucide="more-vertical" class="w-5 h-5"></i>
             </button>
           </div>
+          <div class="reader-v6-subrow">
+            <span id="topSurahName" class="truncate">সূরা আল-ফাতিহা</span>
+            <span id="topPageCount" class="flex-shrink-0 font-semibold">পৃষ্ঠা ১ / ২৪</span>
+          </div>
+          <!-- Hidden legacy IDs kept synced safely -->
+          <span id="topSubtitle" class="hidden"></span>
+          <span id="iosTopSubtitle" class="hidden"></span>
+          <span id="noteBtnIconWrap" class="hidden"></span>
         </header>
 
-        <!-- Direct Page Search Bar -->
+        <!-- V6 Soft-Sage Bottom Action Dock (Unified for Android & iOS!) -->
+        <nav class="reader-v6-dock-wrap" aria-label="রিডার মেনু">
+          <div class="reader-v6-dock">
+            <button id="btnOpenDrawer" type="button" class="dock-item">
+              <i data-lucide="list" class="w-4.5 h-4.5"></i>
+              <span>সূচিপত্র</span>
+            </button>
+            <button id="btnToggleBookmark" type="button" class="dock-item">
+              <i data-lucide="bookmark" class="w-4.5 h-4.5"></i>
+              <span>বুকমার্ক</span>
+            </button>
+            <button id="btnToggleHighlight" type="button" class="dock-item">
+              <i data-lucide="highlighter" class="w-4.5 h-4.5"></i>
+              <span>হাইলাইট</span>
+            </button>
+            <button id="btnOpenPageNote" type="button" class="dock-item">
+              <i data-lucide="file-pen-line" class="w-4.5 h-4.5"></i>
+              <span>নোট</span>
+              <span id="noteBtnBadge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-amber-500"></span>
+            </button>
+            <button id="btnToggleSearch" type="button" class="dock-item">
+              <i data-lucide="search" class="w-4.5 h-4.5"></i>
+              <span>খুঁজুন</span>
+            </button>
+            <button id="btnOpenSettings" type="button" class="dock-item">
+              <i data-lucide="sliders-horizontal" class="w-4.5 h-4.5"></i>
+              <span>সেটিংস</span>
+            </button>
+          </div>
+        </nav>
+
+                <!-- Direct Page Search Bar -->
         <div id="quickSearchBar" class="quick-search-bar">
           <form id="quickJumpForm" class="flex items-center gap-2">
             <div class="relative flex-1">
@@ -1547,6 +1762,99 @@
         </main>
       </div>
 
+      <!-- ==================== HAFEZI QURAN VIEW (SURAH AL-FATIHA TEST) ==================== -->
+      <section id="hafeziQuranView" class="quran-sub-view">
+        <header class="reader-v6-header">
+          <div class="flex items-center justify-between">
+            <button id="btnCloseHafezi" type="button" class="p-1.5 -ml-1.5 rounded-xl hover:bg-black/5">
+              <i data-lucide="arrow-left" class="w-5.5 h-5.5"></i>
+            </button>
+            <h2 class="text-[18px] font-bold" style="font-family: 'Noto Serif Bengali', serif;">হাফেজি কোরআন</h2>
+            <span class="w-8"></span>
+          </div>
+          <div class="reader-v6-subrow">
+            <span>সূরা আল-ফাতিহা</span>
+            <span>আয়াত ১–৭ • মক্কী</span>
+          </div>
+        </header>
+        <div class="flex-1 overflow-y-auto p-4 flex flex-col justify-center">
+          <div class="mushaf-frame shadow-sm">
+            <div class="mushaf-inner">
+              <div class="text-center pb-3 mb-4 border-b border-amber-500/40">
+                <div class="text-[20px] font-bold accent-text" style="font-family: 'Amiri', serif;">سُورَةُ الْفَاتِحَةِ</div>
+                <div class="text-[11.5px] opacity-75 mt-0.5">সূরা আল-ফাতিহা • নরমাল তেলাওয়াত সংস্করণ (টেস্ট)</div>
+              </div>
+              <p class="arabic-mushaf">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-circle">১</span><br/>
+                الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ <span class="ayah-num-circle">২</span><br/>
+                الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-circle">৩</span><br/>
+                مَالِكِ يَوْمِ الدِّينِ <span class="ayah-num-circle">৪</span><br/>
+                إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ <span class="ayah-num-circle">৫</span><br/>
+                اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ <span class="ayah-num-circle">৬</span><br/>
+                صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ <span class="ayah-num-circle">৭</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TRANSLATED QURAN VIEW (SURAH AL-FATIHA + AUDIO COMING SOON) ==================== -->
+      <section id="translatedQuranView" class="quran-sub-view">
+        <header class="reader-v6-header">
+          <div class="flex items-center justify-between">
+            <button id="btnCloseTranslated" type="button" class="p-1.5 -ml-1.5 rounded-xl hover:bg-black/5">
+              <i data-lucide="arrow-left" class="w-5.5 h-5.5"></i>
+            </button>
+            <h2 class="text-[18px] font-bold" style="font-family: 'Noto Serif Bengali', serif;">সহজ অনুবাদ কোরআন</h2>
+            <span class="w-8"></span>
+          </div>
+          <div class="reader-v6-subrow">
+            <span>সূরা আল-ফাতিহা</span>
+            <span>বাংলা অনুবাদসহ • টেস্ট</span>
+          </div>
+        </header>
+        <div class="flex-1 overflow-y-auto p-3.5 space-y-2.5">
+          <div class="rounded-2xl p-3.5 border accent-border" style="background: var(--bg-card);">
+            <div class="arabic-mushaf text-[22px] text-right leading-loose">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-circle">১</span></div>
+            <p class="text-[13.5px] mt-1.5 leading-relaxed">পরম করুণাময় ও অসীম দয়ালু আল্লাহর নামে শুরু করছি।</p>
+          </div>
+          <div class="rounded-2xl p-3.5 border accent-border" style="background: var(--bg-card);">
+            <div class="arabic-mushaf text-[22px] text-right leading-loose">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ <span class="ayah-num-circle">২</span></div>
+            <p class="text-[13.5px] mt-1.5 leading-relaxed">সকল প্রশংসা আল্লাহর, যিনি সমগ্র জগতের প্রতিপালক।</p>
+          </div>
+          <div class="rounded-2xl p-3.5 border accent-border" style="background: var(--bg-card);">
+            <div class="arabic-mushaf text-[22px] text-right leading-loose">الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-circle">৩</span></div>
+            <p class="text-[13.5px] mt-1.5 leading-relaxed">যিনি পরম করুণাময়, অতি দয়ালু।</p>
+          </div>
+          <div class="rounded-2xl p-3.5 border accent-border" style="background: var(--bg-card);">
+            <div class="arabic-mushaf text-[22px] text-right leading-loose">مَالِكِ يَوْمِ الدِّينِ <span class="ayah-num-circle">৪</span></div>
+            <p class="text-[13.5px] mt-1.5 leading-relaxed">বিচার দিবসের মালিক।</p>
+          </div>
+          <div class="rounded-2xl p-3.5 border accent-border" style="background: var(--bg-card);">
+            <div class="arabic-mushaf text-[22px] text-right leading-loose">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ <span class="ayah-num-circle">৫</span></div>
+            <p class="text-[13.5px] mt-1.5 leading-relaxed">আমরা কেবল তোমারই ইবাদত করি এবং কেবল তোমারই সাহায্য প্রার্থনা করি।</p>
+          </div>
+          <div class="rounded-2xl p-3.5 border accent-border" style="background: var(--bg-card);">
+            <div class="arabic-mushaf text-[22px] text-right leading-loose">اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ <span class="ayah-num-circle">৬</span></div>
+            <p class="text-[13.5px] mt-1.5 leading-relaxed">আমাদেরকে সরল পথ দেখাও।</p>
+          </div>
+          <div class="rounded-2xl p-3.5 border accent-border" style="background: var(--bg-card);">
+            <div class="arabic-mushaf text-[22px] text-right leading-loose">صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ <span class="ayah-num-circle">৭</span></div>
+            <p class="text-[13.5px] mt-1.5 leading-relaxed">তাদের পথ, যাদের তুমি অনুগ্রহ দান করেছ; তাদের পথ নয়, যাদের প্রতি গজব নাযিল হয়েছে এবং যারা পথভ্রষ্ট হয়েছে।</p>
+          </div>
+        </div>
+        <!-- Audio Recitation Coming Soon Footer -->
+        <div class="p-3 border-t accent-border flex items-center gap-3 flex-shrink-0" style="background: var(--accent-soft); padding-bottom: calc(12px + var(--sab));">
+          <div class="w-10 h-10 rounded-full accent-bg text-amber-200 flex items-center justify-center opacity-75 flex-shrink-0">
+            <i data-lucide="volume-2" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-bold accent-text">অডিও তেলাওয়াত</div>
+            <div class="text-[11.5px] font-medium" style="color: var(--text-sub);">এই ফিচারটি সামনে অ্যাভেইলেবল হবে, এখন অ্যাভেইলেবল নেই।</div>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== BACKDROP & SLIDE-OVER DRAWER ==================== -->
       <div id="backdrop" class="drawer-backdrop"></div>
 
@@ -1554,7 +1862,7 @@
         <div class="drawer-header-safe px-4 py-3.5 text-[#f8f5ec] flex items-center justify-between border-b border-amber-300/35" style="background: var(--topbar-grad);">
           <div>
             <h2 id="drawerAppTitle" class="text-[16px] font-bold">মারিফুল কোরআন</h2>
-            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 0.5.1 • ২৪ পৃষ্ঠা</p>
+            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 0.6.0 • ২৪ পৃষ্ঠা</p>
           </div>
           <button id="btnCloseDrawer" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
             <i data-lucide="x" class="w-5 h-5"></i>
@@ -1779,7 +2087,7 @@
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 flex-shrink-0"></i>
           </button>
-          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.5.1 (Home Test Note)</div>
+          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.6.0 (New UI + Hijri Date)</div>
         </div>
 
         <!-- Sub-Pane: Profile & Name -->
@@ -2161,9 +2469,6 @@
     function updateHomeDashboard() {
       const pageNum = state.lastReadIndex + 1;
       const phys = getPhysicalPage(state.lastReadIndex) || 1;
-      document.getElementById('continueTitle').textContent = getCurrentHeaderTitle(phys);
-      document.getElementById('continueMeta').textContent = `পৃষ্ঠা ${toBnDigits(pageNum)} / ${toBnDigits(state.totalPages)}`;
-      document.getElementById('continueProgress').style.width = `${Math.max(4, Math.round((pageNum / state.totalPages) * 100))}%`;
 
       const bmCount = state.bookmarks.length;
       const hlCount = Object.values(state.highlights).reduce((a, arr) => a + (arr?.length || 0), 0);
@@ -2189,15 +2494,14 @@
       topSubtitle.textContent = `${getCurrentHeaderTitle(physPage)} • পৃষ্ঠা ${toBnDigits(dispPage)} / ${toBnDigits(state.totalPages)}`;
       const iosSub = document.getElementById('iosTopSubtitle'); if (iosSub) iosSub.textContent = topSubtitle.textContent;
 
+      const tSurah = document.getElementById('topSurahName'); if (tSurah) tSurah.textContent = getCurrentHeaderTitle(physPage);
+      const tPCount = document.getElementById('topPageCount'); if (tPCount) tPCount.textContent = state.lang === 'en' ? `Page ${dispPage} / ${state.totalPages}` : `পৃষ্ঠা ${toBnDigits(dispPage)} / ${toBnDigits(state.totalPages)}`;
       const bmBtn = document.getElementById('btnToggleBookmark');
       const isBm = state.bookmarks.includes(dispPage);
-      bmBtn.classList.toggle('text-amber-300', isBm);
-      bmBtn.classList.toggle('bg-amber-400/25', isBm);
-      bmBtn.classList.toggle('ring-1', isBm);
-      bmBtn.classList.toggle('ring-amber-300/60', isBm);
+      bmBtn.classList.toggle('active', isBm);
 
       const hlBtn = document.getElementById('btnToggleHighlight');
-      hlBtn.classList.toggle('text-amber-300', state.highlightMode);
+      hlBtn.classList.toggle('active', state.highlightMode);
 
       const ntBtn = document.getElementById('btnOpenPageNote');
       const noteBadge = document.getElementById('noteBtnBadge');
@@ -2485,10 +2789,26 @@
       orange: { day: 'rgba(251, 146, 60, 0.45)', night: 'rgba(251, 146, 60, 0.32)', border: 'rgba(234, 88, 12, 0.85)' }
     };
 
+    function screenToPageNorm(clientX, clientY) {
+      const rect = stage.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+      const s = zoom.scale > 1.005 ? zoom.scale : 1;
+      const tx = zoom.scale > 1.005 ? zoom.tx : 0;
+      const ty = zoom.scale > 1.005 ? zoom.ty : 0;
+      const px = (sx - tx) / s;
+      const py = (sy - ty) / s;
+      return {
+        nx: Math.max(0, Math.min(1, px / rect.width)),
+        ny: Math.max(0, Math.min(1, py / rect.height))
+      };
+    }
+
     function drawHighlightsForPage(context, dispPage, W, H) {
       const list = state.highlights[dispPage];
       if (!list || !list.length) return;
       context.save();
+      if (state.tone !== 'night') context.globalCompositeOperation = 'multiply';
       for (const r of list) {
         const palette = HL_COLOR_MAP[r.color || 'yellow'] || HL_COLOR_MAP.yellow;
         context.fillStyle = state.tone === 'night' ? palette.night : palette.day;
@@ -2700,9 +3020,11 @@
         if (hlDrag) {
           const pal = HL_COLOR_MAP[state.highlightColor] || HL_COLOR_MAP.yellow;
           ctx.save();
+          if (zoom.scale > 1.005) { ctx.translate(zoom.tx, zoom.ty); ctx.scale(zoom.scale, zoom.scale); }
+          if (state.tone !== 'night') ctx.globalCompositeOperation = 'multiply';
           ctx.fillStyle = pal.day;
           ctx.strokeStyle = pal.border;
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 1 / Math.max(1, zoom.scale);
           const x = Math.min(hlDrag.x1, hlDrag.x2) * W;
           const y = Math.min(hlDrag.y1, hlDrag.y2) * H;
           const rw = Math.abs(hlDrag.x2 - hlDrag.x1) * W;
@@ -2868,10 +3190,9 @@
       stage.setPointerCapture(e.pointerId);
 
       if (state.highlightMode) {
-        const rect = stage.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width;
-        const ny = (e.clientY - rect.top) / rect.height;
+        const { nx, ny } = screenToPageNorm(e.clientX, e.clientY);
         hlDrag = { x1: nx, y1: ny, x2: nx, y2: ny };
+        return;
       } else if (zoom.active) {
         zoom.panStartTx = zoom.tx;
         zoom.panStartTy = zoom.ty;
@@ -2881,9 +3202,9 @@
     stage.addEventListener('pointermove', async (e) => {
       if (e.pointerId !== pointerDownId) return;
       if (state.highlightMode && hlDrag) {
-        const rect = stage.getBoundingClientRect();
-        hlDrag.x2 = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        hlDrag.y2 = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        const { nx, ny } = screenToPageNorm(e.clientX, e.clientY);
+        hlDrag.x2 = nx;
+        hlDrag.y2 = ny;
         requestRender();
         return;
       }
@@ -2923,7 +3244,7 @@
       if (state.highlightMode && hlDrag) {
         const wNorm = Math.abs(hlDrag.x2 - hlDrag.x1);
         const hNorm = Math.abs(hlDrag.y2 - hlDrag.y1);
-        if (wNorm > 0.02 && hNorm > 0.01) {
+        if (wNorm > 0.012 || hNorm > 0.008) {
           const p = state.currentIndex + 1;
           if (!state.highlights[p]) state.highlights[p] = [];
           state.highlights[p].push({ ...hlDrag, color: state.highlightColor });
@@ -2995,22 +3316,16 @@
 
     // ==================== HOME SCREEN INTERACTIONS ====================
     document.getElementById('cardOpenMariful').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
-    document.getElementById('cardContinueReading').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
     document.getElementById('qaLastRead').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
 
     document.getElementById('homeBtnMenu').addEventListener('click', () => openDrawer());
     document.getElementById('cardSurahIndex').addEventListener('click', () => openDrawer());
-    document.getElementById('homeBtnBookmarksTop').addEventListener('click', () => openCollectionSheet('bookmarks'));
     document.getElementById('cardBookmarks').addEventListener('click', () => openCollectionSheet('bookmarks'));
     document.getElementById('cardHighlights').addEventListener('click', () => openCollectionSheet('highlights'));
     document.getElementById('cardNotes').addEventListener('click', () => openCollectionSheet('notes'));
-    document.getElementById('homeBtnThemeTop').addEventListener('click', () => openThemeSheet());
-    document.getElementById('homeBtnSettingsTop').addEventListener('click', () => openSettings());
     document.getElementById('qaSettings').addEventListener('click', () => openSettings());
 
-    document.getElementById('qaSearch').addEventListener('click', () => {
-      document.getElementById('homeSearchInput').focus();
-    });
+    document.getElementById('qaSearch').addEventListener('click', () => openDrawer());
 
     document.getElementById('qaDarkMode').addEventListener('click', () => {
       setTone(state.tone === 'night' ? 'original' : 'night');
@@ -3066,14 +3381,7 @@
       homeSearchResults.classList.toggle('hidden', homeSearchResults.children.length === 0);
     });
 
-    document.getElementById('homeSearchForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const num = parsePageNumber(homeSearchInput.value);
-      if (!isNaN(num) && num >= 1 && num <= state.totalPages) {
-        homeSearchResults.classList.add('hidden');
-        openReaderAt(num);
-      }
-    });
+
 
     // ==================== READER INTERACTIONS ====================
     document.getElementById('btnBackHome').addEventListener('click', backToHome);
@@ -3561,7 +3869,8 @@
       const homeSubBtn = document.querySelector('#homeSearchForm button[type="submit"]');
       if (homeSubBtn) homeSubBtn.textContent = isEn ? 'Search' : 'খুঁজুন';
       setT('tabTopicIndex', 'বিষয়ভিত্তিক', 'By Topic');
-      setT('homeLiveTestNoteText', 'নতুন আপডেট চলছে — আপনি কি আমার লেখাটা দেখতে পাচ্ছেন?', 'New update is live — can you see this text?');
+      if (typeof renderDualDates === 'function') renderDualDates();
+      setT('homeLiveTestNoteText', 'নতুন আপডেট চলছে। কোনো ভুল ধরা পড়লে কর্তৃপক্ষকে অবশ্যই জানাবেন।', 'New update is live. Please report any issues to the team.');
       setT('tabSurahIndex', 'সূরা ভিত্তিক', 'By Surah');
       setT('btnJumpSubmit', 'যান', 'Go');
       setP('jumpInput', 'পৃষ্ঠা নম্বর (যেমন: ১১ বা 11)...', 'Page number (e.g. 11)...');
@@ -4198,7 +4507,7 @@
     });
 
     // ===== BULLETPROOF AUTO-UPDATE CHECKER (NO RE-INSTALL / NO STALE iOS CACHE) =====
-    const CURRENT_APP_VERSION = '0.5.1';
+    const CURRENT_APP_VERSION = '0.6.0';
     async function checkRemoteAppUpdate() {
       // Only run when hosted over http/https (GitHub Pages / live server), skip file:// or Canvas srcdoc
       if (!/^https?:/.test(location.protocol)) return;
@@ -4235,6 +4544,48 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') checkRemoteAppUpdate();
     });
+
+    // ===== V0.6.0 DUAL ISLAMIC (HIJRI) + GREGORIAN DATE & NEW QURAN VIEWS =====
+    function renderDualDates() {
+      const now = new Date();
+      const hEl = document.getElementById('hijriDateText');
+      const wEl = document.getElementById('todayWeekdayText');
+      const dEl = document.getElementById('engDateDay');
+      const mEl = document.getElementById('engDateMonthYear');
+      const isEn = state.lang === 'en';
+
+      try {
+        const hijriFmt = new Intl.DateTimeFormat(isEn ? 'en-u-ca-islamic-umalqura' : 'bn-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        });
+        if (hEl) hEl.textContent = hijriFmt.format(now);
+      } catch (e) {
+        if (hEl) hEl.textContent = isEn ? 'Islamic Calendar' : 'হিজরি তারিখ';
+      }
+      try {
+        const wkFmt = new Intl.DateTimeFormat(isEn ? 'en-US' : 'bn-BD', { weekday: 'long' });
+        if (wEl) wEl.textContent = isEn ? `${wkFmt.format(now)} • Today` : `আজ ${wkFmt.format(now)}`;
+        if (dEl) dEl.textContent = isEn ? String(now.getDate()) : toBnDigits(now.getDate());
+        const myFmt = new Intl.DateTimeFormat(isEn ? 'en-US' : 'bn-BD', { month: 'short', year: 'numeric' });
+        if (mEl) mEl.textContent = myFmt.format(now);
+      } catch (e) {}
+    }
+
+    document.getElementById('cardHafeziQuran')?.addEventListener('click', () => {
+      document.getElementById('hafeziQuranView').classList.add('active');
+    });
+    document.getElementById('btnCloseHafezi')?.addEventListener('click', () => {
+      document.getElementById('hafeziQuranView').classList.remove('active');
+    });
+    document.getElementById('cardTranslatedQuran')?.addEventListener('click', () => {
+      document.getElementById('translatedQuranView').classList.add('active');
+    });
+    document.getElementById('btnCloseTranslated')?.addEventListener('click', () => {
+      document.getElementById('translatedQuranView').classList.remove('active');
+    });
+    document.getElementById('btnReaderMore')?.addEventListener('click', () => openThemeSheet());
+
+    renderDualDates();
 
     // Alpha 0.1 Splash Screen auto-fade & tap-to-skip
     const splashEl = document.getElementById('splashScreen');
