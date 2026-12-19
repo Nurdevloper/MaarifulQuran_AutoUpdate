@@ -1438,6 +1438,12 @@
               </button>
             </div>
           </div>
+
+          <!-- Home-Only Live Update Test Note (zero interference with Reader/Settings/AI) -->
+          <div id="homeLiveTestNote" class="rounded-2xl px-3.5 py-2.5 text-center text-[11.5px] font-semibold border flex items-center justify-center gap-2" style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-primary);">
+            <span style="width:7px;height:7px;border-radius:999px;background:var(--accent-primary);display:inline-block;flex-shrink:0;"></span>
+            <span id="homeLiveTestNoteText">নতুন আপডেট চলছে — আপনি কি আমার লেখাটা দেখতে পাচ্ছেন?</span>
+          </div>
         </div>
       </div>
 
@@ -1548,7 +1554,7 @@
         <div class="drawer-header-safe px-4 py-3.5 text-[#f8f5ec] flex items-center justify-between border-b border-amber-300/35" style="background: var(--topbar-grad);">
           <div>
             <h2 id="drawerAppTitle" class="text-[16px] font-bold">মারিফুল কোরআন</h2>
-            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 0.5.0 • ২৪ পৃষ্ঠা</p>
+            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 0.5.1 • ২৪ পৃষ্ঠা</p>
           </div>
           <button id="btnCloseDrawer" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
             <i data-lucide="x" class="w-5 h-5"></i>
@@ -1773,7 +1779,7 @@
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 flex-shrink-0"></i>
           </button>
-          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.5.0 (Clean Full-Screen)</div>
+          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.5.1 (Home Test Note)</div>
         </div>
 
         <!-- Sub-Pane: Profile & Name -->
@@ -3555,6 +3561,7 @@
       const homeSubBtn = document.querySelector('#homeSearchForm button[type="submit"]');
       if (homeSubBtn) homeSubBtn.textContent = isEn ? 'Search' : 'খুঁজুন';
       setT('tabTopicIndex', 'বিষয়ভিত্তিক', 'By Topic');
+      setT('homeLiveTestNoteText', 'নতুন আপডেট চলছে — আপনি কি আমার লেখাটা দেখতে পাচ্ছেন?', 'New update is live — can you see this text?');
       setT('tabSurahIndex', 'সূরা ভিত্তিক', 'By Surah');
       setT('btnJumpSubmit', 'যান', 'Go');
       setP('jumpInput', 'পৃষ্ঠা নম্বর (যেমন: ১১ বা 11)...', 'Page number (e.g. 11)...');
@@ -4191,7 +4198,7 @@
     });
 
     // ===== BULLETPROOF AUTO-UPDATE CHECKER (NO RE-INSTALL / NO STALE iOS CACHE) =====
-    const CURRENT_APP_VERSION = '0.5.0';
+    const CURRENT_APP_VERSION = '0.5.1';
     async function checkRemoteAppUpdate() {
       // Only run when hosted over http/https (GitHub Pages / live server), skip file:// or Canvas srcdoc
       if (!/^https?:/.test(location.protocol)) return;
