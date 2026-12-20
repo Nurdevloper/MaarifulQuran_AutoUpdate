@@ -162,3 +162,30 @@ jobs:
               --title "Maariful Quran Initial Installers" \
               --notes "Android APK and unsigned iOS IPA with OTA updates enabled."
           fi
+
+  publish-ios-installer:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'ios' }}
+    runs-on: ubuntu-latest
+    needs: [build-ios]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download iOS IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: MaarifulQuran-iOS-IPA
+          path: release_assets
+
+      - name: Publish iOS installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view installers >/dev/null 2>&1; then
+            gh release upload installers release_assets/MaarifulQuran-iOS-unsigned.ipa --clobber
+          else
+            gh release create installers \
+              release_assets/MaarifulQuran-iOS-unsigned.ipa \
+              --title "Maariful Quran Initial Installers" \
+              --notes "Unsigned iOS IPA with OTA updates enabled."
+          fi
