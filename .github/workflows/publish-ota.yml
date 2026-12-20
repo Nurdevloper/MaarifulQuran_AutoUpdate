@@ -8,6 +8,7 @@ on:
       - 'web/**'
       - 'scripts/inject-ota.js'
       - 'scripts/inject-ota.test.js'
+      - 'scripts/create-ota-manifest.js'
 
 permissions:
   contents: write
@@ -31,21 +32,44 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="1.0.${{ github.run_number }}"
-          node scripts/inject-ota.js web dist_web "$VERSION"
+          BOOTSTRAP_VERSION="${VERSION}-bootstrap"
+          TARGET_VERSION="${VERSION}.1"
+          node scripts/inject-ota.js web dist_web "$TARGET_VERSION"
           touch dist_web/.nojekyll
+          node scripts/create-ota-manifest.js dist_web > ota-manifest.json
           (cd dist_web && zip -rq ../bundle.zip .)
           mv bundle.zip dist_web/bundle.zip
-          SHA="$(sha256sum dist_web/bundle.zip | cut -d ' ' -f1)"
+          (cd dist_web && zip -q ../bootstrap.zip index.html manifest.json)
+          mv bootstrap.zip dist_web/bootstrap.zip
+          BOOTSTRAP_SIZE="$(stat -c%s dist_web/bootstrap.zip)"
+          if (( BOOTSTRAP_SIZE > 2 * 1024 * 1024 )); then
+            echo "Bootstrap archive exceeds 2 MiB: ${BOOTSTRAP_SIZE} bytes"
+            exit 1
+          fi
+          BOOTSTRAP_SHA="$(sha256sum dist_web/bootstrap.zip | cut -d ' ' -f1)"
+          BUNDLE_SHA="$(sha256sum dist_web/bundle.zip | cut -d ' ' -f1)"
           PUBLISHED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          cat > dist_web/version.json <<EOF
-          {
-            "version": "$VERSION",
-            "url": "https://nurdevloper.github.io/MaarifulQuran_AutoUpdate/bundle.zip",
-            "sha256": "$SHA",
-            "published_at": "$PUBLISHED_AT"
-          }
-          EOF
-          ls -lh dist_web/bundle.zip dist_web/version.json
+          BOOTSTRAP_VERSION="$BOOTSTRAP_VERSION" \
+          TARGET_VERSION="$TARGET_VERSION" \
+          BOOTSTRAP_SHA="$BOOTSTRAP_SHA" \
+          BUNDLE_SHA="$BUNDLE_SHA" \
+          PUBLISHED_AT="$PUBLISHED_AT" \
+          node -e '
+            const fs = require("node:fs");
+            const baseUrl = "https://nurdevloper.github.io/MaarifulQuran_AutoUpdate";
+            const release = {
+              version: process.env.BOOTSTRAP_VERSION,
+              url: `${baseUrl}/bootstrap.zip?v=${encodeURIComponent(process.env.BOOTSTRAP_VERSION)}`,
+              sha256: process.env.BOOTSTRAP_SHA,
+              targetVersion: process.env.TARGET_VERSION,
+              bundleUrl: `${baseUrl}/bundle.zip?v=${encodeURIComponent(process.env.TARGET_VERSION)}`,
+              bundleSha256: process.env.BUNDLE_SHA,
+              manifest: JSON.parse(fs.readFileSync("ota-manifest.json", "utf8")),
+              published_at: process.env.PUBLISHED_AT
+            };
+            fs.writeFileSync("dist_web/version.json", JSON.stringify(release, null, 2) + "\n");
+          '
+          ls -lh dist_web/bootstrap.zip dist_web/bundle.zip dist_web/version.json
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

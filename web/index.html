@@ -3097,8 +3097,20 @@
           const src = STARTER_PAGES[physPage - 1];
           if (!src) return null;
           const img = new Image();
-          img.src = src;
-          await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+          img.crossOrigin = 'anonymous';
+          await new Promise((res, rej) => {
+            let usedRemoteFallback = false;
+            img.onload = res;
+            img.onerror = () => {
+              if (usedRemoteFallback) {
+                rej(new Error(`Unable to load Quran page ${physPage}`));
+                return;
+              }
+              usedRemoteFallback = true;
+              img.src = `https://nurdevloper.github.io/MaarifulQuran_AutoUpdate/${src}`;
+            };
+            img.src = src;
+          });
           const off = document.createElement('canvas');
           off.width = img.naturalWidth || 923;
           off.height = img.naturalHeight || 1195;

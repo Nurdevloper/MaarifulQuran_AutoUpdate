@@ -16,11 +16,11 @@
 1. `web/index.html` বদলান। প্রয়োজন হলে `web/pages/` বা `web/assets/`-এর ফাইলও আপলোড করুন।
 2. শুধু live update চাইলে commit message-এ `[ota-only]` যোগ করুন।
 3. `main` branch-এ **Commit changes** করুন। `Publish OTA Update` নিজে চলবে; `[ota-only]` থাকলে APK/IPA build এড়িয়ে যাবে।
-4. আগে ইনস্টল করা অ্যাপ ইন্টারনেটে চালু থাকলে নতুন bundle নামিয়ে নিজে reload হবে।
+4. আগে ইনস্টল করা অ্যাপ ইন্টারনেটে চালু থাকলে ছোট recovery bundle নিয়ে নিজে reload হবে, তারপর শুধু বদলানো ফাইলগুলো delta update হিসেবে নেবে।
 
 `version.json` নিজে upload করার দরকার নেই; workflow নিজে তৈরি করবে। সাধারণ `web/` update-এ OTA এবং APK/IPA build দুটোই হবে; শুধু OTA চাইলে commit message-এ `[ota-only]` দিন। Native plugin, permission বা app identifier বদলালে নতুন installer-টি ইনস্টল করতে হবে।
 
-Native OTA updater সর্বশেষ সক্রিয় bundle-এর version দেখে; ব্যর্থ update-এর version local storage-এ আটকে থাকে না। `notifyAppReady()` পেজের `<head>`-এর শুরুতেই চলে, যাতে ধীর পেজ লোডে updater নতুন bundle-কে ভুল করে rollback না করে। আপডেট ব্যর্থ হলে অ্যাপ retry করবে এবং toast দেখাবে।
+Native OTA updater সর্বশেষ সক্রিয় bundle-এর version দেখে; ব্যর্থ update-এর version local storage-এ আটকে থাকে না। `notifyAppReady()` পেজের `<head>`-এর শুরুতেই চলে, যাতে ধীর পেজ লোডে updater নতুন bundle-কে ভুল করে rollback না করে। Delta manifest একই hash-যুক্ত built-in পৃষ্ঠা ফাইল পুনরায় ডাউনলোড না করে reuse করে। Recovery bundle-এ পৃষ্ঠা ফাইল না থাকলে delta শেষ হওয়া পর্যন্ত সেগুলো ইন্টারনেট থেকে দেখানো হয়, তাই আপডেটের সময় অ্যাপ অনলাইনে রাখুন। আপডেট ব্যর্থ হলে অ্যাপ retry করবে এবং toast দেখাবে।
 
 ## ঠিকানা
 

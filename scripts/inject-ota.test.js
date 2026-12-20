@@ -1,10 +1,12 @@
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
 const { test } = require('node:test');
+const createOtaManifest = require('./create-ota-manifest');
 
 test('injects the native updater and aligns the browser version with the OTA release', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'maarif-ota-'));
@@ -93,8 +95,15 @@ test('retries an update when local storage is ahead of the active native bundle'
     fetch: async () => ({
       ok: true,
       json: async () => ({
-        version: '1.0.8',
-        url: 'https://example.com/bundle.zip',
+        version: '1.0.8-bootstrap',
+        targetVersion: '1.0.8.1',
+        url: 'https://example.com/bootstrap.zip',
+        bundleUrl: 'https://example.com/bundle.zip',
+        manifest: [{
+          file_name: 'index.html',
+          file_hash: 'abc123',
+          download_url: 'https://example.com/index.html',
+        }],
       }),
     }),
     localStorage: {
@@ -118,9 +127,41 @@ test('retries an update when local storage is ahead of the active native bundle'
   assert.equal(calls[1], 'current');
   assert.deepEqual(JSON.parse(JSON.stringify(calls[2])), ['download', {
     url: 'https://example.com/bundle.zip',
-    version: '1.0.8',
+    version: '1.0.8.1',
+    manifest: [{
+      file_name: 'index.html',
+      file_hash: 'abc123',
+      download_url: 'https://example.com/index.html',
+    }],
   }]);
   assert.deepEqual(JSON.parse(JSON.stringify(calls[3])), ['set', { id: 'new-bundle' }]);
+});
+
+test('creates a sorted hash manifest and excludes deployment-only files', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'maarif-ota-manifest-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'pages'));
+  fs.writeFileSync(path.join(root, 'index.html'), 'home');
+  fs.writeFileSync(path.join(root, 'pages', 'page_001.webp'), 'page');
+  fs.writeFileSync(path.join(root, '.nojekyll'), '');
+  fs.writeFileSync(path.join(root, 'bundle.zip'), 'archive');
+  fs.writeFileSync(path.join(root, 'bootstrap.zip'), 'bootstrap');
+  fs.writeFileSync(path.join(root, 'version.json'), '{}');
+  const indexHash = crypto.createHash('sha256').update('home').digest('hex');
+  const pageHash = crypto.createHash('sha256').update('page').digest('hex');
+
+  assert.deepEqual(createOtaManifest(root, 'https://example.com/app'), [
+    {
+      file_name: 'index.html',
+      file_hash: indexHash,
+      download_url: `https://example.com/app/index.html?v=${indexHash}`,
+    },
+    {
+      file_name: 'pages/page_001.webp',
+      file_hash: pageHash,
+      download_url: `https://example.com/app/pages/page_001.webp?v=${pageHash}`,
+    },
+  ]);
 });
 
 test('fails clearly when the input directory has no index.html', (t) => {

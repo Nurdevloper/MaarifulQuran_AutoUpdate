@@ -75,9 +75,15 @@ const otaScript = `
       var data = await resp.json();
       if (!data || !data.version || !data.url) return;
 
-      if (String(data.version) !== String(currentVer)) {
+      var targetVersion = data.targetVersion || data.version;
+      if (String(targetVersion) !== String(currentVer)) {
         if (typeof window.showToast === 'function') window.showToast('নতুন আপডেট ডাউনলোড হচ্ছে...');
-        var bundle = await updater.download({ url: data.url, version: data.version });
+        var downloadOptions = {
+          url: data.bundleUrl || data.url,
+          version: targetVersion,
+        };
+        if (Array.isArray(data.manifest)) downloadOptions.manifest = data.manifest;
+        var bundle = await updater.download(downloadOptions);
         if (!bundle || !bundle.id) throw new Error('OTA download did not return a bundle ID');
         await updater.set({ id: bundle.id });
       }
