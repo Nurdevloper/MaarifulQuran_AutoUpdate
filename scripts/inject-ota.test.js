@@ -13,7 +13,7 @@ test('injects the native updater and aligns the browser version with the OTA rel
   const source = path.join(root, 'web');
   const output = path.join(root, 'dist_web');
   const inputHtml = [
-    '<html><body>',
+    '<html><head><script src="cdn.js"></script></head><body>',
     "<script>const CURRENT_APP_VERSION = '0.5.0';</script>",
     '<script>function checkRemoteAppUpdate() {}</script>',
     '<main>App content</main>',
@@ -28,7 +28,9 @@ test('injects the native updater and aligns the browser version with the OTA rel
   const result = fs.readFileSync(path.join(output, 'index.html'), 'utf8');
 
   assert.match(result, /const CURRENT_APP_VERSION = '1\.0\.12';/);
+  assert.ok(result.indexOf('MAARIF_OTA_INJECTED') < result.indexOf('<script src="cdn.js">'));
   assert.match(result, /cap\.registerPlugin\('CapacitorUpdater'\)/);
+  assert.match(result, /appReadyPromise = updater\.notifyAppReady\(\)/);
   assert.match(result, /await updater\.current\(\)/);
   assert.match(result, /await updater\.set\(\{ id: bundle\.id \}\)/);
   assert.doesNotMatch(result, /maarif_ota_ver/);
@@ -108,6 +110,7 @@ test('retries an update when local storage is ahead of the active native bundle'
 
   vm.runInNewContext(script[1], context);
   assert.equal(typeof runCheck, 'function');
+  assert.equal(calls[0], 'ready');
   await runCheck();
 
   assert.equal(localStorageReads, 0);

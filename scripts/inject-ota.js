@@ -31,21 +31,42 @@ const otaScript = `
 (function() {
   var checking = false;
   var updateErrorShown = false;
+  var updater = null;
+  var appReadyPromise = null;
+
+  function initializeNativeUpdater() {
+    var cap = window.Capacitor;
+    if (!cap || typeof cap.isNativePlatform !== 'function' || !cap.isNativePlatform()) return false;
+
+    updater = cap.Plugins && cap.Plugins.CapacitorUpdater;
+    if (!updater) {
+      if (typeof cap.registerPlugin !== 'function' || !cap.isPluginAvailable('CapacitorUpdater')) {
+        throw new Error('CapacitorUpdater native plugin is unavailable');
+      }
+      updater = cap.registerPlugin('CapacitorUpdater');
+    }
+
+    if (!appReadyPromise) {
+      appReadyPromise = updater.notifyAppReady();
+      appReadyPromise.catch(function(e) {
+        console.error('[Maarif OTA] App readiness notification failed:', e);
+      });
+    }
+    return true;
+  }
+
+  try {
+    initializeNativeUpdater();
+  } catch (e) {
+    console.error('[Maarif OTA] Updater initialization failed:', e);
+  }
 
   async function runOtaCheck() {
     if (checking) return;
     checking = true;
     try {
-      var cap = window.Capacitor;
-      if (!cap || typeof cap.isNativePlatform !== 'function' || !cap.isNativePlatform()) return;
-      var updater = cap.Plugins && cap.Plugins.CapacitorUpdater;
-      if (!updater) {
-        if (typeof cap.registerPlugin !== 'function' || !cap.isPluginAvailable('CapacitorUpdater')) {
-          throw new Error('CapacitorUpdater native plugin is unavailable');
-        }
-        updater = cap.registerPlugin('CapacitorUpdater');
-      }
-      await updater.notifyAppReady();
+      if (!initializeNativeUpdater()) return;
+      await appReadyPromise;
 
       var current = await updater.current();
       var currentVer = current && current.bundle ? current.bundle.version : '';
@@ -86,7 +107,10 @@ const otaScript = `
 `;
 
 if (!html.includes('MAARIF_OTA_INJECTED')) {
-  if (html.includes('</body>')) {
+  const headTagPattern = /<head\b[^>]*>/i;
+  if (headTagPattern.test(html)) {
+    html = html.replace(headTagPattern, (headTag) => headTag + otaScript);
+  } else if (html.includes('</body>')) {
     html = html.replace('</body>', otaScript + '\n</body>');
   } else {
     html += '\n' + otaScript;
