@@ -1390,6 +1390,100 @@
       border-color: #fde68a;
       color: #fde68a;
     }
+
+    /* ===== V0.7.1 MINI CARD PROGRESS BARS & RESUME POPUP ===== */
+    .home-card-with-prog {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+    }
+    .mini-prog-wrap {
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(20, 69, 48, 0.14);
+    }
+    .mini-prog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+    .mini-prog-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(20, 69, 48, 0.12);
+      overflow: hidden;
+    }
+    .mini-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #144530 0%, #2d7a59 100%);
+      transition: width 0.35s ease;
+    }
+    .resume-popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 30, 22, 0.50);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .resume-popup-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .resume-popup-card {
+      width: 100%;
+      max-width: 340px;
+      background: #fbf7ee;
+      color: #143628;
+      border-radius: 22px;
+      border: 1.5px solid rgba(20, 69, 48, 0.18);
+      box-shadow: 0 22px 50px rgba(10, 30, 22, 0.32);
+      padding: 20px 18px 16px;
+      text-align: center;
+      transform: translateY(12px) scale(0.96);
+      transition: transform 0.25s ease;
+    }
+    .resume-popup-overlay.show .resume-popup-card {
+      transform: translateY(0) scale(1);
+    }
+    body.dark-mode .resume-popup-card {
+      background: #142720;
+      color: #f3efe4;
+      border-color: rgba(167, 243, 208, 0.22);
+    }
+    /* Crisp sage dock polish matching reference screenshot */
+    .reader-v6-dock {
+      background: #ebf2eb !important;
+      border: 1px solid rgba(20, 69, 48, 0.12) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 2px 10px rgba(15, 48, 34, 0.06) !important;
+    }
+    .reader-v6-dock .dock-item + .dock-item {
+      border-left: 1px solid rgba(20, 69, 48, 0.12);
+    }
+    .reader-v6-dock .dock-item.active {
+      background: rgba(20, 69, 48, 0.12) !important;
+      border-radius: 12px !important;
+    }
+    body.dark-mode .reader-v6-dock {
+      background: #172f26 !important;
+      border-color: rgba(167, 243, 208, 0.16) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1492,64 +1586,99 @@
         <div class="px-4 pb-5 space-y-3.5 flex-1">
           <!-- Primary Action Row (NO Read Quran, NO Juz Para) -->
           <div class="grid grid-cols-2 gap-3">
-            <button id="cardOpenMariful" type="button" class="home-card p-3.5 flex items-center gap-3 text-left">
-              <div class="w-11 h-11 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
-                <!-- Ornate Book + Crescent SVG -->
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z" fill="rgba(253,230,138,0.16)"/>
-                  <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z" fill="rgba(253,230,138,0.08)"/>
-                  <path d="M6.5 8h2.5M6.5 11.5h2.5M15 8h2.5M15 11.5h2.5"/>
-                </svg>
+            <button id="cardOpenMariful" type="button" class="home-card home-card-with-prog p-3 flex text-left">
+              <div class="flex items-center gap-2.5 w-full">
+                <div class="w-10 h-10 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z" fill="rgba(253,230,138,0.16)"/>
+                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z" fill="rgba(253,230,138,0.08)"/>
+                    <path d="M6.5 8h2.5M6.5 11.5h2.5M15 8h2.5M15 11.5h2.5"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[13px] font-bold leading-tight">মারিফুল কোরআন</div>
+                  <div class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">সরাসরি কিতাব খুলুন</div>
+                </div>
               </div>
-              <div class="min-w-0">
-                <div class="text-[13.5px] font-bold leading-tight">মারিফুল কোরআন</div>
-                <div class="text-[11px] mt-0.5 truncate" style="color: var(--text-sub);">সরাসরি কিতাব খুলুন</div>
+              <div class="mini-prog-wrap">
+                <div class="mini-prog-meta">
+                  <span id="progMarifulText">পৃষ্ঠা ১ / ৪৪৩</span>
+                  <span id="progMarifulPct">১%</span>
+                </div>
+                <div class="mini-prog-track"><div id="progMarifulBar" class="mini-prog-fill" style="width: 2%;"></div></div>
               </div>
             </button>
 
-            <button id="cardSurahIndex" type="button" class="home-card p-3.5 flex items-center gap-3 text-left">
-              <div class="w-11 h-11 rounded-2xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="4" width="16" height="16" rx="3.5" fill="var(--bg-card)" stroke-opacity="0.35"/>
-                  <circle cx="8" cy="8.5" r="1" fill="currentColor"/>
-                  <path d="M11 8.5h5.5"/>
-                  <circle cx="8" cy="12" r="1" fill="currentColor"/>
-                  <path d="M11 12h5.5"/>
-                  <circle cx="8" cy="15.5" r="1" fill="currentColor"/>
-                  <path d="M11 15.5h4"/>
-                </svg>
+            <button id="cardSurahIndex" type="button" class="home-card home-card-with-prog p-3 flex text-left">
+              <div class="flex items-center gap-2.5 w-full">
+                <div class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
+                  <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="3.5" fill="var(--bg-card)" stroke-opacity="0.35"/>
+                    <circle cx="8" cy="8.5" r="1" fill="currentColor"/>
+                    <path d="M11 8.5h5.5"/>
+                    <circle cx="8" cy="12" r="1" fill="currentColor"/>
+                    <path d="M11 12h5.5"/>
+                    <circle cx="8" cy="15.5" r="1" fill="currentColor"/>
+                    <path d="M11 15.5h4"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[13px] font-bold leading-tight">সূচিপত্র ও বিষয়</div>
+                  <div class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">পৃষ্ঠাভিত্তিক তালিকা</div>
+                </div>
               </div>
-              <div class="min-w-0">
-                <div class="text-[13.5px] font-bold leading-tight">সূচিপত্র ও বিষয়</div>
-                <div class="text-[11px] mt-0.5 truncate" style="color: var(--text-sub);">পৃষ্ঠাভিত্তিক তালিকা</div>
+              <div class="mini-prog-wrap">
+                <div class="mini-prog-meta">
+                  <span id="progSurahText">৭টি সূরা যুক্ত</span>
+                  <span id="progSurahPct">৪৪৩ পৃ.</span>
+                </div>
+                <div class="mini-prog-track"><div id="progSurahBar" class="mini-prog-fill" style="width: 30%;"></div></div>
               </div>
             </button>
           </div>
 
           <!-- Two New Quran Modes: Hafezi Quran & Translated Quran with Audio Preview -->
           <div class="grid grid-cols-2 gap-3">
-            <button id="cardHafeziQuran" type="button" class="home-card p-3.5 flex items-center gap-3 text-left">
-              <div class="w-11 h-11 rounded-2xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
-                <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-                  <path d="M12 6v6M9 9h6" stroke-opacity="0.7"/>
-                </svg>
+            <button id="cardHafeziQuran" type="button" class="home-card home-card-with-prog p-3 flex text-left">
+              <div class="flex items-center gap-2.5 w-full">
+                <div class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    <path d="M12 6v6M9 9h6" stroke-opacity="0.7"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div id="hafeziCardTitle" class="text-[13px] font-bold leading-tight">হাফেজি কোরআন</div>
+                  <div id="hafeziCardSub" class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">পরিষ্কার তেলাওয়াত</div>
+                </div>
               </div>
-              <div class="min-w-0">
-                <div id="hafeziCardTitle" class="text-[13.5px] font-bold leading-tight">হাফেজি কোরআন</div>
-                <div id="hafeziCardSub" class="text-[11px] mt-0.5 truncate" style="color: var(--text-sub);">পরিষ্কার তেলাওয়াত</div>
+              <div class="mini-prog-wrap">
+                <div class="mini-prog-meta">
+                  <span id="progHafeziText">সূরা ফাতিহা (টেস্ট)</span>
+                  <span id="progHafeziPct">১০%</span>
+                </div>
+                <div class="mini-prog-track"><div id="progHafeziBar" class="mini-prog-fill" style="width: 10%;"></div></div>
               </div>
             </button>
 
-            <button id="cardTranslatedQuran" type="button" class="home-card p-3.5 flex items-center gap-3 text-left">
-              <div class="w-11 h-11 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
-                <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 0 1 6.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
-                </svg>
+            <button id="cardTranslatedQuran" type="button" class="home-card home-card-with-prog p-3 flex text-left">
+              <div class="flex items-center gap-2.5 w-full">
+                <div class="w-10 h-10 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 0 1 6.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div id="transCardTitle" class="text-[13px] font-bold leading-tight">সহজ অনুবাদ কোরআন</div>
+                  <div id="transCardSub" class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">অর্থ ও অডিও তেলাওয়াত</div>
+                </div>
               </div>
-              <div class="min-w-0">
-                <div id="transCardTitle" class="text-[13.5px] font-bold leading-tight">সহজ অনুবাদ কোরআন</div>
-                <div id="transCardSub" class="text-[11px] mt-0.5 truncate" style="color: var(--text-sub);">অর্থ ও অডিও তেলাওয়াত</div>
+              <div class="mini-prog-wrap">
+                <div class="mini-prog-meta">
+                  <span id="progTransText">সূরা ফাতিহা (টেস্ট)</span>
+                  <span id="progTransPct">১০%</span>
+                </div>
+                <div class="mini-prog-track"><div id="progTransBar" class="mini-prog-fill" style="width: 10%;"></div></div>
               </div>
             </button>
           </div>
@@ -1646,7 +1775,7 @@
           <!-- Home-Only Live Update Test Note (zero interference with Reader/Settings/AI) -->
           <div id="homeLiveTestNote" class="rounded-2xl px-3.5 py-2.5 text-center text-[11.5px] font-semibold border flex items-center justify-center gap-2" style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-primary);">
             <span style="width:7px;height:7px;border-radius:999px;background:var(--accent-primary);display:inline-block;flex-shrink:0;"></span>
-            <span id="homeLiveTestNoteText">টেস্ট ভার্সন Alpha 0.7.1 — আপনার অনুভূতি আমাদের সাথে অবশ্যই শেয়ার করবেন।</span>
+            <span id="homeLiveTestNoteText">নতুন আপডেট চলছে। কোনো ভুল ধরা পড়লে কর্তৃপক্ষকে অবশ্যই জানাবেন।</span>
           </div>
         </div>
       </div>
@@ -1666,7 +1795,7 @@
           </div>
           <div class="reader-v6-subrow">
             <span id="topSurahName" class="truncate">সূরা আল-ফাতিহা</span>
-            <span id="topPageCount" class="flex-shrink-0 font-semibold">পৃষ্ঠা ১ / ২৪</span>
+            <span id="topPageCount" class="flex-shrink-0 font-semibold">পৃষ্ঠা ১ / ৪৪৩</span>
           </div>
           <!-- Hidden legacy IDs kept synced safely -->
           <span id="topSubtitle" class="hidden"></span>
@@ -2087,7 +2216,7 @@
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 flex-shrink-0"></i>
           </button>
-          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.7.1 (৪৪৩ পৃষ্ঠা • Auto-Update)</div>
+          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.7.1 (৪৪৩ পৃষ্ঠা • Fixed)</div>
         </div>
 
         <!-- Sub-Pane: Profile & Name -->
@@ -2902,6 +3031,7 @@
           el.classList.add('hidden');
         }
       };
+      if (typeof updateAllCardProgressBars === 'function') updateAllCardProgressBars();
       setBadge('badgeBookmarks', bmCount);
       setBadge('badgeHighlights', hlCount);
       setBadge('badgeNotes', ntCount);
@@ -3747,7 +3877,7 @@
 
     // ==================== HOME SCREEN INTERACTIONS ====================
     document.getElementById('cardOpenMariful').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
-    document.getElementById('qaLastRead').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
+    document.getElementById('qaLastRead').addEventListener('click', () => openResumePopup());
 
     document.getElementById('homeBtnMenu').addEventListener('click', () => openDrawer());
     document.getElementById('cardSurahIndex').addEventListener('click', () => openDrawer());
@@ -4347,7 +4477,7 @@
       if (homeSubBtn) homeSubBtn.textContent = isEn ? 'Search' : 'খুঁজুন';
       setT('tabTopicIndex', 'বিষয়ভিত্তিক', 'By Topic');
       if (typeof renderDualDates === 'function') renderDualDates();
-      setT('homeLiveTestNoteText', 'টেস্ট ভার্সন Alpha 0.7.1 — আপনার অনুভূতি আমাদের সাথে অবশ্যই শেয়ার করবেন।', 'Test Version Alpha 0.7.1 — Please share your feedback with us.');
+      setT('homeLiveTestNoteText', 'নতুন আপডেট চলছে। কোনো ভুল ধরা পড়লে কর্তৃপক্ষকে অবশ্যই জানাবেন।', 'New update is live. Please report any issues to the team.');
       setT('tabSurahIndex', 'সূরা ভিত্তিক', 'By Surah');
       setT('btnJumpSubmit', 'যান', 'Go');
       setP('jumpInput', 'পৃষ্ঠা নম্বর (যেমন: ১১ বা 11)...', 'Page number (e.g. 11)...');
@@ -5087,6 +5217,127 @@
       updateHomeDashboard();
       await loadBuiltInOfficialPdf();
     })();
+  </script>
+
+  <!-- V0.7.1 Resume Reading Popup Modal -->
+  <div id="resumePopupModal" class="resume-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="resumePopupTitle">
+    <div class="resume-popup-card">
+      <div style="width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:rgba(20,69,48,0.1);color:#144530;display:flex;align-items:center;justify-content:center;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z"/>
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/>
+        </svg>
+      </div>
+      <h3 id="resumePopupTitle" style="font-size:19px;font-weight:800;margin:0 0 6px;line-height:1.25;">চলুন পড়া শুরু করি!</h3>
+      <p id="resumePopupDesc" style="font-size:13px;opacity:0.85;margin:0 0 12px;line-height:1.45;">আপনি সর্বশেষ <strong>১ নম্বর পৃষ্ঠায়</strong> (সূরা আল-ফাতিহা) ছিলেন।</p>
+      <div style="text-align:left;background:rgba(20,69,48,0.06);border:1px solid rgba(20,69,48,0.12);border-radius:12px;padding:10px 12px;margin-bottom:14px;">
+        <div class="mini-prog-meta" style="margin-bottom:6px;font-size:11px;">
+          <span id="resumePopupProgText">পৃষ্ঠা ১ / ৪৪৩</span>
+          <span id="resumePopupProgPct">১% সম্পন্ন</span>
+        </div>
+        <div class="mini-prog-track" style="height:6px;">
+          <div id="resumePopupProgBar" class="mini-prog-fill" style="width:2%;"></div>
+        </div>
+      </div>
+      <button id="btnResumePopupGo" type="button" style="width:100%;padding:11px 14px;border-radius:14px;background:#144530;color:#fbf7ee;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 16px rgba(20,69,48,0.25);">
+        চলুন পড়া শুরু করি →
+      </button>
+      <button id="btnResumePopupLater" type="button" style="width:100%;margin-top:8px;padding:8px 12px;border-radius:12px;background:transparent;color:inherit;opacity:0.72;font-size:12.5px;font-weight:600;border:none;cursor:pointer;">
+        এখন না, হোম পেজে থাকব
+      </button>
+    </div>
+  </div>
+
+  <script>
+
+    // ===== V0.7.1 PROGRESS BARS & RESUME POPUP SYSTEM =====
+    function getSurahLabelByPage(p) {
+      if (p < 11) return 'সূরা আল-ফাতিহা';
+      if (p < 163) return 'সূরা আল-বাক্বারাহ';
+      if (p < 227) return 'সূরা আলে-ইমরান';
+      if (p < 301) return 'সূরা আন্-নিসা';
+      if (p < 365) return 'সূরা আল-মায়েদাহ';
+      if (p < 428) return 'সূরা আল-আনআম';
+      return "সূরা আল-আ'রাফ";
+    }
+
+    function updateAllCardProgressBars() {
+      const total = Math.max(1, state.totalPages || 443);
+      const currPage = Math.min(total, Math.max(1, (state.lastReadIndex || 0) + 1));
+      const pct = Math.max(1, Math.round((currPage / total) * 100));
+
+      const mTxt = document.getElementById('progMarifulText');
+      const mPct = document.getElementById('progMarifulPct');
+      const mBar = document.getElementById('progMarifulBar');
+      if (mTxt) mTxt.textContent = `পৃষ্ঠা ${toBnDigits(currPage)} / ${toBnDigits(total)}`;
+      if (mPct) mPct.textContent = `${toBnDigits(pct)}%`;
+      if (mBar) mBar.style.width = `${Math.max(3, pct)}%`;
+
+      const hafeziDone = localStorage.getItem('mq_hafezi_opened') === '1';
+      const hTxt = document.getElementById('progHafeziText');
+      const hPct = document.getElementById('progHafeziPct');
+      const hBar = document.getElementById('progHafeziBar');
+      if (hTxt) hTxt.textContent = hafeziDone ? 'সূরা ফাতিহা পড়া হয়েছে' : 'সূরা ফাতিহা (টেস্ট)';
+      if (hPct) hPct.textContent = hafeziDone ? '১০০%' : '০%';
+      if (hBar) hBar.style.width = hafeziDone ? '100%' : '8%';
+
+      const transDone = localStorage.getItem('mq_trans_opened') === '1';
+      const tTxt = document.getElementById('progTransText');
+      const tPct = document.getElementById('progTransPct');
+      const tBar = document.getElementById('progTransBar');
+      if (tTxt) tTxt.textContent = transDone ? 'সূরা ফাতিহা পড়া হয়েছে' : 'সূরা ফাতিহা (টেস্ট)';
+      if (tPct) tPct.textContent = transDone ? '১০০%' : '০%';
+      if (tBar) tBar.style.width = transDone ? '100%' : '8%';
+
+      // Sync popup text too
+      const surahName = getSurahLabelByPage(currPage);
+      const rDesc = document.getElementById('resumePopupDesc');
+      const rPTxt = document.getElementById('resumePopupProgText');
+      const rPPct = document.getElementById('resumePopupProgPct');
+      const rPBar = document.getElementById('resumePopupProgBar');
+      const rBtn = document.getElementById('btnResumePopupGo');
+      if (rDesc) rDesc.innerHTML = `আপনি সর্বশেষ <strong>${toBnDigits(currPage)} নম্বর পৃষ্ঠায়</strong> (${surahName}) ছিলেন।`;
+      if (rPTxt) rPTxt.textContent = `পৃষ্ঠা ${toBnDigits(currPage)} / ${toBnDigits(total)}`;
+      if (rPPct) rPPct.textContent = `${toBnDigits(pct)}% সম্পন্ন`;
+      if (rPBar) rPBar.style.width = `${Math.max(3, pct)}%`;
+      if (rBtn) rBtn.textContent = `পৃষ্ঠা ${toBnDigits(currPage)} থেকে পড়া শুরু করি →`;
+    }
+
+    function openResumePopup() {
+      updateAllCardProgressBars();
+      const m = document.getElementById('resumePopupModal');
+      if (m) m.classList.add('show');
+    }
+    function closeResumePopup() {
+      const m = document.getElementById('resumePopupModal');
+      if (m) m.classList.remove('show');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAllCardProgressBars();
+      document.getElementById('btnResumePopupGo')?.addEventListener('click', () => {
+        closeResumePopup();
+        openReaderAt((state.lastReadIndex || 0) + 1);
+      });
+      document.getElementById('btnResumePopupLater')?.addEventListener('click', closeResumePopup);
+      document.getElementById('resumePopupModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'resumePopupModal') closeResumePopup();
+      });
+      // Track Hafezi & Translation mini progress bars
+      document.getElementById('cardHafeziQuran')?.addEventListener('click', () => {
+        localStorage.setItem('mq_hafezi_opened', '1');
+        updateAllCardProgressBars();
+      });
+      document.getElementById('cardTranslatedQuran')?.addEventListener('click', () => {
+        localStorage.setItem('mq_trans_opened', '1');
+        updateAllCardProgressBars();
+      });
+      // Auto-show Resume Popup on home open (once per load so user immediately sees it)
+      setTimeout(() => {
+        if (state.view === 'home') openResumePopup();
+      }, 450);
+    });
+
   </script>
 </body>
 </html>
