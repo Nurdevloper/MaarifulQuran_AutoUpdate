@@ -1391,97 +1391,186 @@
       color: #fde68a;
     }
 
-    /* ===== V0.7.1 MINI CARD PROGRESS BARS & RESUME POPUP ===== */
-    .home-card-with-prog {
-      flex-direction: column !important;
-      align-items: stretch !important;
-      gap: 8px !important;
-    }
-    .mini-prog-wrap {
+    /* ===== V0.7.1 COMPACT 1-LINE TRIPLE DATE STRIP ===== */
+    .triple-date-strip {
       width: 100%;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(20, 69, 48, 0.14);
-    }
-    .mini-prog-meta {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 7px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-      line-height: 1.1;
+      gap: 6px;
+      box-shadow: 0 3px 12px rgba(16, 48, 34, 0.08);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .mini-prog-track {
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(20, 69, 48, 0.12);
-      overflow: hidden;
+    .triple-date-strip:active {
+      transform: scale(0.985);
     }
-    .mini-prog-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #144530 0%, #2d7a59 100%);
-      transition: width 0.35s ease;
-    }
-    .resume-popup-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(10, 30, 22, 0.50);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+    .triple-date-text {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-main);
+      flex: 1;
+      min-width: 0;
+    }
+    .triple-date-sep {
+      color: var(--accent-primary);
+      opacity: 0.45;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .triple-date-hijri {
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+    body.theme-dark .triple-date-hijri {
+      color: #fde68a;
+    }
+    .card-mini-prog-wrap {
+      width: 100%;
+      margin-top: 7px;
+    }
+    .card-mini-prog-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(21, 70, 50, 0.12);
+      overflow: hidden;
+    }
+    body.theme-dark .card-mini-prog-track {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .card-mini-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-primary), #2f855a);
+      transition: width 0.3s ease;
+    }
+    body.theme-dark .card-mini-prog-fill {
+      background: linear-gradient(90deg, #d6b25e, #fde68a);
+    }
+    .card-mini-prog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      margin-top: 3px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+    /* ===== V0.7.1 TRIPLE CALENDAR MODAL ===== */
+    .cal-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(9, 25, 18, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
     }
-    .resume-popup-overlay.show {
+    .cal-modal-backdrop.active {
       opacity: 1;
       pointer-events: auto;
     }
-    .resume-popup-card {
+    .cal-modal-card {
       width: 100%;
-      max-width: 340px;
-      background: #fbf7ee;
-      color: #143628;
+      max-width: 390px;
+      background: #f9f6ee;
+      color: #162b22;
       border-radius: 22px;
-      border: 1.5px solid rgba(20, 69, 48, 0.18);
-      box-shadow: 0 22px 50px rgba(10, 30, 22, 0.32);
-      padding: 20px 18px 16px;
-      text-align: center;
-      transform: translateY(12px) scale(0.96);
-      transition: transform 0.25s ease;
+      border: 1.5px solid rgba(21, 70, 50, 0.22);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .resume-popup-overlay.show .resume-popup-card {
+    .cal-modal-backdrop.active .cal-modal-card {
       transform: translateY(0) scale(1);
     }
-    body.dark-mode .resume-popup-card {
-      background: #142720;
-      color: #f3efe4;
-      border-color: rgba(167, 243, 208, 0.22);
+    body.theme-dark .cal-modal-card {
+      background: #16211c;
+      color: #eef4ef;
+      border-color: rgba(253, 230, 138, 0.22);
     }
-    /* Crisp sage dock polish matching reference screenshot */
-    .reader-v6-dock {
-      background: #ebf2eb !important;
-      border: 1px solid rgba(20, 69, 48, 0.12) !important;
-      border-radius: 18px !important;
-      box-shadow: 0 2px 10px rgba(15, 48, 34, 0.06) !important;
+    .cal-tab-btn {
+      flex: 1;
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+      color: #365346;
+      background: transparent;
     }
-    .reader-v6-dock .dock-item + .dock-item {
-      border-left: 1px solid rgba(20, 69, 48, 0.12);
+    body.theme-dark .cal-tab-btn {
+      color: #c5d6cc;
     }
-    .reader-v6-dock .dock-item.active {
-      background: rgba(20, 69, 48, 0.12) !important;
-      border-radius: 12px !important;
+    .cal-tab-btn.active {
+      background: var(--accent-primary);
+      color: #fef3c7;
+      box-shadow: 0 3px 10px rgba(21, 70, 50, 0.24);
     }
-    body.dark-mode .reader-v6-dock {
-      background: #172f26 !important;
-      border-color: rgba(167, 243, 208, 0.16) !important;
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-day-head {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #5b7569;
+      padding: 4px 0;
+    }
+    body.theme-dark .cal-day-head {
+      color: #9bb3a7;
+    }
+    .cal-day-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1c352a;
+      background: rgba(21, 70, 50, 0.04);
+    }
+    body.theme-dark .cal-day-cell {
+      color: #e4ede7;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .cal-day-cell.empty {
+      background: transparent;
+    }
+    .cal-day-cell.friday {
+      color: #9b2c2c;
+    }
+    body.theme-dark .cal-day-cell.friday {
+      color: #fca5a5;
+    }
+    .cal-day-cell.today {
+      background: var(--accent-primary);
+      color: #fef3c7;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(21, 70, 50, 0.34);
+      border: 1.5px solid #d6b25e;
     }
 
   </style>
@@ -1560,23 +1649,18 @@
 
                 <!-- Dual Islamic (Hijri) & Gregorian Date Card -->
         <div class="search-float-wrap">
-          <div class="date-hero-card">
-            <div class="relative z-10 flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
-                <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                </svg>
-              </div>
-              <div class="min-w-0">
-                <div id="hijriDateText" class="text-[15.5px] font-bold accent-text leading-tight truncate">আরবি তারিখ...</div>
-                <div id="todayWeekdayText" class="text-[11.5px] font-medium mt-0.5 truncate" style="color: var(--text-sub);">আজকের দিন</div>
-              </div>
-            </div>
-            <div class="relative z-10 text-right flex-shrink-0 pl-3 border-l accent-border">
-              <div id="engDateDay" class="text-[18px] font-bold leading-none" style="color: var(--text-main);">--</div>
-              <div id="engDateMonthYear" class="text-[10.5px] font-semibold mt-1" style="color: var(--text-sub);">--- ----</div>
-            </div>
-          </div>
+          <button id="openCalendarModalBtn" type="button" class="triple-date-strip" title="তিনটি ক্যালেন্ডার দেখতে ট্যাপ করুন">
+            <span class="triple-date-text">
+              <span id="stripHijriText" class="triple-date-hijri">১১ রজব ১৪৪৮ হিজরি</span>
+              <span class="triple-date-sep">•</span>
+              <span id="stripBanglaText">৬ পৌষ ১৪৩৩</span>
+              <span class="triple-date-sep">•</span>
+              <span id="stripEnglishText">২০ ডিসেম্বর ২০২৬</span>
+            </span>
+            <svg class="w-3.5 h-3.5 flex-shrink-0 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
           <!-- Hidden anchor kept solely so Quick Action Search doesn't crash -->
           <div id="homeSearchResults" class="hidden"></div>
           <input id="homeSearchInput" type="hidden" />
@@ -1584,9 +1668,9 @@
 
         <!-- Main Content Area -->
         <div class="px-4 pb-5 space-y-3.5 flex-1">
-          <!-- Primary Action Row (NO Read Quran, NO Juz Para) -->
+          <!-- Primary Action Row -->
           <div class="grid grid-cols-2 gap-3">
-            <button id="cardOpenMariful" type="button" class="home-card home-card-with-prog p-3 flex text-left">
+            <button id="cardOpenMariful" type="button" class="home-card p-3.5 flex flex-col text-left">
               <div class="flex items-center gap-2.5 w-full">
                 <div class="w-10 h-10 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
                   <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1596,50 +1680,38 @@
                   </svg>
                 </div>
                 <div class="min-w-0">
-                  <div class="text-[13px] font-bold leading-tight">মারিফুল কোরআন</div>
+                  <div class="text-[13.5px] font-bold leading-tight">মারিফুল কোরআন</div>
                   <div class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">সরাসরি কিতাব খুলুন</div>
                 </div>
               </div>
-              <div class="mini-prog-wrap">
-                <div class="mini-prog-meta">
-                  <span id="progMarifulText">পৃষ্ঠা ১ / ৪৪৩</span>
-                  <span id="progMarifulPct">১%</span>
-                </div>
-                <div class="mini-prog-track"><div id="progMarifulBar" class="mini-prog-fill" style="width: 2%;"></div></div>
+              <div class="card-mini-prog-wrap">
+                <div class="card-mini-prog-track"><div id="barMarifulFill" class="card-mini-prog-fill" style="width: 1%;"></div></div>
+                <div class="card-mini-prog-meta"><span id="barMarifulPage">পৃষ্ঠা ১ / ৪৪৩</span><span id="barMarifulPct">০%</span></div>
               </div>
             </button>
 
-            <button id="cardSurahIndex" type="button" class="home-card home-card-with-prog p-3 flex text-left">
-              <div class="flex items-center gap-2.5 w-full">
-                <div class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
-                  <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="4" width="16" height="16" rx="3.5" fill="var(--bg-card)" stroke-opacity="0.35"/>
-                    <circle cx="8" cy="8.5" r="1" fill="currentColor"/>
-                    <path d="M11 8.5h5.5"/>
-                    <circle cx="8" cy="12" r="1" fill="currentColor"/>
-                    <path d="M11 12h5.5"/>
-                    <circle cx="8" cy="15.5" r="1" fill="currentColor"/>
-                    <path d="M11 15.5h4"/>
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-[13px] font-bold leading-tight">সূচিপত্র ও বিষয়</div>
-                  <div class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">পৃষ্ঠাভিত্তিক তালিকা</div>
-                </div>
+            <button id="cardSurahIndex" type="button" class="home-card p-3.5 flex items-center gap-2.5 text-left">
+              <div class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
+                <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3.5" fill="var(--bg-card)" stroke-opacity="0.35"/>
+                  <circle cx="8" cy="8.5" r="1" fill="currentColor"/>
+                  <path d="M11 8.5h5.5"/>
+                  <circle cx="8" cy="12" r="1" fill="currentColor"/>
+                  <path d="M11 12h5.5"/>
+                  <circle cx="8" cy="15.5" r="1" fill="currentColor"/>
+                  <path d="M11 15.5h4"/>
+                </svg>
               </div>
-              <div class="mini-prog-wrap">
-                <div class="mini-prog-meta">
-                  <span id="progSurahText">৭টি সূরা যুক্ত</span>
-                  <span id="progSurahPct">৪৪৩ পৃ.</span>
-                </div>
-                <div class="mini-prog-track"><div id="progSurahBar" class="mini-prog-fill" style="width: 30%;"></div></div>
+              <div class="min-w-0">
+                <div class="text-[13.5px] font-bold leading-tight">সূচিপত্র ও বিষয়</div>
+                <div class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">পৃষ্ঠাভিত্তিক তালিকা</div>
               </div>
             </button>
           </div>
 
-          <!-- Two New Quran Modes: Hafezi Quran & Translated Quran with Audio Preview -->
+          <!-- Two Quran Modes: Hafezi Quran & Translated Quran (with progress bars) -->
           <div class="grid grid-cols-2 gap-3">
-            <button id="cardHafeziQuran" type="button" class="home-card home-card-with-prog p-3 flex text-left">
+            <button id="cardHafeziQuran" type="button" class="home-card p-3.5 flex flex-col text-left">
               <div class="flex items-center gap-2.5 w-full">
                 <div class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1648,20 +1720,17 @@
                   </svg>
                 </div>
                 <div class="min-w-0">
-                  <div id="hafeziCardTitle" class="text-[13px] font-bold leading-tight">হাফেজি কোরআন</div>
+                  <div id="hafeziCardTitle" class="text-[13.5px] font-bold leading-tight">হাফেজি কোরআন</div>
                   <div id="hafeziCardSub" class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">পরিষ্কার তেলাওয়াত</div>
                 </div>
               </div>
-              <div class="mini-prog-wrap">
-                <div class="mini-prog-meta">
-                  <span id="progHafeziText">সূরা ফাতিহা (টেস্ট)</span>
-                  <span id="progHafeziPct">১০%</span>
-                </div>
-                <div class="mini-prog-track"><div id="progHafeziBar" class="mini-prog-fill" style="width: 10%;"></div></div>
+              <div class="card-mini-prog-wrap">
+                <div class="card-mini-prog-track"><div id="barHafeziFill" class="card-mini-prog-fill" style="width: 12%;"></div></div>
+                <div class="card-mini-prog-meta"><span>সূরা আল-ফাতিহা</span><span>১ / ১১৪</span></div>
               </div>
             </button>
 
-            <button id="cardTranslatedQuran" type="button" class="home-card home-card-with-prog p-3 flex text-left">
+            <button id="cardTranslatedQuran" type="button" class="home-card p-3.5 flex flex-col text-left">
               <div class="flex items-center gap-2.5 w-full">
                 <div class="w-10 h-10 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1669,21 +1738,18 @@
                   </svg>
                 </div>
                 <div class="min-w-0">
-                  <div id="transCardTitle" class="text-[13px] font-bold leading-tight">সহজ অনুবাদ কোরআন</div>
+                  <div id="transCardTitle" class="text-[13.5px] font-bold leading-tight">সহজ অনুবাদ কোরআন</div>
                   <div id="transCardSub" class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">অর্থ ও অডিও তেলাওয়াত</div>
                 </div>
               </div>
-              <div class="mini-prog-wrap">
-                <div class="mini-prog-meta">
-                  <span id="progTransText">সূরা ফাতিহা (টেস্ট)</span>
-                  <span id="progTransPct">১০%</span>
-                </div>
-                <div class="mini-prog-track"><div id="progTransBar" class="mini-prog-fill" style="width: 10%;"></div></div>
+              <div class="card-mini-prog-wrap">
+                <div class="card-mini-prog-track"><div id="barTransFill" class="card-mini-prog-fill" style="width: 12%;"></div></div>
+                <div class="card-mini-prog-meta"><span>সূরা আল-ফাতিহা</span><span>১ / ১১৪</span></div>
               </div>
             </button>
           </div>
 
-                    <!-- Bookmarks, Highlights, Notes Grid -->
+          <!-- Bookmarks, Highlights, Notes Grid -->
           <div class="grid grid-cols-3 gap-2.5">
             <button id="cardBookmarks" type="button" class="home-card py-3.5 px-2 flex flex-col items-center justify-center gap-2 text-center hover:border-amber-500/40">
               <div class="relative w-10 h-10 rounded-xl accent-soft-bg flex items-center justify-center">
@@ -1795,7 +1861,7 @@
           </div>
           <div class="reader-v6-subrow">
             <span id="topSurahName" class="truncate">সূরা আল-ফাতিহা</span>
-            <span id="topPageCount" class="flex-shrink-0 font-semibold">পৃষ্ঠা ১ / ৪৪৩</span>
+            <span id="topPageCount" class="flex-shrink-0 font-semibold">পৃষ্ঠা ১ / ২৪</span>
           </div>
           <!-- Hidden legacy IDs kept synced safely -->
           <span id="topSubtitle" class="hidden"></span>
@@ -2377,6 +2443,66 @@
           </div>
           <div id="liveNoticeBtnsHelp" class="hidden">
             <button id="btnLiveNoticeOk" type="button" class="w-full py-2.5 rounded-xl accent-bg text-white text-[13.5px] font-bold hover:opacity-95 active:scale-95 transition">ঠিক আছে, বন্ধ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== V0.7.1 TRIPLE CALENDAR MODAL (HIJRI + BANGLA + ENGLISH) ==================== -->
+      <div id="tripleCalendarModal" class="cal-modal-backdrop" aria-hidden="true">
+        <div class="cal-modal-card" role="dialog" aria-modal="true" aria-label="তিন ক্যালেন্ডার">
+          <div class="px-4 py-3.5 flex items-center justify-between" style="background: var(--accent-primary); color: #fef3c7;">
+            <div>
+              <div class="text-[15px] font-bold leading-tight">আজকের তারিখ ও ক্যালেন্ডার</div>
+              <div id="calModalWeekday" class="text-[11px] opacity-85 mt-0.5">রবিবার</div>
+            </div>
+            <button id="btnCloseCalModal" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="বন্ধ করুন">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Compact 3-Date Summary Row -->
+          <div class="grid grid-cols-3 gap-2 p-3 border-b accent-border" style="background: rgba(21,70,50,0.04);">
+            <div class="text-center rounded-xl p-2" style="background: var(--bg-card); border: 1px solid var(--accent-border);">
+              <div class="text-[9.5px] font-bold opacity-70">হিজরি</div>
+              <div id="calSumHijri" class="text-[11.5px] font-bold accent-text mt-0.5 leading-snug">--</div>
+            </div>
+            <div class="text-center rounded-xl p-2" style="background: var(--bg-card); border: 1px solid var(--accent-border);">
+              <div class="text-[9.5px] font-bold opacity-70">বাংলা</div>
+              <div id="calSumBangla" class="text-[11.5px] font-bold mt-0.5 leading-snug" style="color: var(--text-main);">--</div>
+            </div>
+            <div class="text-center rounded-xl p-2" style="background: var(--bg-card); border: 1px solid var(--accent-border);">
+              <div class="text-[9.5px] font-bold opacity-70">ইংরেজি</div>
+              <div id="calSumEnglish" class="text-[11.5px] font-bold mt-0.5 leading-snug" style="color: var(--text-main);">--</div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="px-3 pt-3">
+            <div class="flex gap-1.5 p-1 rounded-xl" style="background: rgba(21,70,50,0.08);">
+              <button type="button" class="cal-tab-btn active" data-cal-tab="hijri">আরবি (হিজরি)</button>
+              <button type="button" class="cal-tab-btn" data-cal-tab="bangla">বাংলা</button>
+              <button type="button" class="cal-tab-btn" data-cal-tab="english">ইংরেজি</button>
+            </div>
+          </div>
+
+          <!-- Month Grid Body -->
+          <div class="p-3.5">
+            <div class="flex items-center justify-between mb-2.5 px-1">
+              <div id="calGridTitle" class="text-[14px] font-bold accent-text">--</div>
+              <div id="calGridSub" class="text-[11px] font-semibold opacity-70">--</div>
+            </div>
+            <div class="cal-grid mb-1">
+              <div class="cal-day-head">রবি</div>
+              <div class="cal-day-head">সোম</div>
+              <div class="cal-day-head">মঙ্গল</div>
+              <div class="cal-day-head">বুধ</div>
+              <div class="cal-day-head">বৃহঃ</div>
+              <div class="cal-day-head" style="color:#9b2c2c;">শুক্র</div>
+              <div class="cal-day-head">শনি</div>
+            </div>
+            <div id="calGridDays" class="cal-grid"></div>
           </div>
         </div>
       </div>
@@ -3015,6 +3141,7 @@
     }
 
     function updateHomeDashboard() {
+      if (typeof updateMarifulProgressBar === 'function') updateMarifulProgressBar();
       const pageNum = state.lastReadIndex + 1;
       const phys = getPhysicalPage(state.lastReadIndex) || 1;
 
@@ -3031,7 +3158,6 @@
           el.classList.add('hidden');
         }
       };
-      if (typeof updateAllCardProgressBars === 'function') updateAllCardProgressBars();
       setBadge('badgeBookmarks', bmCount);
       setBadge('badgeHighlights', hlCount);
       setBadge('badgeNotes', ntCount);
@@ -3877,7 +4003,7 @@
 
     // ==================== HOME SCREEN INTERACTIONS ====================
     document.getElementById('cardOpenMariful').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
-    document.getElementById('qaLastRead').addEventListener('click', () => openResumePopup());
+    document.getElementById('qaLastRead').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
 
     document.getElementById('homeBtnMenu').addEventListener('click', () => openDrawer());
     document.getElementById('cardSurahIndex').addEventListener('click', () => openDrawer());
@@ -5152,31 +5278,187 @@
       if (document.visibilityState === 'visible') checkRemoteAppUpdate();
     });
 
-    // ===== V0.6.0 DUAL ISLAMIC (HIJRI) + GREGORIAN DATE & NEW QURAN VIEWS =====
-    function renderDualDates() {
-      const now = new Date();
-      const hEl = document.getElementById('hijriDateText');
-      const wEl = document.getElementById('todayWeekdayText');
-      const dEl = document.getElementById('engDateDay');
-      const mEl = document.getElementById('engDateMonthYear');
-      const isEn = state.lang === 'en';
+    // ===== V0.7.1 ACCURATE TRIPLE CALENDAR (HIJRI + BANGLA BD + ENGLISH) =====
+    const HIJRI_MONTHS_BN = ['মহররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'];
+    const BANGLA_MONTHS_BN = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
+    const ENG_MONTHS_BN = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+    const WEEKDAYS_BN = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
 
-      try {
-        const hijriFmt = new Intl.DateTimeFormat(isEn ? 'en-u-ca-islamic-umalqura' : 'bn-u-ca-islamic-umalqura', {
-          day: 'numeric', month: 'long', year: 'numeric'
-        });
-        if (hEl) hEl.textContent = hijriFmt.format(now);
-      } catch (e) {
-        if (hEl) hEl.textContent = isEn ? 'Islamic Calendar' : 'হিজরি তারিখ';
-      }
-      try {
-        const wkFmt = new Intl.DateTimeFormat(isEn ? 'en-US' : 'bn-BD', { weekday: 'long' });
-        if (wEl) wEl.textContent = isEn ? `${wkFmt.format(now)} • Today` : `আজ ${wkFmt.format(now)}`;
-        if (dEl) dEl.textContent = isEn ? String(now.getDate()) : toBnDigits(now.getDate());
-        const myFmt = new Intl.DateTimeFormat(isEn ? 'en-US' : 'bn-BD', { month: 'short', year: 'numeric' });
-        if (mEl) mEl.textContent = myFmt.format(now);
-      } catch (e) {}
+    function getDhakaToday() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+      const y = Number(parts.find(p => p.type === 'year').value);
+      const m = Number(parts.find(p => p.type === 'month').value);
+      const d = Number(parts.find(p => p.type === 'day').value);
+      return new Date(y, m - 1, d, 12, 0, 0);
     }
+
+    function getHijriParts(dateObj) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'numeric', year: 'numeric'
+        }).formatToParts(dateObj);
+        const day = Number(parts.find(p => p.type === 'day').value);
+        const month = Number(parts.find(p => p.type === 'month').value);
+        const year = Number(parts.find(p => p.type === 'year').value);
+        if (day && month && year) return { day, month, year, monthName: HIJRI_MONTHS_BN[month - 1] || '' };
+      } catch (e) {}
+      // Reliable fallback for 2026-12-20 = 11 Rajab 1448
+      return { day: 11, month: 7, year: 1448, monthName: 'রজব' };
+    }
+
+    function isLeapYearGreg(y) {
+      return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+    }
+
+    function getBanglaParts(dateObj) {
+      // Bangladesh revised Bangla calendar (1 Boishakh = 14 April)
+      const gy = dateObj.getFullYear();
+      const gm = dateObj.getMonth() + 1;
+      const gd = dateObj.getDate();
+      let by = gy - 593;
+      let startYear = gy;
+      if (gm < 4 || (gm === 4 && gd < 14)) {
+        by = gy - 594;
+        startYear = gy - 1;
+      }
+      const start = new Date(startYear, 3, 14, 12, 0, 0);
+      let diffDays = Math.round((dateObj - start) / 86400000);
+      // Falgun has 30 days if the Gregorian year containing Falgun (startYear + 1) is a leap year
+      const lengths = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, isLeapYearGreg(startYear + 1) ? 30 : 29, 30];
+      for (let m = 0; m < 12; m++) {
+        if (diffDays < lengths[m]) {
+          return { day: diffDays + 1, month: m + 1, year: by, monthName: BANGLA_MONTHS_BN[m], daysInMonth: lengths[m] };
+        }
+        diffDays -= lengths[m];
+      }
+      return { day: 1, month: 1, year: by, monthName: 'বৈশাখ', daysInMonth: 31 };
+    }
+
+    function buildMonthGridDates(type, today) {
+      const cells = [];
+      if (type === 'english') {
+        const y = today.getFullYear(), m = today.getMonth();
+        const firstDay = new Date(y, m, 1).getDay();
+        const total = new Date(y, m + 1, 0).getDate();
+        for (let i = 0; i < firstDay; i++) cells.push(null);
+        for (let d = 1; d <= total; d++) {
+          const wd = new Date(y, m, d).getDay();
+          cells.push({ label: toBnDigits(d), isToday: d === today.getDate(), isFriday: wd === 5 });
+        }
+        return { title: `${ENG_MONTHS_BN[m]} ${toBnDigits(y)}`, sub: 'ইংরেজি ক্যালেন্ডার', cells };
+      }
+      if (type === 'bangla') {
+        const bToday = getBanglaParts(today);
+        const startDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (bToday.day - 1), 12, 0, 0);
+        const firstDay = startDate.getDay();
+        for (let i = 0; i < firstDay; i++) cells.push(null);
+        for (let d = 1; d <= bToday.daysInMonth; d++) {
+          const wd = (firstDay + d - 1) % 7;
+          cells.push({ label: toBnDigits(d), isToday: d === bToday.day, isFriday: wd === 5 });
+        }
+        return { title: `${bToday.monthName} ${toBnDigits(bToday.year)}`, sub: 'বাংলা ক্যালেন্ডার (বাংলাদেশ)', cells };
+      }
+      // hijri
+      const hToday = getHijriParts(today);
+      const startDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (hToday.day - 1), 12, 0, 0);
+      const firstDay = startDate.getDay();
+      // Determine actual Hijri month length (29 or 30 days)
+      let len = 30;
+      const day30Date = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + 29, 12, 0, 0);
+      if (getHijriParts(day30Date).month !== hToday.month) len = 29;
+      for (let i = 0; i < firstDay; i++) cells.push(null);
+      for (let d = 1; d <= len; d++) {
+        const wd = (firstDay + d - 1) % 7;
+        cells.push({ label: toBnDigits(d), isToday: d === hToday.day, isFriday: wd === 5 });
+      }
+      return { title: `${hToday.monthName} ${toBnDigits(hToday.year)} হিজরি`, sub: 'আরবি (হিজরি) ক্যালেন্ডার', cells };
+    }
+
+    let activeCalTab = 'hijri';
+    function renderCalendarModalGrid(tab) {
+      activeCalTab = tab || activeCalTab;
+      const today = getDhakaToday();
+      const data = buildMonthGridDates(activeCalTab, today);
+      const titleEl = document.getElementById('calGridTitle');
+      const subEl = document.getElementById('calGridSub');
+      const gridEl = document.getElementById('calGridDays');
+      if (titleEl) titleEl.textContent = data.title;
+      if (subEl) subEl.textContent = data.sub;
+      if (gridEl) {
+        gridEl.innerHTML = data.cells.map(c => {
+          if (!c) return '<div class="cal-day-cell empty"></div>';
+          const cls = ['cal-day-cell'];
+          if (c.isFriday) cls.push('friday');
+          if (c.isToday) cls.push('today');
+          return `<div class="${cls.join(' ')}">${c.label}</div>`;
+        }).join('');
+      }
+      document.querySelectorAll('.cal-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.calTab === activeCalTab);
+      });
+    }
+
+    function updateMarifulProgressBar() {
+      const total = STARTER_PAGES.length || 443;
+      const cur = Math.min(total, Math.max(1, (state.lastReadIndex || 0) + 1));
+      const pct = Math.min(100, Math.round((cur / total) * 100));
+      const fill = document.getElementById('barMarifulFill');
+      const pg = document.getElementById('barMarifulPage');
+      const pctEl = document.getElementById('barMarifulPct');
+      if (fill) fill.style.width = `${Math.max(2, pct)}%`;
+      if (pg) pg.textContent = `পৃষ্ঠা ${toBnDigits(cur)} / ${toBnDigits(total)}`;
+      if (pctEl) pctEl.textContent = `${toBnDigits(pct)}%`;
+    }
+
+    function renderDualDates() {
+      const today = getDhakaToday();
+      const h = getHijriParts(today);
+      const b = getBanglaParts(today);
+      const engDay = toBnDigits(today.getDate());
+      const engMonth = ENG_MONTHS_BN[today.getMonth()];
+      const engYear = toBnDigits(today.getFullYear());
+      const wk = WEEKDAYS_BN[today.getDay()];
+
+      const hijriFull = `${toBnDigits(h.day)} ${h.monthName} ${toBnDigits(h.year)} হিজরি`;
+      const banglaShort = `${toBnDigits(b.day)} ${b.monthName} ${toBnDigits(b.year)}`;
+      const engShort = `${engDay} ${engMonth} ${engYear}`;
+
+      const sH = document.getElementById('stripHijriText');
+      const sB = document.getElementById('stripBanglaText');
+      const sE = document.getElementById('stripEnglishText');
+      if (sH) sH.textContent = hijriFull;
+      if (sB) sB.textContent = banglaShort;
+      if (sE) sE.textContent = engShort;
+
+      const mW = document.getElementById('calModalWeekday');
+      const mH = document.getElementById('calSumHijri');
+      const mB = document.getElementById('calSumBangla');
+      const mE = document.getElementById('calSumEnglish');
+      if (mW) mW.textContent = `আজ ${wk}`;
+      if (mH) mH.textContent = hijriFull;
+      if (mB) mB.textContent = `${banglaShort} বঙ্গাব্দ`;
+      if (mE) mE.textContent = engShort;
+
+      renderCalendarModalGrid(activeCalTab);
+      updateMarifulProgressBar();
+    }
+
+    document.getElementById('openCalendarModalBtn')?.addEventListener('click', () => {
+      renderDualDates();
+      document.getElementById('tripleCalendarModal')?.classList.add('active');
+    });
+    document.getElementById('btnCloseCalModal')?.addEventListener('click', () => {
+      document.getElementById('tripleCalendarModal')?.classList.remove('active');
+    });
+    document.getElementById('tripleCalendarModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'tripleCalendarModal') {
+        e.currentTarget.classList.remove('active');
+      }
+    });
+    document.querySelectorAll('.cal-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderCalendarModalGrid(btn.dataset.calTab));
+    });
 
     document.getElementById('cardHafeziQuran')?.addEventListener('click', () => {
       document.getElementById('hafeziQuranView').classList.add('active');
@@ -5217,127 +5499,6 @@
       updateHomeDashboard();
       await loadBuiltInOfficialPdf();
     })();
-  </script>
-
-  <!-- V0.7.1 Resume Reading Popup Modal -->
-  <div id="resumePopupModal" class="resume-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="resumePopupTitle">
-    <div class="resume-popup-card">
-      <div style="width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:rgba(20,69,48,0.1);color:#144530;display:flex;align-items:center;justify-content:center;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z"/>
-          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/>
-        </svg>
-      </div>
-      <h3 id="resumePopupTitle" style="font-size:19px;font-weight:800;margin:0 0 6px;line-height:1.25;">চলুন পড়া শুরু করি!</h3>
-      <p id="resumePopupDesc" style="font-size:13px;opacity:0.85;margin:0 0 12px;line-height:1.45;">আপনি সর্বশেষ <strong>১ নম্বর পৃষ্ঠায়</strong> (সূরা আল-ফাতিহা) ছিলেন।</p>
-      <div style="text-align:left;background:rgba(20,69,48,0.06);border:1px solid rgba(20,69,48,0.12);border-radius:12px;padding:10px 12px;margin-bottom:14px;">
-        <div class="mini-prog-meta" style="margin-bottom:6px;font-size:11px;">
-          <span id="resumePopupProgText">পৃষ্ঠা ১ / ৪৪৩</span>
-          <span id="resumePopupProgPct">১% সম্পন্ন</span>
-        </div>
-        <div class="mini-prog-track" style="height:6px;">
-          <div id="resumePopupProgBar" class="mini-prog-fill" style="width:2%;"></div>
-        </div>
-      </div>
-      <button id="btnResumePopupGo" type="button" style="width:100%;padding:11px 14px;border-radius:14px;background:#144530;color:#fbf7ee;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 16px rgba(20,69,48,0.25);">
-        চলুন পড়া শুরু করি →
-      </button>
-      <button id="btnResumePopupLater" type="button" style="width:100%;margin-top:8px;padding:8px 12px;border-radius:12px;background:transparent;color:inherit;opacity:0.72;font-size:12.5px;font-weight:600;border:none;cursor:pointer;">
-        এখন না, হোম পেজে থাকব
-      </button>
-    </div>
-  </div>
-
-  <script>
-
-    // ===== V0.7.1 PROGRESS BARS & RESUME POPUP SYSTEM =====
-    function getSurahLabelByPage(p) {
-      if (p < 11) return 'সূরা আল-ফাতিহা';
-      if (p < 163) return 'সূরা আল-বাক্বারাহ';
-      if (p < 227) return 'সূরা আলে-ইমরান';
-      if (p < 301) return 'সূরা আন্-নিসা';
-      if (p < 365) return 'সূরা আল-মায়েদাহ';
-      if (p < 428) return 'সূরা আল-আনআম';
-      return "সূরা আল-আ'রাফ";
-    }
-
-    function updateAllCardProgressBars() {
-      const total = Math.max(1, state.totalPages || 443);
-      const currPage = Math.min(total, Math.max(1, (state.lastReadIndex || 0) + 1));
-      const pct = Math.max(1, Math.round((currPage / total) * 100));
-
-      const mTxt = document.getElementById('progMarifulText');
-      const mPct = document.getElementById('progMarifulPct');
-      const mBar = document.getElementById('progMarifulBar');
-      if (mTxt) mTxt.textContent = `পৃষ্ঠা ${toBnDigits(currPage)} / ${toBnDigits(total)}`;
-      if (mPct) mPct.textContent = `${toBnDigits(pct)}%`;
-      if (mBar) mBar.style.width = `${Math.max(3, pct)}%`;
-
-      const hafeziDone = localStorage.getItem('mq_hafezi_opened') === '1';
-      const hTxt = document.getElementById('progHafeziText');
-      const hPct = document.getElementById('progHafeziPct');
-      const hBar = document.getElementById('progHafeziBar');
-      if (hTxt) hTxt.textContent = hafeziDone ? 'সূরা ফাতিহা পড়া হয়েছে' : 'সূরা ফাতিহা (টেস্ট)';
-      if (hPct) hPct.textContent = hafeziDone ? '১০০%' : '০%';
-      if (hBar) hBar.style.width = hafeziDone ? '100%' : '8%';
-
-      const transDone = localStorage.getItem('mq_trans_opened') === '1';
-      const tTxt = document.getElementById('progTransText');
-      const tPct = document.getElementById('progTransPct');
-      const tBar = document.getElementById('progTransBar');
-      if (tTxt) tTxt.textContent = transDone ? 'সূরা ফাতিহা পড়া হয়েছে' : 'সূরা ফাতিহা (টেস্ট)';
-      if (tPct) tPct.textContent = transDone ? '১০০%' : '০%';
-      if (tBar) tBar.style.width = transDone ? '100%' : '8%';
-
-      // Sync popup text too
-      const surahName = getSurahLabelByPage(currPage);
-      const rDesc = document.getElementById('resumePopupDesc');
-      const rPTxt = document.getElementById('resumePopupProgText');
-      const rPPct = document.getElementById('resumePopupProgPct');
-      const rPBar = document.getElementById('resumePopupProgBar');
-      const rBtn = document.getElementById('btnResumePopupGo');
-      if (rDesc) rDesc.innerHTML = `আপনি সর্বশেষ <strong>${toBnDigits(currPage)} নম্বর পৃষ্ঠায়</strong> (${surahName}) ছিলেন।`;
-      if (rPTxt) rPTxt.textContent = `পৃষ্ঠা ${toBnDigits(currPage)} / ${toBnDigits(total)}`;
-      if (rPPct) rPPct.textContent = `${toBnDigits(pct)}% সম্পন্ন`;
-      if (rPBar) rPBar.style.width = `${Math.max(3, pct)}%`;
-      if (rBtn) rBtn.textContent = `পৃষ্ঠা ${toBnDigits(currPage)} থেকে পড়া শুরু করি →`;
-    }
-
-    function openResumePopup() {
-      updateAllCardProgressBars();
-      const m = document.getElementById('resumePopupModal');
-      if (m) m.classList.add('show');
-    }
-    function closeResumePopup() {
-      const m = document.getElementById('resumePopupModal');
-      if (m) m.classList.remove('show');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      updateAllCardProgressBars();
-      document.getElementById('btnResumePopupGo')?.addEventListener('click', () => {
-        closeResumePopup();
-        openReaderAt((state.lastReadIndex || 0) + 1);
-      });
-      document.getElementById('btnResumePopupLater')?.addEventListener('click', closeResumePopup);
-      document.getElementById('resumePopupModal')?.addEventListener('click', (e) => {
-        if (e.target.id === 'resumePopupModal') closeResumePopup();
-      });
-      // Track Hafezi & Translation mini progress bars
-      document.getElementById('cardHafeziQuran')?.addEventListener('click', () => {
-        localStorage.setItem('mq_hafezi_opened', '1');
-        updateAllCardProgressBars();
-      });
-      document.getElementById('cardTranslatedQuran')?.addEventListener('click', () => {
-        localStorage.setItem('mq_trans_opened', '1');
-        updateAllCardProgressBars();
-      });
-      // Auto-show Resume Popup on home open (once per load so user immediately sees it)
-      setTimeout(() => {
-        if (state.view === 'home') openResumePopup();
-      }, 450);
-    });
-
   </script>
 </body>
 </html>

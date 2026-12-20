@@ -4,12 +4,12 @@
 
 ## প্রথমবার ইনস্টল
 
-1. **Actions → Build Android APK and iOS IPA → Run workflow** চালান।
-2. রান সফল হলে **Releases → Maariful Quran Initial Installers** থেকে APK ও IPA নামান।
+1. **Actions → Build Android APK and iOS IPA → Run workflow** চালান; default `android`, চাইলে `ios` বা `both` বাছুন।
+2. Actions run-এর artifact থেকে নির্বাচিত installer নামান। `both` বাছলে **Releases → Maariful Quran Initial Installers** থেকেও দুটোই পাবেন।
 3. Android-এ APK ইনস্টল করুন। iOS-এ unsigned IPA-টি Sideloadly/AltStore দিয়ে সাইন করে ইনস্টল করুন।
 4. অ্যাপ ইন্টারনেটে চালু রেখে খুলুন।
 
-পুরোনো `Maarifulquran_Live` অ্যাপটি আগের আপডেট ঠিকানায় তৈরি। নতুন রিপোজিটরিতে যেতে নতুন APK ও IPA একবার ইনস্টল করতে হবে।
+পুরোনো `Maarifulquran_Live` অ্যাপটি আগের আপডেট ঠিকানায় তৈরি। নতুন রিপোজিটরিতে যেতে নতুন Android APK অথবা iOS IPA একবার ইনস্টল করতে হবে।
 
 ## পরের ওয়েব আপডেট
 

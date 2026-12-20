@@ -2,6 +2,16 @@ name: Build Android APK and iOS IPA
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Installer platform to build
+        required: true
+        default: android
+        type: choice
+        options:
+          - android
+          - ios
+          - both
   push:
     branches: [main]
     paths:
@@ -13,7 +23,7 @@ permissions:
 
 jobs:
   build-android:
-    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[ota-only]') }}
+    if: ${{ (github.event_name == 'push' && !contains(github.event.head_commit.message, '[ota-only]')) || (github.event_name == 'workflow_dispatch' && (inputs.target == 'android' || inputs.target == 'both')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -60,7 +70,7 @@ jobs:
           if-no-files-found: error
 
   build-ios:
-    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[ota-only]') }}
+    if: ${{ (github.event_name == 'push' && !contains(github.event.head_commit.message, '[ota-only]')) || (github.event_name == 'workflow_dispatch' && (inputs.target == 'ios' || inputs.target == 'both')) }}
     runs-on: macos-15
     steps:
       - name: Checkout
@@ -120,7 +130,7 @@ jobs:
           if-no-files-found: error
 
   publish-release:
-    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[ota-only]') }}
+    if: ${{ (github.event_name == 'push' && !contains(github.event.head_commit.message, '[ota-only]')) || (github.event_name == 'workflow_dispatch' && inputs.target == 'both') }}
     runs-on: ubuntu-latest
     needs: [build-android, build-ios]
     steps:
