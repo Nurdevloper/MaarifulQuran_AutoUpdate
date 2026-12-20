@@ -3,6 +3,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const vm = require('node:vm');
 const { test } = require('node:test');
 
 test('injects the native updater and aligns the browser version with the OTA release', (t) => {
@@ -28,14 +29,95 @@ test('injects the native updater and aligns the browser version with the OTA rel
 
   assert.match(result, /const CURRENT_APP_VERSION = '1\.0\.12';/);
   assert.match(result, /cap\.registerPlugin\('CapacitorUpdater'\)/);
-  assert.match(result, /updater\.next\(\{ id: bundle\.id \}\)/);
-  assert.ok(result.indexOf("localStorage.setItem('maarif_ota_ver', data.version)") < result.indexOf('await updater.reload()'));
+  assert.match(result, /await updater\.current\(\)/);
+  assert.match(result, /await updater\.set\(\{ id: bundle\.id \}\)/);
+  assert.doesNotMatch(result, /maarif_ota_ver/);
   assert.match(result, /https:\/\/nurdevloper\.github\.io\/MaarifulQuran_AutoUpdate\/version\.json/);
   assert.equal((result.match(/MAARIF_OTA_INJECTED/g) || []).length, 1);
   assert.equal(fs.readFileSync(path.join(source, 'index.html'), 'utf8'), inputHtml);
 
   execFileSync(process.execPath, [injector, source, output, version], { stdio: 'pipe' });
   assert.equal(fs.readFileSync(path.join(output, 'index.html'), 'utf8'), result);
+});
+
+test('retries an update when local storage is ahead of the active native bundle', async (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'maarif-ota-retry-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+
+  const source = path.join(root, 'web');
+  const output = path.join(root, 'dist_web');
+  fs.mkdirSync(source);
+  fs.writeFileSync(path.join(source, 'index.html'), [
+    '<html><body>',
+    "const CURRENT_APP_VERSION = '0.5.0';",
+    'function checkRemoteAppUpdate() {}',
+    '</body></html>',
+  ].join('\n'));
+
+  const injector = path.join(__dirname, 'inject-ota.js');
+  execFileSync(process.execPath, [injector, source, output, '1.0.8'], { stdio: 'pipe' });
+  const html = fs.readFileSync(path.join(output, 'index.html'), 'utf8');
+  const script = html.match(/<!-- MAARIF_OTA_INJECTED -->\s*<script>([\s\S]*?)<\/script>/);
+  assert.ok(script, 'injected native updater script is present');
+
+  const calls = [];
+  let runCheck;
+  const updater = {
+    notifyAppReady: async () => calls.push('ready'),
+    current: async () => {
+      calls.push('current');
+      return { bundle: { id: 'old-bundle', version: '1.0.6' } };
+    },
+    download: async (options) => {
+      calls.push(['download', options]);
+      return { id: 'new-bundle' };
+    },
+    set: async (options) => calls.push(['set', options]),
+  };
+  let localStorageReads = 0;
+  const context = {
+    window: {
+      Capacitor: {
+        isNativePlatform: () => true,
+        Plugins: { CapacitorUpdater: updater },
+      },
+    },
+    document: { readyState: 'complete' },
+    setTimeout: (callback) => {
+      runCheck = callback;
+      return 1;
+    },
+    setInterval: () => 1,
+    fetch: async () => ({
+      ok: true,
+      json: async () => ({
+        version: '1.0.8',
+        url: 'https://example.com/bundle.zip',
+      }),
+    }),
+    localStorage: {
+      getItem: () => {
+        localStorageReads += 1;
+        return '1.0.8';
+      },
+      setItem: () => assert.fail('native update version must not be cached in localStorage'),
+    },
+    Date,
+    console,
+  };
+
+  vm.runInNewContext(script[1], context);
+  assert.equal(typeof runCheck, 'function');
+  await runCheck();
+
+  assert.equal(localStorageReads, 0);
+  assert.equal(calls[0], 'ready');
+  assert.equal(calls[1], 'current');
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[2])), ['download', {
+    url: 'https://example.com/bundle.zip',
+    version: '1.0.8',
+  }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[3])), ['set', { id: 'new-bundle' }]);
 });
 
 test('fails clearly when the input directory has no index.html', (t) => {

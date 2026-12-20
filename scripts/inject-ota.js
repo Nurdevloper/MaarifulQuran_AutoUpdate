@@ -30,6 +30,7 @@ const otaScript = `
 <script>
 (function() {
   var checking = false;
+  var updateErrorShown = false;
 
   async function runOtaCheck() {
     if (checking) return;
@@ -46,21 +47,25 @@ const otaScript = `
       }
       await updater.notifyAppReady();
 
-      var currentVer = localStorage.getItem('maarif_ota_ver') || '${version}';
+      var current = await updater.current();
+      var currentVer = current && current.bundle ? current.bundle.version : '';
       var resp = await fetch('${baseUrl}/version.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!resp.ok) return;
+      if (!resp.ok) throw new Error('OTA manifest request failed with status ' + resp.status);
       var data = await resp.json();
       if (!data || !data.version || !data.url) return;
 
-      if (data.version !== currentVer) {
+      if (String(data.version) !== String(currentVer)) {
+        if (typeof window.showToast === 'function') window.showToast('নতুন আপডেট ডাউনলোড হচ্ছে...');
         var bundle = await updater.download({ url: data.url, version: data.version });
         if (!bundle || !bundle.id) throw new Error('OTA download did not return a bundle ID');
-        await updater.next({ id: bundle.id });
-        localStorage.setItem('maarif_ota_ver', data.version);
-        await updater.reload();
+        await updater.set({ id: bundle.id });
       }
     } catch (e) {
       console.error('[Maarif OTA] Update check failed:', e);
+      if (!updateErrorShown && typeof window.showToast === 'function') {
+        window.showToast('আপডেট হয়নি—ইন্টারনেট চালু রেখে আবার চেষ্টা করুন।');
+        updateErrorShown = true;
+      }
     } finally {
       checking = false;
     }

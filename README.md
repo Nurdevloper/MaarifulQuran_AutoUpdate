@@ -20,6 +20,8 @@
 
 `version.json` নিজে upload করার দরকার নেই; workflow নিজে তৈরি করবে। সাধারণ `web/` update-এ OTA এবং APK/IPA build দুটোই হবে; শুধু OTA চাইলে commit message-এ `[ota-only]` দিন। Native plugin, permission বা app identifier বদলালে নতুন installer-টি ইনস্টল করতে হবে।
 
+Native OTA updater সর্বশেষ সক্রিয় bundle-এর version দেখে; ব্যর্থ update-এর version local storage-এ আটকে থাকে না। আপডেট ব্যর্থ হলে অ্যাপ retry করবে এবং toast দেখাবে।
+
 ## ঠিকানা
 
 - OTA bundle: `https://nurdevloper.github.io/MaarifulQuran_AutoUpdate/bundle.zip`
