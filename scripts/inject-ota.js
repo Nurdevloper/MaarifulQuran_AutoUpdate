@@ -34,6 +34,13 @@ const otaScript = `
   var updater = null;
   var appReadyPromise = null;
 
+  function setOtaStatus(message) {
+    var status = document.getElementById('otaUpdateStatus');
+    if (!status) return;
+    status.textContent = message;
+    status.classList.remove('hidden');
+  }
+
   function initializeNativeUpdater() {
     var cap = window.Capacitor;
     if (!cap || typeof cap.isNativePlatform !== 'function' || !cap.isNativePlatform()) return false;
@@ -66,29 +73,51 @@ const otaScript = `
     checking = true;
     try {
       if (!initializeNativeUpdater()) return;
+      setOtaStatus('লাইভ আপডেট পরীক্ষা হচ্ছে...');
       await appReadyPromise;
 
       var current = await updater.current();
-      var currentVer = current && current.bundle ? current.bundle.version : '';
+      if (!current || !current.bundle || typeof current.bundle.version !== 'string') {
+        throw new Error('Current native bundle version is unavailable');
+      }
+      var currentVer = current.bundle.version;
       var resp = await fetch('${baseUrl}/version.json?t=' + Date.now(), { cache: 'no-store' });
       if (!resp.ok) throw new Error('OTA manifest request failed with status ' + resp.status);
       var data = await resp.json();
-      if (!data || !data.version || !data.url) return;
+      if (!data || (!data.targetVersion && !data.version)) {
+        throw new Error('OTA manifest is missing its version');
+      }
 
       var targetVersion = data.targetVersion || data.version;
-      if (String(targetVersion) !== String(currentVer)) {
-        if (typeof window.showToast === 'function') window.showToast('নতুন আপডেট ডাউনলোড হচ্ছে...');
-        var downloadOptions = {
-          url: data.bundleUrl || data.url,
-          version: targetVersion,
-        };
-        if (Array.isArray(data.manifest)) downloadOptions.manifest = data.manifest;
-        var bundle = await updater.download(downloadOptions);
-        if (!bundle || !bundle.id) throw new Error('OTA download did not return a bundle ID');
-        await updater.set({ id: bundle.id });
+      var updateUrl = data.bundleUrl || data.url;
+      if (!targetVersion || !updateUrl) {
+        throw new Error('OTA manifest is missing its target version or bundle URL');
       }
+      if (String(targetVersion) === String(currentVer)) {
+        setOtaStatus('লাইভ আপডেট সর্বশেষ: ' + targetVersion);
+        return;
+      }
+
+      setOtaStatus('নতুন লাইভ আপডেট পাওয়া গেছে: ' + targetVersion);
+      if (typeof window.showToast === 'function') window.showToast('নতুন আপডেট ডাউনলোড হচ্ছে...');
+      var downloadOptions = {
+        url: updateUrl,
+        version: targetVersion,
+      };
+      if (Array.isArray(data.manifest) && data.manifest.length) {
+        downloadOptions.manifest = data.manifest;
+      } else {
+        var checksum = data.bundleSha256 || data.sha256;
+        if (!checksum) throw new Error('OTA manifest is missing a bundle checksum');
+        downloadOptions.checksum = checksum;
+      }
+      var bundle = await updater.download(downloadOptions);
+      if (!bundle || !bundle.id) throw new Error('OTA download did not return a bundle ID');
+      setOtaStatus('আপডেট প্রস্তুত: ' + targetVersion + ' — অ্যাপ রিলোড হচ্ছে...');
+      await updater.set({ id: bundle.id });
     } catch (e) {
       console.error('[Maarif OTA] Update check failed:', e);
+      setOtaStatus('লাইভ আপডেট ব্যর্থ—আবার চেষ্টা হবে');
       if (!updateErrorShown && typeof window.showToast === 'function') {
         window.showToast('আপডেট হয়নি—ইন্টারনেট চালু রেখে আবার চেষ্টা করুন।');
         updateErrorShown = true;
@@ -101,6 +130,9 @@ const otaScript = `
   function startOtaCheck() {
     setTimeout(runOtaCheck, 1500);
     setInterval(runOtaCheck, 60000);
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'visible') runOtaCheck();
+    });
   }
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {

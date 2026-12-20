@@ -8,6 +8,46 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 const createOtaManifest = require('./create-ota-manifest');
 
+async function runBrowserVersionCheck(currentVersion, release) {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'web', 'index.html'), 'utf8');
+  const start = html.indexOf('async function checkRemoteAppUpdate() {');
+  const end = html.indexOf("window.addEventListener('load'", start);
+  assert.notEqual(start, -1, 'browser update check exists');
+  assert.notEqual(end, -1, 'browser update check is registered');
+
+  const timeouts = [];
+  const navigations = [];
+  const values = new Map();
+  const context = {
+    location: {
+      protocol: 'https:',
+      href: 'https://example.test/?v=old',
+      replace: (url) => navigations.push(url),
+    },
+    fetch: async () => ({ ok: true, json: async () => release }),
+    sessionStorage: {
+      getItem: (key) => values.get(key),
+      setItem: (key, value) => values.set(key, value),
+    },
+    caches: { keys: async () => [], delete: async () => true },
+    navigator: { serviceWorker: { getRegistrations: async () => [] } },
+    setTimeout: (callback) => {
+      timeouts.push(callback);
+      return timeouts.length;
+    },
+    showToast: () => {},
+    URL,
+    window: {},
+    console,
+  };
+  const checker = html.slice(start, end);
+  await vm.runInNewContext(
+    `(async () => { const CURRENT_APP_VERSION = ${JSON.stringify(currentVersion)}; ${checker}; await checkRemoteAppUpdate(); })()`,
+    context,
+  );
+  return { timeouts, navigations };
+}
+
 test('injects the native updater and aligns the browser version with the OTA release', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'maarif-ota-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -42,6 +82,23 @@ test('injects the native updater and aligns the browser version with the OTA rel
 
   execFileSync(process.execPath, [injector, source, output, version], { stdio: 'pipe' });
   assert.equal(fs.readFileSync(path.join(output, 'index.html'), 'utf8'), result);
+});
+
+test('browser update check compares the target bundle version, not the bootstrap version', async () => {
+  const currentRelease = await runBrowserVersionCheck('1.0.12.1', {
+    version: '1.0.12-bootstrap',
+    targetVersion: '1.0.12.1',
+  });
+  assert.equal(currentRelease.timeouts.length, 0);
+  assert.equal(currentRelease.navigations.length, 0);
+
+  const newerRelease = await runBrowserVersionCheck('1.0.12.1', {
+    version: '1.0.13-bootstrap',
+    targetVersion: '1.0.13.1',
+  });
+  assert.equal(newerRelease.timeouts.length, 1);
+  newerRelease.timeouts[0]();
+  assert.equal(new URL(newerRelease.navigations[0]).searchParams.get('v'), '1.0.13.1');
 });
 
 test('retries an update when local storage is ahead of the active native bundle', async (t) => {
@@ -79,6 +136,7 @@ test('retries an update when local storage is ahead of the active native bundle'
     set: async (options) => calls.push(['set', options]),
   };
   let localStorageReads = 0;
+  const statusElement = { textContent: '', classList: { remove: () => {} } };
   const context = {
     window: {
       Capacitor: {
@@ -86,7 +144,12 @@ test('retries an update when local storage is ahead of the active native bundle'
         Plugins: { CapacitorUpdater: updater },
       },
     },
-    document: { readyState: 'complete' },
+    document: {
+      readyState: 'complete',
+      visibilityState: 'visible',
+      getElementById: () => statusElement,
+      addEventListener: () => {},
+    },
     setTimeout: (callback) => {
       runCheck = callback;
       return 1;
@@ -135,6 +198,7 @@ test('retries an update when local storage is ahead of the active native bundle'
     }],
   }]);
   assert.deepEqual(JSON.parse(JSON.stringify(calls[3])), ['set', { id: 'new-bundle' }]);
+  assert.equal(statusElement.textContent, 'আপডেট প্রস্তুত: 1.0.8.1 — অ্যাপ রিলোড হচ্ছে...');
 });
 
 test('creates a sorted hash manifest and excludes deployment-only files', (t) => {

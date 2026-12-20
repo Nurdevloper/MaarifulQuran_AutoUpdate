@@ -2283,6 +2283,7 @@
             <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 flex-shrink-0"></i>
           </button>
           <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.7.1 (৪৪৩ পৃষ্ঠা • Fixed)</div>
+          <div id="otaUpdateStatus" class="hidden text-center pb-1 text-[10px] font-medium opacity-70" aria-live="polite"></div>
         </div>
 
         <!-- Sub-Pane: Profile & Name -->
@@ -2419,7 +2420,7 @@
         </form>
       </section>
 
-      <!-- ==================== LIVE UPDATE TEST NOTICE MODAL (ALPHA 0.2) ==================== -->
+      <!-- ==================== LIVE UPDATE NOTICE ==================== -->
       <div id="liveUpdateNoticeModal" class="hidden absolute inset-0 z-[95] flex items-center justify-center p-5 bg-black/50 backdrop-blur-sm">
         <div class="w-full max-w-[340px] rounded-3xl p-5 shadow-2xl border space-y-4 text-center anim-fade-in" style="background: var(--bg-card); border-color: var(--accent-border); color: var(--text-main);">
           <div class="w-12 h-12 mx-auto rounded-2xl accent-bg text-amber-200 flex items-center justify-center shadow-md">
@@ -2431,10 +2432,10 @@
             </svg>
           </div>
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-bold accent-soft-bg accent-text border accent-border mb-2">Alpha 0.2 • লাইভ আপডেট টেস্ট</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-bold accent-soft-bg accent-text border accent-border mb-2">লাইভ আপডেট</span>
             <h3 class="text-[18px] font-bold">নতুন আপডেট চালু হয়েছে</h3>
             <p id="liveNoticeBody" class="text-[13px] mt-1.5 leading-relaxed" style="color: var(--text-sub);">
-              আপনার অ্যাপটি এখন থেকে <strong>লাইভ আপডেট</strong> হবে। নতুন কোনো পরিবর্তন বা পৃষ্ঠা যোগ হলে আলাদা করে অ্যাপ ডাউনলোড করতে হবে না।
+              এই সংস্করণে <strong>লাইভ আপডেট</strong> আছে। ইন্টারনেট থাকলে নতুন পৃষ্ঠা ও ডিজাইন অ্যাপ খুললে নিজে থেকে আসবে। পুরোনো APK/IPA হলে এই সুবিধার জন্য একবার নতুন installer লাগতে পারে।
             </p>
           </div>
           <div id="liveNoticeBtnsMain" class="flex flex-col gap-2">
@@ -5231,10 +5232,10 @@
       const modal = document.getElementById('liveUpdateNoticeModal');
       if (modal) modal.classList.add('hidden');
     };
-    if (btnYes) btnYes.addEventListener('click', () => { closeLiveNotice(); showToast('ধন্যবাদ! লাইভ আপডেট চালু আছে'); });
+    if (btnYes) btnYes.addEventListener('click', () => { closeLiveNotice(); showToast('লাইভ আপডেটের অবস্থা সেটিংসে দেখা যাবে।'); });
     if (btnOk) btnOk.addEventListener('click', closeLiveNotice);
     if (btnNo) btnNo.addEventListener('click', () => {
-      document.getElementById('liveNoticeBody').innerHTML = 'সহজ কথায়: যখনই আমরা নতুন ডিজাইন বা পৃষ্ঠা যোগ করব, ইন্টারনেট চালু রেখে অ্যাপ খুললেই তা <strong>নিজে থেকেই বদলে যাবে</strong>—আপনাকে নতুন করে কিছু ডাউনলোড করতে হবে না।';
+      document.getElementById('liveNoticeBody').innerHTML = 'সহজ কথায়: এই নতুন সংস্করণে ইন্টারনেট চালু রেখে অ্যাপ খুললে নতুন পৃষ্ঠা ও ডিজাইন <strong>নিজে থেকেই আপডেট হবে</strong>। পুরোনো APK/IPA হলে এই সুবিধা পেতে একবার নতুন installer লাগতে পারে।';
       document.getElementById('liveNoticeBtnsMain').classList.add('hidden');
       document.getElementById('liveNoticeBtnsHelp').classList.remove('hidden');
     });
@@ -5248,7 +5249,7 @@
         const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) return;
         const info = await res.json();
-        const remoteVer = String(info.version || '').trim();
+        const remoteVer = String(info.targetVersion || info.version || '').trim();
         if (!remoteVer || remoteVer === CURRENT_APP_VERSION) return;
 
         // Loop guard: reload at most once per version per tab session
@@ -5270,7 +5271,7 @@
         nextUrl.searchParams.set('t', String(Date.now()));
         setTimeout(() => location.replace(nextUrl.toString()), 400);
       } catch (e) {
-        // Offline or unreachable — keep running smoothly on current version
+        console.warn('[Maarif OTA] Browser version check failed:', e);
       }
     }
     window.addEventListener('load', () => setTimeout(checkRemoteAppUpdate, 900));
