@@ -498,60 +498,161 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Cute Personal AI Assistant */
+    /* Cute Circular Movable Personal AI Assistant */
     @keyframes orbFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes orbIntroPeek {
+      0%   { transform: scale(0.75) translateX(0); }
+      22%  { transform: scale(1.08) translateX(-18px) rotate(-12deg); }
+      44%  { transform: scale(1.06) translateX(10px) rotate(9deg); }
+      66%  { transform: scale(1.04) translateX(-8px) rotate(-6deg); }
+      84%  { transform: scale(1.02) translateX(4px) rotate(3deg); }
+      100% { transform: scale(1) translateX(0) rotate(0deg); }
+    }
+    @keyframes orbHaloPulse {
+      0%, 100% { box-shadow: 0 10px 26px rgba(16, 50, 36, 0.34), 0 0 0 2.5px rgba(255, 255, 255, 0.9), 0 0 0 0 rgba(253, 230, 138, 0.48); }
+      50% { box-shadow: 0 12px 28px rgba(16, 50, 36, 0.40), 0 0 0 2.5px #fde68a, 0 0 0 7px rgba(253, 230, 138, 0); }
+    }
+    @keyframes liveDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
     }
     .ai-orb-btn {
       position: absolute;
-      right: 16px;
-      bottom: 18px;
-      z-index: 28;
-      width: 54px;
-      height: 54px;
-      border-radius: 20px;
+      right: 14px;
+      bottom: 20px;
+      z-index: 49;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
       background: var(--hero-grad);
       color: #fef3c7;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 26px rgba(16, 50, 36, 0.34), 0 0 0 2px rgba(255, 255, 255, 0.85);
-      cursor: pointer;
-      animation: orbFloat 3.4s ease-in-out infinite;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      border: none;
+      box-shadow: 0 10px 26px rgba(16, 50, 36, 0.36), 0 0 0 2.5px rgba(255, 255, 255, 0.9);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      animation: orbFloat 3.4s ease-in-out infinite, orbHaloPulse 2.8s ease-in-out infinite;
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .ai-orb-btn:hover {
+    .ai-orb-btn.intro-anim {
+      animation: orbIntroPeek 1.15s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    .ai-orb-btn.dragging {
+      cursor: grabbing;
+      animation: none !important;
+      transition: none !important;
+      transform: scale(1.1);
+      box-shadow: 0 18px 36px rgba(10, 30, 22, 0.46), 0 0 0 3px #fde68a;
+    }
+    .ai-orb-btn:hover:not(.dragging) {
       transform: scale(1.07);
       box-shadow: 0 14px 30px rgba(16, 50, 36, 0.42), 0 0 0 2.5px #fde68a;
     }
-    .ai-orb-btn:active {
-      transform: scale(0.92);
+    .ai-orb-btn:active:not(.dragging) {
+      transform: scale(0.93);
+    }
+    .ai-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #4ade80;
+      display: inline-block;
+      box-shadow: 0 0 6px rgba(74, 222, 128, 0.8);
+      animation: liveDotPulse 1.8s ease-in-out infinite;
+    }
+    .ai-move-tip {
+      position: absolute;
+      z-index: 48;
+      max-width: 220px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 7px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      box-shadow: 0 12px 28px rgba(10, 25, 18, 0.2);
+      pointer-events: auto;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+    }
+    .ai-move-tip.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    .ai-move-tip-arrow {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--bg-card);
+      border-right: 1.5px solid var(--accent-border);
+      border-bottom: 1.5px solid var(--accent-border);
+      transform: rotate(45deg);
     }
     .ai-chat-popup {
       position: absolute;
-      right: 14px;
-      left: 14px;
-      bottom: 80px;
+      width: min(312px, calc(100% - 24px));
       z-index: 48;
       background: var(--bg-card);
       color: var(--text-main);
       border-radius: 22px;
-      border: 1px solid var(--accent-border);
-      box-shadow: 0 20px 50px rgba(10, 25, 18, 0.32);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: 0 18px 46px rgba(10, 25, 18, 0.30);
       display: flex;
       flex-direction: column;
-      max-height: 410px;
-      overflow: hidden;
+      max-height: 356px;
+      overflow: visible;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(14px) scale(0.96);
-      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.84) translateY(8px);
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ai-chat-popup.place-below {
+      transform: scale(0.84) translateY(-8px);
     }
     .ai-chat-popup.open {
       opacity: 1;
       pointer-events: auto;
-      transform: translateY(0) scale(1);
+      transform: scale(1) translateY(0);
+    }
+    .ai-chat-inner {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 20.5px;
+      max-height: 354px;
+    }
+    .ai-popup-caret {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      transform: rotate(45deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ai-chat-popup.place-above .ai-popup-caret {
+      bottom: -6px;
+      background: var(--bg-card);
+      border-right: 1.5px solid var(--accent-border);
+      border-bottom: 1.5px solid var(--accent-border);
+    }
+    .ai-chat-popup.place-below .ai-popup-caret {
+      top: -6px;
+      background: var(--accent-primary);
+      border-left: 1.5px solid var(--accent-border);
+      border-top: 1.5px solid var(--accent-border);
     }
     .ai-msg-bot {
       align-self: flex-start;
@@ -1298,8 +1399,8 @@
     .reader-view .reader-v6-dock-wrap {
       order: 5 !important;
     }
-    #readerView.active ~ #aiOrbBtn {
-      bottom: calc(88px + var(--sab)) !important;
+    #readerView.active ~ #aiOrbBtn:not(.user-moved) {
+      bottom: calc(88px + var(--sab));
     }
 
     /* ===== DUAL ISLAMIC (HIJRI) + GREGORIAN DATE CARD ===== */
@@ -1573,6 +1674,182 @@
       border: 1.5px solid #d6b25e;
     }
 
+
+    /* ===== AUTO-RESPONSIVE SYSTEM (ALL PHONE WIDTHS, SHORT & TALL HEIGHTS, TABLETS) ===== */
+    .app-shell {
+      overflow-x: hidden;
+    }
+    .home-view {
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+    }
+    /* Fluid hero text & 3D book sizing for every viewport width */
+    #heroWelcomeTitle {
+      font-size: clamp(16px, 4.8vw, 22px);
+    }
+    #heroWelcomeSub {
+      font-size: clamp(10px, 2.85vw, 12px);
+    }
+    .hero-banner-3d {
+      min-height: clamp(168px, 27dvh, 232px);
+    }
+    @media (max-width: 600px) {
+      .viewport-wrap {
+        padding: 0;
+        height: 100dvh;
+      }
+      .app-shell {
+        max-width: 100%;
+        max-height: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+    /* Narrow phones (<= 380px width) */
+    @media (max-width: 380px) {
+      .hero-book-podium-anchor,
+      .book3d-scene {
+        transform-origin: bottom center;
+        transform: translateX(-50%) scale(0.84);
+      }
+      .book3d-scene {
+        transform: none;
+      }
+      .hero-text-center-zone {
+        left: 2.5%;
+        width: 41%;
+      }
+      .triple-date-strip {
+        padding: 6px 9px;
+      }
+      .triple-date-text {
+        font-size: 9.8px;
+        gap: 4px;
+      }
+      .home-card {
+        border-radius: 15px;
+      }
+      .qa-icon-ring {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+      }
+      .qa-tile {
+        padding: 9px 4px;
+        border-radius: 13px;
+      }
+      .dock-item {
+        font-size: 9.5px;
+        padding: 6px 1px;
+      }
+      .ai-orb-btn {
+        width: 50px;
+        height: 50px;
+      }
+    }
+    /* Ultra-narrow phones (<= 340px width) */
+    @media (max-width: 340px) {
+      .hero-book-podium-anchor {
+        transform: translateX(-50%) scale(0.74);
+        bottom: 14%;
+      }
+      .triple-date-text {
+        font-size: 9px;
+        gap: 3px;
+      }
+      #cardOpenMariful, #cardSurahIndex, #cardHafeziQuran, #cardTranslatedQuran {
+        padding: 10px;
+      }
+    }
+    /* Short height phones (<= 680px height, e.g. iPhone SE / compact Android) */
+    @media (max-height: 680px) {
+      .hero-banner-3d {
+        min-height: 168px;
+        aspect-ratio: 2.75 / 1;
+      }
+      .hero-book-podium-anchor {
+        transform: translateX(-50%) scale(0.78);
+        bottom: 12%;
+      }
+      .search-float-wrap {
+        margin: -18px 14px 10px;
+      }
+      #homeView > .px-4 {
+        padding-bottom: 14px;
+        gap: 0.65rem;
+      }
+      #homeView > .px-4 > * + * {
+        margin-top: 0.65rem;
+      }
+      .home-card.py-3\.5 {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+      .qa-icon-ring {
+        width: 36px;
+        height: 36px;
+      }
+      .qa-tile {
+        padding: 8px 4px;
+        gap: 4px;
+      }
+      .reader-v6-dock-wrap {
+        padding-top: 5px;
+        padding-bottom: calc(6px + var(--sab));
+      }
+      .reader-v6-header {
+        padding-top: calc(6px + var(--sat));
+        padding-bottom: 5px;
+      }
+      .ai-chat-popup,
+      .ai-chat-inner {
+        max-height: min(310px, 60dvh);
+      }
+    }
+    /* Extra-short screens (<= 580px height) */
+    @media (max-height: 580px) {
+      .hero-banner-3d {
+        min-height: 148px;
+      }
+      .hero-book-podium-anchor {
+        transform: translateX(-50%) scale(0.66);
+        bottom: 8%;
+      }
+      .search-float-wrap {
+        margin: -14px 12px 8px;
+      }
+      .triple-date-strip {
+        padding: 5px 10px;
+      }
+      #homeLiveTestNote {
+        padding: 7px 10px;
+        font-size: 10.5px;
+      }
+    }
+    /* Tall modern phones (>= 780px height) */
+    @media (min-height: 780px) and (max-width: 600px) {
+      .hero-banner-3d {
+        min-height: 236px;
+      }
+      #homeView > .px-4 {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-top: 4px;
+        padding-bottom: calc(20px + var(--sab));
+      }
+    }
+    /* Safe desktop/tablet frame responsiveness */
+    @media (min-width: 601px) and (max-height: 760px) {
+      .viewport-wrap {
+        padding: 6px;
+      }
+      .app-shell {
+        max-height: 98dvh;
+        border-radius: 22px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1620,7 +1897,9 @@
             <button id="homeBtnMenu" type="button" aria-label="মেনু" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm active:scale-90 transition">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
-
+            <button id="homeBtnTheme" type="button" aria-label="রঙ ও থিম" title="রঙ ও থিম পরিবর্তন" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm active:scale-90 transition">
+              <i data-lucide="palette" class="w-5 h-5"></i>
+            </button>
           </div>
 
           <!-- Center-Aligned Greeting in Clean Left Space -->
@@ -1681,12 +1960,12 @@
                 </div>
                 <div class="min-w-0">
                   <div class="text-[13.5px] font-bold leading-tight">মারিফুল কোরআন</div>
-                  <div class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">সরাসরি কিতাব খুলুন</div>
+                  <div class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">কিতাব পড়ুন</div>
                 </div>
               </div>
-              <div class="card-mini-prog-wrap">
-                <div class="card-mini-prog-track"><div id="barMarifulFill" class="card-mini-prog-fill" style="width: 1%;"></div></div>
-                <div class="card-mini-prog-meta"><span id="barMarifulPage">পৃষ্ঠা ১ / ৪৪৩</span><span id="barMarifulPct">০%</span></div>
+              <div class="card-mini-prog-wrap flex items-center gap-2">
+                <div class="card-mini-prog-track flex-1"><div id="barMarifulFill" class="card-mini-prog-fill" style="width: 2%;"></div></div>
+                <span id="barMarifulPct" class="text-[9.5px] font-bold flex-shrink-0" style="color: var(--text-sub);">০%</span>
               </div>
             </button>
 
@@ -1709,7 +1988,7 @@
             </button>
           </div>
 
-          <!-- Two Quran Modes: Hafezi Quran & Translated Quran (with progress bars) -->
+          <!-- Two Quran Modes: Hafezi Quran & Translated Quran (clean cards; progress shown inside launch popup) -->
           <div class="grid grid-cols-2 gap-3">
             <button id="cardHafeziQuran" type="button" class="home-card p-3.5 flex flex-col text-left">
               <div class="flex items-center gap-2.5 w-full">
@@ -1724,9 +2003,9 @@
                   <div id="hafeziCardSub" class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">পরিষ্কার তেলাওয়াত</div>
                 </div>
               </div>
-              <div class="card-mini-prog-wrap">
-                <div class="card-mini-prog-track"><div id="barHafeziFill" class="card-mini-prog-fill" style="width: 12%;"></div></div>
-                <div class="card-mini-prog-meta"><span>সূরা আল-ফাতিহা</span><span>১ / ১১৪</span></div>
+              <div class="card-mini-prog-wrap flex items-center gap-2">
+                <div class="card-mini-prog-track flex-1"><div id="barHafeziFill" class="card-mini-prog-fill" style="width: 3%;"></div></div>
+                <span id="barHafeziPct" class="text-[9.5px] font-bold flex-shrink-0" style="color: var(--text-sub);">১%</span>
               </div>
             </button>
 
@@ -1742,9 +2021,9 @@
                   <div id="transCardSub" class="text-[10.5px] mt-0.5 truncate" style="color: var(--text-sub);">অর্থ ও অডিও তেলাওয়াত</div>
                 </div>
               </div>
-              <div class="card-mini-prog-wrap">
-                <div class="card-mini-prog-track"><div id="barTransFill" class="card-mini-prog-fill" style="width: 12%;"></div></div>
-                <div class="card-mini-prog-meta"><span>সূরা আল-ফাতিহা</span><span>১ / ১১৪</span></div>
+              <div class="card-mini-prog-wrap flex items-center gap-2">
+                <div class="card-mini-prog-track flex-1"><div id="barTransFill" class="card-mini-prog-fill" style="width: 3%;"></div></div>
+                <span id="barTransPct" class="text-[9.5px] font-bold flex-shrink-0" style="color: var(--text-sub);">১%</span>
               </div>
             </button>
           </div>
@@ -1940,12 +2219,12 @@
           </button>
 
           <button id="pageNotePill" type="button" class="page-note-pill" title="নোট দেখুন বা সম্পাদনা করুন">
-            <span>📝</span>
+            <i data-lucide="file-text" class="w-3.5 h-3.5 flex-shrink-0"></i>
             <span id="pageNotePillText" class="truncate">নোট দেখুন</span>
           </button>
           <div id="floatingPill" class="floating-pill">পৃষ্ঠা ১</div>
           <button id="zoomHintPill" type="button" class="zoom-hint-pill" aria-label="জুম নির্দেশনা">
-            <span>🔍</span>
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5 flex-shrink-0"></i>
             <span>বড় করে পড়তে যেকোনো কলামে <strong>ডাবল-ট্যাপ</strong> করুন</span>
           </button>
           <button id="zoomActiveBadge" type="button" class="zoom-active-badge" title="জুম বন্ধ করুন">
@@ -2057,7 +2336,7 @@
         <div class="drawer-header-safe px-4 py-3.5 text-[#f8f5ec] flex items-center justify-between border-b border-amber-300/35" style="background: var(--topbar-grad);">
           <div>
             <h2 id="drawerAppTitle" class="text-[16px] font-bold">মারিফুল কোরআন</h2>
-            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 0.7.1 • ৪৪৩ পৃষ্ঠা</p>
+            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 0.7.2 • ৪৪৩ পৃষ্ঠা</p>
           </div>
           <button id="btnCloseDrawer" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
             <i data-lucide="x" class="w-5 h-5"></i>
@@ -2282,7 +2561,7 @@
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 opacity-60 flex-shrink-0"></i>
           </button>
-          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.7.1 (৪৪৩ পৃষ্ঠা • Fixed)</div>
+          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.7.2 (৪৪৩ পৃষ্ঠা • Fixed)</div>
           <div id="otaUpdateStatus" class="hidden text-center pb-1 text-[10px] font-medium opacity-70" aria-live="polite"></div>
         </div>
 
@@ -2372,55 +2651,150 @@
         </div>
       </div>
 
-      <!-- ==================== CUTE PERSONAL AI ASSISTANT ==================== -->
-      <button id="aiOrbBtn" type="button" aria-label="আপনার সহকারী" title="সহকারীকে বলুন" class="ai-orb-btn">
-        <!-- Cute Smiling Crescent-Star Mascot -->
-        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="16" r="13" fill="rgba(255,255,255,0.14)"/>
-          <path d="M16.5 6.5c-4.8 0-8.7 3.9-8.7 8.7s3.9 8.7 8.7 8.7c2.4 0 4.6-1 6.2-2.6-2.9.6-5.8-1.4-6.4-4.3-.6-2.9 1.4-5.8 4.3-6.4.8-.2 1.6-.2 2.4 0-1.6-2.5-4-4.1-6.5-4.1Z" fill="#fde68a"/>
-          <circle cx="13" cy="14.5" r="1.15" fill="#154632"/>
-          <circle cx="17" cy="14.5" r="1.15" fill="#154632"/>
-          <path d="M13.2 17.4c.8.9 2.8.9 3.6 0" stroke="#154632" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M23.5 7.5l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3.8-1.6Z" fill="#fef3c7"/>
-        </svg>
-      </button>
-
-      <section id="aiChatPopup" class="ai-chat-popup" aria-label="স্মার্ট সহকারী">
-        <div class="px-3.5 py-2.5 flex items-center justify-between text-white" style="background: var(--hero-grad);">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-amber-200">
-              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">
-                <path d="M16.5 7c-4.5 0-8.2 3.7-8.2 8.2s3.7 8.2 8.2 8.2c2.2 0 4.2-.9 5.7-2.3-2.7.5-5.3-1.3-5.9-4-.6-2.7 1.3-5.3 4-5.9.7-.1 1.4-.1 2.1 0-1.4-2.4-3.6-4.2-5.9-4.2Z" fill="#fde68a"/>
-                <path d="M23.5 8l.7 1.4 1.5.2-1.1 1.1.3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1.1 1.5-.2.7-1.4Z" fill="#fef3c7"/>
+      <!-- ==================== BOOK LAUNCH CONFIRMATION BOTTOM SHEET ==================== -->
+      <section id="bookLaunchSheet" class="modal-sheet" aria-label="কিতাব শুরু করুন">
+        <div class="w-10 h-1 rounded-full bg-stone-300/80 mx-auto mt-2.5"></div>
+        <div class="px-4 pt-3 pb-3 border-b accent-border flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="launchIconWrap" class="w-11 h-11 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z" fill="rgba(253,230,138,0.18)"/>
+                <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z" fill="rgba(253,230,138,0.10)"/>
               </svg>
             </div>
-            <div>
-              <div class="text-[13.5px] font-bold leading-tight">সহকারী (অফলাইন এআই)</div>
-              <div class="text-[10.5px] text-white/85">যেকোনো কাজের কথা বলুন</div>
+            <div class="min-w-0">
+              <h3 id="launchBookTitle" class="text-[17px] font-bold leading-tight truncate">মারিফুল কোরআন</h3>
+              <p id="launchBookSub" class="text-[11.5px] mt-0.5 truncate" style="color: var(--text-sub);">আপনার পড়ার অগ্রগতি</p>
             </div>
           </div>
-          <button id="btnCloseAiChat" type="button" class="p-1.5 rounded-lg hover:bg-white/15">
-            <i data-lucide="x" class="w-4.5 h-4.5"></i>
+          <button id="btnCloseLaunchSheet" type="button" class="p-1.5 rounded-xl hover:bg-black/10" aria-label="বন্ধ করুন">
+            <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
 
-        <div id="aiMessagesBox" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2 min-h-[160px] max-h-[245px]"></div>
+        <div class="p-4 space-y-4">
+          <div class="rounded-2xl p-3.5 border accent-border space-y-3" style="background: var(--accent-soft);">
+            <div class="flex items-center justify-between text-[12px] font-semibold">
+              <span id="launchProgLabel">পড়ার অগ্রগতি</span>
+              <span id="launchPctBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold accent-bg text-amber-200">০%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: rgba(21,70,50,0.14);">
+              <div id="launchProgFill" class="h-full rounded-full transition-all duration-300" style="width: 2%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-light));"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+              <div class="rounded-xl p-2.5 text-center border accent-border" style="background: var(--bg-card);">
+                <div class="text-[10.5px] font-medium" style="color: var(--text-sub);">পড়া হয়েছে</div>
+                <div id="launchReadCount" class="text-[15px] font-bold accent-text mt-0.5">১ পৃষ্ঠা</div>
+              </div>
+              <div class="rounded-xl p-2.5 text-center border accent-border" style="background: var(--bg-card);">
+                <div class="text-[10.5px] font-medium" style="color: var(--text-sub);">বাকি আছে</div>
+                <div id="launchLeftCount" class="text-[15px] font-bold mt-0.5" style="color: var(--text-main);">৪৪২ পৃষ্ঠা</div>
+              </div>
+            </div>
+          </div>
 
-        <div class="px-3 py-1.5 flex gap-1.5 overflow-x-auto border-t accent-border" style="background: var(--qa-tile-bg);">
-          <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border accent-border accent-soft-bg hover:opacity-80">ডার্ক মোড চালু করো</button>
-          <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border accent-border accent-soft-bg hover:opacity-80">রঙ গোলাপি করো</button>
-          <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border accent-border accent-soft-bg hover:opacity-80">পৃষ্ঠা ১২ খোলো</button>
-          <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border accent-border accent-soft-bg hover:opacity-80">নাম পরিবর্তন করো</button>
-          <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border accent-border accent-soft-bg hover:opacity-80">জুম করব কীভাবে?</button>
+          <div class="flex flex-col gap-2" style="padding-bottom: calc(6px + var(--sab));">
+            <button id="btnLaunchConfirm" type="button" class="w-full py-3 rounded-2xl accent-bg text-white text-[14.5px] font-bold shadow-md hover:opacity-95 active:scale-[0.98] transition flex items-center justify-center gap-2">
+              <span id="launchConfirmLabel">সামনে পড়তে থাকুন</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button id="btnLaunchCancel" type="button" class="w-full py-2.5 rounded-2xl border accent-border text-[13.5px] font-semibold hover:opacity-85 active:scale-[0.98] transition" style="background: var(--qa-tile-bg); color: var(--text-main);">
+              ফিরে যান
+            </button>
+          </div>
         </div>
-
-        <form id="aiChatForm" class="p-2.5 border-t accent-border flex items-center gap-2" style="background: var(--bg-card);">
-          <input id="aiChatInput" type="text" placeholder="লিখুন (যেমন: লাইট মোড দাও, পৃষ্ঠা ৫ খোলো)..." class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-stone-900 text-[12.5px] focus:outline-none focus:border-emerald-700" />
-          <button type="submit" class="px-3.5 py-2 rounded-xl accent-bg text-white text-[12px] font-bold hover:opacity-90 active:scale-95 transition">পাঠান</button>
-        </form>
       </section>
 
-      <!-- ==================== LIVE UPDATE NOTICE ==================== -->
+      <!-- ==================== CUTE CIRCULAR MOVABLE PERSONAL AI ASSISTANT ==================== -->
+      <div id="aiMoveTip" class="ai-move-tip" role="status">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--accent-soft); color: var(--accent-primary);">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 9l-3 3 3 3"/>
+              <path d="M19 9l3 3-3 3"/>
+              <path d="M2 12h20"/>
+            </svg>
+          </span>
+          <span>আমাকে ধরে আপনি ডানে-বামে নড়াচড়া করাতে পারবেন</span>
+        </div>
+        <div id="aiMoveTipArrow" class="ai-move-tip-arrow"></div>
+      </div>
+
+      <button id="aiOrbBtn" type="button" aria-label="আপনার সহকারী" title="সহকারী (ধরে নড়াতে পারবেন)" class="ai-orb-btn">
+        <!-- New Radiant Friendly Islamic AI Sparkle Mascot -->
+        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+          <defs>
+            <radialGradient id="aiCoreGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff8d6"/>
+              <stop offset="55%" stop-color="#fde68a"/>
+              <stop offset="100%" stop-color="#d4af37"/>
+            </radialGradient>
+          </defs>
+          <!-- Soft orbital halo ring -->
+          <ellipse cx="18" cy="18" rx="14.5" ry="9.5" transform="rotate(-24 18 18)" stroke="rgba(255,250,224,0.52)" stroke-width="1.35" stroke-dasharray="3 2.5"/>
+          <!-- Central friendly face orb -->
+          <circle cx="18" cy="18.5" r="9.5" fill="url(#aiCoreGrad)"/>
+          <!-- Eyes -->
+          <circle cx="14.8" cy="17.2" r="1.35" fill="#154632"/>
+          <circle cx="21.2" cy="17.2" r="1.35" fill="#154632"/>
+          <circle cx="14.3" cy="16.7" r="0.45" fill="#ffffff"/>
+          <circle cx="20.7" cy="16.7" r="0.45" fill="#ffffff"/>
+          <!-- Rosy subtle cheeks -->
+          <circle cx="12.7" cy="19.6" r="1.15" fill="rgba(234,88,12,0.22)"/>
+          <circle cx="23.3" cy="19.6" r="1.15" fill="rgba(234,88,12,0.22)"/>
+          <!-- Friendly smile -->
+          <path d="M15.1 20.6c1.2 1.6 4.6 1.6 5.8 0" stroke="#154632" stroke-width="1.55" stroke-linecap="round"/>
+          <!-- Top sparkle star -->
+          <path d="M26.5 6.2l.95 2.15 2.15.95-2.15.95-.95 2.15-.95-2.15-2.15-.95 2.15-.95.95-2.15Z" fill="#fffbeb"/>
+          <circle cx="9.2" cy="9.5" r="1.2" fill="#fef3c7"/>
+        </svg>
+      </button>
+
+      <section id="aiChatPopup" class="ai-chat-popup place-above" aria-label="স্মার্ট সহকারী">
+        <div id="aiPopupCaret" class="ai-popup-caret"></div>
+        <div class="ai-chat-inner">
+          <div class="px-3.5 py-2.5 flex items-center justify-between text-white" style="background: var(--hero-grad);">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-white/18 flex items-center justify-center ring-1 ring-amber-200/60">
+                <svg class="w-5.5 h-5.5" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18.5" r="9.5" fill="#fde68a"/>
+                  <circle cx="14.8" cy="17.2" r="1.3" fill="#154632"/>
+                  <circle cx="21.2" cy="17.2" r="1.3" fill="#154632"/>
+                  <path d="M15.2 20.6c1.1 1.5 4.5 1.5 5.6 0" stroke="#154632" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M26.5 6.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8Z" fill="#fffbeb"/>
+                </svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5 text-[13px] font-bold leading-tight">
+                  <span>স্মার্ট সহকারী</span>
+                  <span class="ai-live-dot" title="সক্রিয়"></span>
+                </div>
+                <div class="text-[10px] text-white/85">যেকোনো কাজের কথা লিখে বলুন</div>
+              </div>
+            </div>
+            <button id="btnCloseAiChat" type="button" class="p-1.5 rounded-full hover:bg-white/20 transition" aria-label="বন্ধ করুন">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div id="aiMessagesBox" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2 min-h-[125px] max-h-[200px]" style="background: var(--bg-card);"></div>
+
+          <div class="px-2.5 py-1.5 flex gap-1.5 overflow-x-auto border-t accent-border" style="background: var(--qa-tile-bg);">
+            <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-medium border accent-border accent-soft-bg hover:opacity-80">ডার্ক মোড চালু করো</button>
+            <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-medium border accent-border accent-soft-bg hover:opacity-80">রঙ গোলাপি করো</button>
+            <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-medium border accent-border accent-soft-bg hover:opacity-80">পৃষ্ঠা ১২ খোলো</button>
+            <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-medium border accent-border accent-soft-bg hover:opacity-80">নাম পরিবর্তন করো</button>
+            <button type="button" class="ai-chip flex-shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-medium border accent-border accent-soft-bg hover:opacity-80">জুম করব কীভাবে?</button>
+          </div>
+
+          <form id="aiChatForm" class="p-2 border-t accent-border flex items-center gap-1.5" style="background: var(--bg-card);">
+            <input id="aiChatInput" type="text" placeholder="লিখুন... যেমন: পৃষ্ঠা ৫ খোলো" class="flex-1 min-w-0 px-3 py-1.5 rounded-full border border-stone-300 bg-white text-stone-900 text-[12px] focus:outline-none focus:border-emerald-700" />
+            <button type="submit" class="px-3 py-1.5 rounded-full accent-bg text-white text-[11.5px] font-bold hover:opacity-90 active:scale-95 transition flex-shrink-0">পাঠান</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== LIVE UPDATE TEST NOTICE MODAL (ALPHA 0.2) ==================== -->
       <div id="liveUpdateNoticeModal" class="hidden absolute inset-0 z-[95] flex items-center justify-center p-5 bg-black/50 backdrop-blur-sm">
         <div class="w-full max-w-[340px] rounded-3xl p-5 shadow-2xl border space-y-4 text-center anim-fade-in" style="background: var(--bg-card); border-color: var(--accent-border); color: var(--text-main);">
           <div class="w-12 h-12 mx-auto rounded-2xl accent-bg text-amber-200 flex items-center justify-center shadow-md">
@@ -2432,7 +2806,7 @@
             </svg>
           </div>
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-bold accent-soft-bg accent-text border accent-border mb-2">লাইভ আপডেট</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-bold accent-soft-bg accent-text border accent-border mb-2">Alpha 0.2 • লাইভ আপডেট টেস্ট</span>
             <h3 class="text-[18px] font-bold">নতুন আপডেট চালু হয়েছে</h3>
             <p id="liveNoticeBody" class="text-[13px] mt-1.5 leading-relaxed" style="color: var(--text-sub);">
               এই সংস্করণে <strong>লাইভ আপডেট</strong> আছে। ইন্টারনেট থাকলে নতুন পৃষ্ঠা ও ডিজাইন অ্যাপ খুললে নিজে থেকে আসবে। পুরোনো APK/IPA হলে এই সুবিধার জন্য একবার নতুন installer লাগতে পারে।
@@ -3354,20 +3728,8 @@
           const src = STARTER_PAGES[physPage - 1];
           if (!src) return null;
           const img = new Image();
-          img.crossOrigin = 'anonymous';
-          await new Promise((res, rej) => {
-            let usedRemoteFallback = false;
-            img.onload = res;
-            img.onerror = () => {
-              if (usedRemoteFallback) {
-                rej(new Error(`Unable to load Quran page ${physPage}`));
-                return;
-              }
-              usedRemoteFallback = true;
-              img.src = `https://nurdevloper.github.io/MaarifulQuran_AutoUpdate/${src}`;
-            };
-            img.src = src;
-          });
+          img.src = src;
+          await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
           const off = document.createElement('canvas');
           off.width = img.naturalWidth || 923;
           off.height = img.naturalHeight || 1195;
@@ -4003,10 +4365,11 @@
     }
 
     // ==================== HOME SCREEN INTERACTIONS ====================
-    document.getElementById('cardOpenMariful').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
+    document.getElementById('cardOpenMariful').addEventListener('click', () => openBookLaunchSheet('mariful'));
     document.getElementById('qaLastRead').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
 
     document.getElementById('homeBtnMenu').addEventListener('click', () => openDrawer());
+    document.getElementById('homeBtnTheme')?.addEventListener('click', () => openThemeSheet());
     document.getElementById('cardSurahIndex').addEventListener('click', () => openDrawer());
     document.getElementById('cardBookmarks').addEventListener('click', () => openCollectionSheet('bookmarks'));
     document.getElementById('cardHighlights').addEventListener('click', () => openCollectionSheet('highlights'));
@@ -4325,6 +4688,7 @@
       themeSheet.classList.remove('open');
       collectionSheet.classList.remove('open');
       noteEditorSheet.classList.remove('open');
+      const _bls = document.getElementById('bookLaunchSheet'); if (_bls) _bls.classList.remove('open');
       backdrop.classList.remove('open');
     }
     function openDrawer() {
@@ -4873,16 +5237,240 @@
       }
     }
 
+    const aiMoveTip = document.getElementById('aiMoveTip');
+    const aiMoveTipArrow = document.getElementById('aiMoveTipArrow');
+    const aiPopupCaret = document.getElementById('aiPopupCaret');
+    const appShellEl = document.getElementById('appShell');
+    const getAiOrbSize = () => (aiOrbBtn.offsetWidth || 56);
+    const AI_ORB_SIZE = 56;
+    const AI_EDGE_PAD = 14;
+    let aiOrbPos = { side: 'right', top: null };
+    let aiTipTimer = null;
+    let aiDragging = false;
+    let aiDragMoved = false;
+    let aiDragPointerId = null;
+    let aiDragStartX = 0, aiDragStartY = 0;
+    let aiDragOriginL = 0, aiDragOriginT = 0;
+    let aiSuppressNextClick = false;
+
+    function loadAiOrbPos() {
+      try {
+        const raw = localStorage.getItem('mq_ai_orb_pos');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.side === 'left' || parsed.side === 'right')) {
+            aiOrbPos.side = parsed.side;
+            if (typeof parsed.topRatio === 'number') {
+              const shellH = appShellEl.clientHeight || 720;
+              aiOrbPos.top = Math.round(parsed.topRatio * shellH);
+            }
+            aiOrbBtn.classList.add('user-moved');
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveAiOrbPos() {
+      try {
+        const shellH = Math.max(1, appShellEl.clientHeight || 720);
+        const topVal = parseFloat(aiOrbBtn.style.top) || (shellH - AI_ORB_SIZE - 20);
+        localStorage.setItem('mq_ai_orb_pos', JSON.stringify({
+          side: aiOrbPos.side,
+          topRatio: Math.max(0.08, Math.min(0.92, topVal / shellH))
+        }));
+      } catch (e) {}
+    }
+
+    function applyAiOrbPosition(useSaved = true) {
+      const shellW = appShellEl.clientWidth || 400;
+      const shellH = appShellEl.clientHeight || 720;
+      const minTop = 58;
+      const maxTop = Math.max(minTop, shellH - AI_ORB_SIZE - 18);
+      let topVal = useSaved && typeof aiOrbPos.top === 'number' ? aiOrbPos.top : maxTop;
+      topVal = Math.max(minTop, Math.min(maxTop, topVal));
+      const leftVal = aiOrbPos.side === 'left' ? AI_EDGE_PAD : Math.max(AI_EDGE_PAD, shellW - AI_ORB_SIZE - AI_EDGE_PAD);
+      aiOrbBtn.style.left = `${leftVal}px`;
+      aiOrbBtn.style.top = `${topVal}px`;
+      aiOrbBtn.style.right = 'auto';
+      aiOrbBtn.style.bottom = 'auto';
+      positionAiMoveTip();
+      if (aiChatPopup.classList.contains('open')) positionAiPopup();
+    }
+
+    function positionAiMoveTip() {
+      if (!aiMoveTip) return;
+      const shellW = appShellEl.clientWidth || 400;
+      const shellH = appShellEl.clientHeight || 720;
+      const orbL = parseFloat(aiOrbBtn.style.left) || (shellW - AI_ORB_SIZE - AI_EDGE_PAD);
+      const orbT = parseFloat(aiOrbBtn.style.top) || (shellH - AI_ORB_SIZE - 20);
+      const orbCenterX = orbL + AI_ORB_SIZE / 2;
+      const placeBelow = orbT < 115;
+
+      const tipW = Math.min(220, shellW - 28);
+      aiMoveTip.style.maxWidth = `${tipW}px`;
+      let leftVal = orbCenterX < shellW / 2 ? 14 : shellW - tipW - 14;
+      leftVal = Math.max(12, Math.min(shellW - tipW - 12, leftVal));
+      aiMoveTip.style.left = `${leftVal}px`;
+      aiMoveTip.style.right = 'auto';
+
+      const tipRectH = aiMoveTip.offsetHeight || 48;
+      if (placeBelow) {
+        aiMoveTip.style.top = `${orbT + AI_ORB_SIZE + 12}px`;
+        aiMoveTip.style.bottom = 'auto';
+        aiMoveTipArrow.style.top = '-6px';
+        aiMoveTipArrow.style.bottom = 'auto';
+        aiMoveTipArrow.style.transform = 'rotate(-135deg)';
+      } else {
+        aiMoveTip.style.top = `${Math.max(10, orbT - tipRectH - 12)}px`;
+        aiMoveTip.style.bottom = 'auto';
+        aiMoveTipArrow.style.bottom = '-6px';
+        aiMoveTipArrow.style.top = 'auto';
+        aiMoveTipArrow.style.transform = 'rotate(45deg)';
+      }
+      const arrowLeft = Math.max(16, Math.min(tipW - 26, orbCenterX - leftVal - 5));
+      aiMoveTipArrow.style.left = `${arrowLeft}px`;
+    }
+
+    function hideAiMoveTip() {
+      clearTimeout(aiTipTimer);
+      if (aiMoveTip) aiMoveTip.classList.remove('visible');
+    }
+
+    function playAiIntroHint() {
+      if (!state.aiVisible || aiChatPopup.classList.contains('open')) return;
+      applyAiOrbPosition(true);
+      aiOrbBtn.classList.remove('intro-anim');
+      void aiOrbBtn.offsetWidth;
+      aiOrbBtn.classList.add('intro-anim');
+      setTimeout(() => aiOrbBtn.classList.remove('intro-anim'), 1200);
+      positionAiMoveTip();
+      if (aiMoveTip) {
+        aiMoveTip.classList.add('visible');
+        clearTimeout(aiTipTimer);
+        aiTipTimer = setTimeout(hideAiMoveTip, 6500);
+      }
+    }
+
+    function positionAiPopup() {
+      const shellW = appShellEl.clientWidth || 400;
+      const shellH = appShellEl.clientHeight || 720;
+      const orbL = parseFloat(aiOrbBtn.style.left) || (shellW - AI_ORB_SIZE - AI_EDGE_PAD);
+      const orbT = parseFloat(aiOrbBtn.style.top) || (shellH - AI_ORB_SIZE - 20);
+      const orbCenterX = orbL + AI_ORB_SIZE / 2;
+      const spaceAbove = orbT - 12;
+      const spaceBelow = shellH - (orbT + AI_ORB_SIZE) - 12;
+      // Default above unless orb is near top and there's more room below
+      const placeBelow = spaceAbove < 240 && spaceBelow > spaceAbove;
+
+      const popW = Math.min(312, shellW - 24);
+      let leftVal = orbCenterX < shellW / 2 ? orbL : (orbL + AI_ORB_SIZE - popW);
+      leftVal = Math.max(12, Math.min(shellW - popW - 12, leftVal));
+      aiChatPopup.style.width = `${popW}px`;
+      aiChatPopup.style.left = `${leftVal}px`;
+      aiChatPopup.style.right = 'auto';
+
+      const maxH = Math.max(210, Math.min(356, (placeBelow ? spaceBelow : spaceAbove) - 12));
+      aiChatPopup.style.maxHeight = `${maxH}px`;
+      const inner = aiChatPopup.querySelector('.ai-chat-inner');
+      if (inner) inner.style.maxHeight = `${maxH}px`;
+
+      if (placeBelow) {
+        aiChatPopup.classList.remove('place-above');
+        aiChatPopup.classList.add('place-below');
+        aiChatPopup.style.top = `${orbT + AI_ORB_SIZE + 12}px`;
+        aiChatPopup.style.bottom = 'auto';
+      } else {
+        aiChatPopup.classList.remove('place-below');
+        aiChatPopup.classList.add('place-above');
+        aiChatPopup.style.bottom = `${shellH - orbT + 12}px`;
+        aiChatPopup.style.top = 'auto';
+      }
+
+      const caretLeft = Math.max(18, Math.min(popW - 30, orbCenterX - leftVal - 6));
+      if (aiPopupCaret) aiPopupCaret.style.left = `${caretLeft}px`;
+      const originX = Math.max(8, Math.min(92, ((orbCenterX - leftVal) / popW) * 100));
+      aiChatPopup.style.transformOrigin = `${originX}% ${placeBelow ? '0%' : '100%'}`;
+    }
+
+    aiOrbBtn.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      aiDragPointerId = e.pointerId;
+      aiDragging = true;
+      aiDragMoved = false;
+      aiDragStartX = e.clientX;
+      aiDragStartY = e.clientY;
+      aiDragOriginL = parseFloat(aiOrbBtn.style.left) || (appShellEl.clientWidth - AI_ORB_SIZE - AI_EDGE_PAD);
+      aiDragOriginT = parseFloat(aiOrbBtn.style.top) || (appShellEl.clientHeight - AI_ORB_SIZE - 20);
+      try { aiOrbBtn.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    aiOrbBtn.addEventListener('pointermove', (e) => {
+      if (!aiDragging || e.pointerId !== aiDragPointerId) return;
+      const dx = e.clientX - aiDragStartX;
+      const dy = e.clientY - aiDragStartY;
+      if (!aiDragMoved && Math.hypot(dx, dy) < 6) return;
+      if (!aiDragMoved) {
+        aiDragMoved = true;
+        aiOrbBtn.classList.add('dragging', 'user-moved');
+        hideAiMoveTip();
+      }
+      const shellW = appShellEl.clientWidth || 400;
+      const shellH = appShellEl.clientHeight || 720;
+      const nextL = Math.max(8, Math.min(shellW - AI_ORB_SIZE - 8, aiDragOriginL + dx));
+      const nextT = Math.max(52, Math.min(shellH - AI_ORB_SIZE - 12, aiDragOriginT + dy));
+      aiOrbBtn.style.left = `${nextL}px`;
+      aiOrbBtn.style.top = `${nextT}px`;
+      if (aiChatPopup.classList.contains('open')) positionAiPopup();
+    });
+
+    function endAiDrag(e) {
+      if (!aiDragging || e.pointerId !== aiDragPointerId) return;
+      aiDragging = false;
+      try { aiOrbBtn.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (aiDragMoved) {
+        aiOrbBtn.classList.remove('dragging');
+        const shellW = appShellEl.clientWidth || 400;
+        const curL = parseFloat(aiOrbBtn.style.left) || 0;
+        aiOrbPos.side = (curL + AI_ORB_SIZE / 2) < shellW / 2 ? 'left' : 'right';
+        aiOrbPos.top = parseFloat(aiOrbBtn.style.top) || null;
+        applyAiOrbPosition(true);
+        saveAiOrbPos();
+        aiSuppressNextClick = true;
+        setTimeout(() => { aiSuppressNextClick = false; }, 120);
+      }
+    }
+    aiOrbBtn.addEventListener('pointerup', endAiDrag);
+    aiOrbBtn.addEventListener('pointercancel', endAiDrag);
+
     aiOrbBtn.addEventListener('click', () => {
+      if (aiSuppressNextClick) return;
+      hideAiMoveTip();
       initAiGreeting();
-      aiChatPopup.classList.toggle('open');
-      if (aiChatPopup.classList.contains('open')) {
-        setTimeout(() => aiChatInput.focus(), 120);
+      const willOpen = !aiChatPopup.classList.contains('open');
+      if (willOpen) {
+        positionAiPopup();
+        aiChatPopup.classList.add('open');
+        setTimeout(() => aiChatInput.focus(), 140);
+      } else {
+        aiChatPopup.classList.remove('open');
       }
     });
     document.getElementById('btnCloseAiChat').addEventListener('click', () => {
       aiChatPopup.classList.remove('open');
     });
+    if (aiMoveTip) aiMoveTip.addEventListener('click', hideAiMoveTip);
+    function syncResponsiveViewport() {
+      applyAiOrbPosition(true);
+      if (state.view === 'reader') resizeCanvas();
+      if (aiChatPopup.classList.contains('open')) positionAiPopup();
+    }
+    window.addEventListener('resize', syncResponsiveViewport);
+    window.addEventListener('orientationchange', () => setTimeout(syncResponsiveViewport, 180));
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        if (aiChatPopup.classList.contains('open')) positionAiPopup();
+      });
+    }
 
     function runWithAck(ackText, actionFn, doneText) {
       appendAiMsg(ackText || 'ঠিক আছে, আমি করছি—একটু অপেক্ষা করুন...', 'bot');
@@ -4900,12 +5488,12 @@
 
     function detectColorAccent(text) {
       const t = text.toLowerCase();
-      if (/গোলাপি|পিঙ্ক|পিনক|রোজ|pink|rose/.test(t)) return { id: 'rose', label: 'গোলাপি', emoji: '🩷' };
-      if (/হলুদ|সোনালী|ইয়েলো|ইয়েলো|yellow|gold|amber/.test(t)) return { id: 'amber', label: 'হলুদ', emoji: '💛' };
-      if (/সবুজ|গ্রিন|অফিশিয়াল|অফিসিয়াল|green|emerald|official/.test(t)) return { id: 'emerald', label: 'সবুজ (অফিশিয়াল)', emoji: '💚' };
-      if (/নীল|ব্লু|blue|sapphire|আকাশি/.test(t)) return { id: 'sapphire', label: 'নীল', emoji: '💙' };
-      if (/বেগুনি|বেগুনী|পার্পল|purple|plum/.test(t)) return { id: 'plum', label: 'বেগুনি', emoji: '💜' };
-      if (/বালি|খাকি|বাদামি|sand|brown/.test(t)) return { id: 'sand', label: 'সোনালী বালি', emoji: '🏜️' };
+      if (/গোলাপি|পিঙ্ক|পিনক|রোজ|pink|rose/.test(t)) return { id: 'rose', label: 'গোলাপি', emoji: '•' };
+      if (/হলুদ|সোনালী|ইয়েলো|ইয়েলো|yellow|gold|amber/.test(t)) return { id: 'amber', label: 'হলুদ', emoji: '•' };
+      if (/সবুজ|গ্রিন|অফিশিয়াল|অফিসিয়াল|green|emerald|official/.test(t)) return { id: 'emerald', label: 'সবুজ (অফিশিয়াল)', emoji: '•' };
+      if (/নীল|ব্লু|blue|sapphire|আকাশি/.test(t)) return { id: 'sapphire', label: 'নীল', emoji: '•' };
+      if (/বেগুনি|বেগুনী|পার্পল|purple|plum/.test(t)) return { id: 'plum', label: 'বেগুনি', emoji: '•' };
+      if (/বালি|খাকি|বাদামি|sand|brown/.test(t)) return { id: 'sand', label: 'সোনালী বালি', emoji: '•' };
       return null;
     }
 
@@ -4926,18 +5514,18 @@
 
       // A. Mode detection (explicit OR implicit preference like "ডার্ক মোড ভালো লাগে / পছন্দ / চাই")
       if (/(ডার্ক|রাত|অন্ধকার|কালো|নাইট|dark|night|chokhe lagche|চোখে লাগছে)/.test(t) && !/খুল|পৃষ্ঠা|নাম/.test(t)) {
-        tasks.push({ key: 'tone_night', fn: () => setTone('night'), done: '🌙 **ডার্ক মোড** চালু করেছি' });
+        tasks.push({ key: 'tone_night', fn: () => setTone('night'), done: '**ডার্ক মোড** চালু করেছি' });
       } else if (/(লাইট|সাদা|দিন|আলো|light|day|normal|নরমাল|মূল রঙ)/.test(t) && !/হাইলাইট|highlight/.test(t)) {
-        tasks.push({ key: 'tone_light', fn: () => setTone('original'), done: '☀️ **লাইট মোড** চালু করেছি' });
+        tasks.push({ key: 'tone_light', fn: () => setTone('original'), done: '**লাইট মোড** চালু করেছি' });
       } else if (/(ক্রিম|ওয়ার্ম|ওয়ার্ম|warm|cream|sepia|হলদেটে)/.test(t)) {
-        tasks.push({ key: 'tone_warm', fn: () => setTone('warm'), done: '📜 **হালকা ক্রিম মোড** চালু করেছি' });
+        tasks.push({ key: 'tone_warm', fn: () => setTone('warm'), done: '**হালকা ক্রিম মোড** চালু করেছি' });
       }
 
       // B. Theme color detection (explicit command OR implicit preference: পছন্দ, ভালো লাগে, প্রিয়, চাই, love, like, prefer)
       const colorMatch = detectColorAccent(text);
       const hasColorIntent = /(রঙ|রং|থিম|কালার|color|theme|পছন্দ|ভালো লাগে|ভাল লাগে|প্রিয়|প্রিয়|চাই|চাচ্ছি|দাও|করো|কর|বদলা|চেঞ্জ|change|সেট|রাখো|বানিয়ে|like|love|prefer|favorite)/.test(t) || t.split(/\s+/).length <= 3;
       if (colorMatch && hasColorIntent) {
-        tasks.push({ key: 'accent_' + colorMatch.id, fn: () => setAccentTheme(colorMatch.id, true), done: `${colorMatch.emoji} থিম **${colorMatch.label}** করেছি` });
+        tasks.push({ key: 'accent_' + colorMatch.id, fn: () => setAccentTheme(colorMatch.id, true), done: `থিম **${colorMatch.label}** করেছি` });
       } else if (/(রঙ|রং|থিম|কালার|color|theme)/.test(t) && /(বদলা|চেঞ্জ|পরিবর্তন|পাল্টা|change|অন্য)/.test(t)) {
         tasks.push({ key: 'ask_theme', needsFollowup: 'theme' });
       }
@@ -4946,7 +5534,7 @@
       if (/(নাম|name)/.test(t) && /(পরিবর্তন|বদলা|চেঞ্জ|change|রাখো|দাও|সেট|করে|লিখ)/.test(t)) {
         const extracted = extractNewName(text);
         if (extracted && extracted.length >= 2) {
-          tasks.push({ key: 'name_' + extracted, fn: () => saveUserName(extracted, true), done: `✨ আপনার নাম **${extracted}** সেট করেছি` });
+          tasks.push({ key: 'name_' + extracted, fn: () => saveUserName(extracted, true), done: `আপনার নাম **${extracted}** সেট করেছি` });
         } else {
           tasks.push({ key: 'ask_name', needsFollowup: 'name' });
         }
@@ -4959,7 +5547,7 @@
           tasks.push({
             key: 'page_' + pageNum,
             fn: () => { aiChatPopup.classList.remove('open'); openReaderAt(pageNum); },
-            done: `📖 **পৃষ্ঠা ${toBnDigits(pageNum)}** খুলে দিয়েছি`
+            done: `**পৃষ্ঠা ${toBnDigits(pageNum)}** খুলে দিয়েছি`
           });
         } else {
           tasks.push({ key: 'page_invalid', err: `১ থেকে ${toBnDigits(state.totalPages)}-এর মধ্যে পৃষ্ঠা নম্বর বলুন` });
@@ -4975,7 +5563,7 @@
           tasks.push({
             key: 'toc_' + hit.page,
             fn: () => { aiChatPopup.classList.remove('open'); openReaderAt(hit.page); },
-            done: `🕌 **${hit.title}** (পৃষ্ঠা ${toBnDigits(hit.page)}) খুলে দিয়েছি`
+            done: `**${hit.title}** (পৃষ্ঠা ${toBnDigits(hit.page)}) খুলে দিয়েছি`
           });
         }
       }
@@ -4983,33 +5571,33 @@
       // F. Navigation & App Features
       if (/(সর্বশেষ|লাস্ট|last read|পড়া শুরু|কিতাব খোল|পড়ব|পড়তে চাই)/.test(t)) {
         const p = state.lastReadIndex + 1;
-        tasks.push({ key: 'last_read', fn: () => { aiChatPopup.classList.remove('open'); openReaderAt(p); }, done: `🕒 সর্বশেষ পড়া **পৃষ্ঠা ${toBnDigits(p)}** খুলে দিয়েছি` });
+        tasks.push({ key: 'last_read', fn: () => { aiChatPopup.classList.remove('open'); openReaderAt(p); }, done: `সর্বশেষ পড়া **পৃষ্ঠা ${toBnDigits(p)}** খুলে দিয়েছি` });
       }
       if (/(বুকমার্ক|bookmark)/.test(t)) {
         if (state.view === 'reader' && /(করো|কর|দাও|add|save|সেভ)/.test(t)) {
-          tasks.push({ key: 'bm_add', fn: () => document.getElementById('btnToggleBookmark').click(), done: '🔖 পৃষ্ঠাটি **বুকমার্ক** করেছি' });
+          tasks.push({ key: 'bm_add', fn: () => document.getElementById('btnToggleBookmark').click(), done: 'পৃষ্ঠাটি **বুকমার্ক** করেছি' });
         } else {
-          tasks.push({ key: 'bm_open', fn: () => { aiChatPopup.classList.remove('open'); openCollectionSheet('bookmarks'); }, done: '🔖 **বুকমার্ক তালিকা** খুলেছি' });
+          tasks.push({ key: 'bm_open', fn: () => { aiChatPopup.classList.remove('open'); openCollectionSheet('bookmarks'); }, done: '**বুকমার্ক তালিকা** খুলেছি' });
         }
       }
       if (/(নোট|note)/.test(t)) {
         if (state.view === 'reader' && /(লিখ|যোগ|অ্যাড|করো|add)/.test(t)) {
-          tasks.push({ key: 'note_add', fn: () => { aiChatPopup.classList.remove('open'); openPageNoteSheet(true); }, done: '📝 **নোট লেখার ঘর** খুলেছি' });
+          tasks.push({ key: 'note_add', fn: () => { aiChatPopup.classList.remove('open'); openPageNoteSheet(true); }, done: '**নোট লেখার ঘর** খুলেছি' });
         } else {
-          tasks.push({ key: 'note_open', fn: () => { aiChatPopup.classList.remove('open'); openCollectionSheet('notes'); }, done: '📝 **সংরক্ষিত নোটস** খুলেছি' });
+          tasks.push({ key: 'note_open', fn: () => { aiChatPopup.classList.remove('open'); openCollectionSheet('notes'); }, done: '**সংরক্ষিত নোটস** খুলেছি' });
         }
       }
       if (/(হাইলাইট|highlight)/.test(t)) {
-        tasks.push({ key: 'hl_open', fn: () => { aiChatPopup.classList.remove('open'); openCollectionSheet('highlights'); }, done: '🖍️ **হাইলাইট তালিকা** খুলেছি' });
+        tasks.push({ key: 'hl_open', fn: () => { aiChatPopup.classList.remove('open'); openCollectionSheet('highlights'); }, done: '**হাইলাইট তালিকা** খুলেছি' });
       }
       if (/(সূচিপত্র|তালিকা|index|toc|সূরা লিস্ট)/.test(t)) {
-        tasks.push({ key: 'toc_open', fn: () => { aiChatPopup.classList.remove('open'); openDrawer(); }, done: '📑 **সূচিপত্র** খুলেছি' });
+        tasks.push({ key: 'toc_open', fn: () => { aiChatPopup.classList.remove('open'); openDrawer(); }, done: '**সূচিপত্র** খুলেছি' });
       }
       if (/(সেটিংস|সেটিং|settings)/.test(t)) {
-        tasks.push({ key: 'settings_open', fn: () => { aiChatPopup.classList.remove('open'); openSettings(); }, done: '⚙️ **সেটিংস** খুলেছি' });
+        tasks.push({ key: 'settings_open', fn: () => { aiChatPopup.classList.remove('open'); openSettings(); }, done: '**সেটিংস** খুলেছি' });
       }
       if (/(হোম|শুরুতে|ফিরে|home|back)/.test(t) && !/(পৃষ্ঠা|পাতা)/.test(t)) {
-        tasks.push({ key: 'go_home', fn: () => { aiChatPopup.classList.remove('open'); backToHome(); }, done: '🏠 **হোম স্ক্রিনে** ফিরে এসেছি' });
+        tasks.push({ key: 'go_home', fn: () => { aiChatPopup.classList.remove('open'); backToHome(); }, done: '**হোম স্ক্রিনে** ফিরে এসেছি' });
       }
 
       return tasks;
@@ -5033,7 +5621,7 @@
         runWithAck(
           'ঠিক আছে, আমি করছি—একটু অপেক্ষা করুন...',
           () => saveUserName(newName, true),
-          `✨ হয়ে গেছে! এখন থেকে আপনার নাম **${newName}** হিসেবে দেখাবে।`
+          `হয়ে গেছে! এখন থেকে আপনার নাম **${newName}** হিসেবে দেখাবে।`
         );
         return;
       }
@@ -5045,7 +5633,7 @@
           runWithAck(
             'জি অবশ্যই! আমি রঙ পরিবর্তন করছি, একটু অপেক্ষা করুন...',
             () => setAccentTheme(col.id, true),
-            `${col.emoji} হয়ে গেছে! অ্যাপের রঙ এখন **${col.label}** করে দিয়েছি।`
+            `হয়ে গেছে! অ্যাপের রঙ এখন **${col.label}** করে দিয়েছি।`
           );
           return;
         }
@@ -5100,8 +5688,8 @@
               } catch (e) {}
             }
             let reply = execTasks.length > 1
-              ? `✨ হয়ে গেছে!\n${doneList.join('\n')}`
-              : `✨ হয়ে গেছে! ${execTasks[0].done}।`;
+              ? `হয়ে গেছে!\n${doneList.join('\n')}`
+              : `হয়ে গেছে! ${execTasks[0].done}।`;
             if (errTasks.length) reply += `\n(${errTasks[0].err})`;
             typewriteAiMsg(reply, () => {
               if (followupTasks.length > 0) {
@@ -5134,7 +5722,7 @@
       // 2.5 Zoom / Small Text Readability Help
       if (/(জুম|zoom|বড়|বড়|ছোট|choto|boro|পড়তে পার|পড়তে পার|দেখা যা|ঝাপসা|স্পষ্ট|আয়াত|আয়াত|কলাম|double tap|ডাবল ট্যাপ|porte par)/.test(t) && !/(পৃষ্ঠা|পাতা|নাম|রঙ|রং|ডার্ক|লাইট)/.test(t)) {
         appendAiMsg(
-          '🔍 লেখা ছোট মনে হলে খুব সহজেই পড়তে পারবেন!\nযেকোনো কলাম বা আরবি আয়াতের ওপর দ্রুত **ডাবল-ট্যাপ (দুইবার চাপ)** করুন—তাহলেই ওই কলামটা পুরো স্ক্রিন জুড়ে বড় হয়ে যাবে।\n\n• জুম থাকা অবস্থায় আঙুল দিয়ে ওপর-নিচে সরিয়ে পড়তে পারবেন।\n• আবার **ডাবল-ট্যাপ** করলেই পুরো পৃষ্ঠা ফিরে আসবে।',
+          'লেখা ছোট মনে হলে খুব সহজেই পড়তে পারবেন!\nযেকোনো কলাম বা আরবি আয়াতের ওপর দ্রুত **ডাবল-ট্যাপ (দুইবার চাপ)** করুন—তাহলেই ওই কলামটা পুরো স্ক্রিন জুড়ে বড় হয়ে যাবে।\n\n• জুম থাকা অবস্থায় আঙুল দিয়ে ওপর-নিচে সরিয়ে পড়তে পারবেন।\n• আবার **ডাবল-ট্যাপ** করলেই পুরো পৃষ্ঠা ফিরে আসবে।',
           'bot'
         );
         return;
@@ -5232,16 +5820,16 @@
       const modal = document.getElementById('liveUpdateNoticeModal');
       if (modal) modal.classList.add('hidden');
     };
-    if (btnYes) btnYes.addEventListener('click', () => { closeLiveNotice(); showToast('লাইভ আপডেটের অবস্থা সেটিংসে দেখা যাবে।'); });
+    if (btnYes) btnYes.addEventListener('click', () => { closeLiveNotice(); showToast('ধন্যবাদ! লাইভ আপডেট চালু আছে'); });
     if (btnOk) btnOk.addEventListener('click', closeLiveNotice);
     if (btnNo) btnNo.addEventListener('click', () => {
-      document.getElementById('liveNoticeBody').innerHTML = 'সহজ কথায়: এই নতুন সংস্করণে ইন্টারনেট চালু রেখে অ্যাপ খুললে নতুন পৃষ্ঠা ও ডিজাইন <strong>নিজে থেকেই আপডেট হবে</strong>। পুরোনো APK/IPA হলে এই সুবিধা পেতে একবার নতুন installer লাগতে পারে।';
+      document.getElementById('liveNoticeBody').innerHTML = 'সহজ কথায়: যখনই আমরা নতুন ডিজাইন বা পৃষ্ঠা যোগ করব, ইন্টারনেট চালু রেখে অ্যাপ খুললেই তা <strong>নিজে থেকেই বদলে যাবে</strong>—আপনাকে নতুন করে কিছু ডাউনলোড করতে হবে না।';
       document.getElementById('liveNoticeBtnsMain').classList.add('hidden');
       document.getElementById('liveNoticeBtnsHelp').classList.remove('hidden');
     });
 
     // ===== BULLETPROOF AUTO-UPDATE CHECKER (NO RE-INSTALL / NO STALE iOS CACHE) =====
-    const CURRENT_APP_VERSION = '0.7.1';
+    const CURRENT_APP_VERSION = '0.7.2';
     async function checkRemoteAppUpdate() {
       // Only run when hosted over http/https (GitHub Pages / live server), skip file:// or Canvas srcdoc
       if (!/^https?:/.test(location.protocol)) return;
@@ -5401,15 +5989,27 @@
     }
 
     function updateMarifulProgressBar() {
-      const total = STARTER_PAGES.length || 443;
+      const total = state.totalPages || STARTER_PAGES.length || 443;
       const cur = Math.min(total, Math.max(1, (state.lastReadIndex || 0) + 1));
+      const left = Math.max(0, total - cur);
       const pct = Math.min(100, Math.round((cur / total) * 100));
-      const fill = document.getElementById('barMarifulFill');
-      const pg = document.getElementById('barMarifulPage');
-      const pctEl = document.getElementById('barMarifulPct');
-      if (fill) fill.style.width = `${Math.max(2, pct)}%`;
-      if (pg) pg.textContent = `পৃষ্ঠা ${toBnDigits(cur)} / ${toBnDigits(total)}`;
-      if (pctEl) pctEl.textContent = `${toBnDigits(pct)}%`;
+      // Sync minimal outer bar + percentage on Mariful home card
+      const barFill = document.getElementById('barMarifulFill');
+      const barPct = document.getElementById('barMarifulPct');
+      if (barFill) barFill.style.width = `${Math.max(2, pct)}%`;
+      if (barPct) barPct.textContent = `${toBnDigits(pct)}%`;
+      // Sync detailed stats inside bottom launch sheet if open for Mariful
+      const sheet = document.getElementById('bookLaunchSheet');
+      if (sheet && sheet.classList.contains('open') && pendingLaunchBook === 'mariful') {
+        const fill = document.getElementById('launchProgFill');
+        const readEl = document.getElementById('launchReadCount');
+        const leftEl = document.getElementById('launchLeftCount');
+        const pctBadge = document.getElementById('launchPctBadge');
+        if (fill) fill.style.width = `${Math.max(2, pct)}%`;
+        if (readEl) readEl.textContent = `${toBnDigits(cur)} পৃষ্ঠা`;
+        if (leftEl) leftEl.textContent = `${toBnDigits(left)} পৃষ্ঠা`;
+        if (pctBadge) pctBadge.textContent = `${toBnDigits(pct)}%`;
+      }
     }
 
     function renderDualDates() {
@@ -5461,14 +6061,79 @@
       btn.addEventListener('click', () => renderCalendarModalGrid(btn.dataset.calTab));
     });
 
+    let pendingLaunchBook = null;
+    function openBookLaunchSheet(bookType) {
+      pendingLaunchBook = bookType;
+      closeAllOverlays();
+      const titleEl = document.getElementById('launchBookTitle');
+      const subEl = document.getElementById('launchBookSub');
+      const labelEl = document.getElementById('launchProgLabel');
+      const pctBadge = document.getElementById('launchPctBadge');
+      const progFill = document.getElementById('launchProgFill');
+      const readEl = document.getElementById('launchReadCount');
+      const leftEl = document.getElementById('launchLeftCount');
+      const confirmLbl = document.getElementById('launchConfirmLabel');
+
+      if (bookType === 'mariful') {
+        const total = state.totalPages || STARTER_PAGES.length || 443;
+        const read = Math.min(total, Math.max(1, (state.lastReadIndex || 0) + 1));
+        const left = Math.max(0, total - read);
+        const pct = Math.min(100, Math.round((read / total) * 100));
+        titleEl.textContent = 'মারিফুল কোরআন';
+        subEl.textContent = `মোট ${toBnDigits(total)} পৃষ্ঠার তফসীর কিতাব`;
+        labelEl.textContent = 'পড়ার অগ্রগতি';
+        pctBadge.textContent = `${toBnDigits(pct)}%`;
+        progFill.style.width = `${Math.max(2, pct)}%`;
+        readEl.textContent = `${toBnDigits(read)} পৃষ্ঠা`;
+        leftEl.textContent = `${toBnDigits(left)} পৃষ্ঠা`;
+        confirmLbl.textContent = read > 1 ? 'সামনে পড়তে থাকুন' : 'শুরু করুন';
+      } else if (bookType === 'hafezi') {
+        const total = 114, read = 1, left = total - read;
+        const pct = Math.round((read / total) * 100);
+        titleEl.textContent = 'হাফেজি কোরআন';
+        subEl.textContent = 'সূরা আল-ফাতিহা • নরমাল তেলাওয়াত';
+        labelEl.textContent = 'সূরা অগ্রগতি';
+        pctBadge.textContent = `${toBnDigits(pct)}%`;
+        progFill.style.width = `${Math.max(3, pct)}%`;
+        readEl.textContent = `${toBnDigits(read)} সূরা`;
+        leftEl.textContent = `${toBnDigits(left)} সূরা`;
+        confirmLbl.textContent = 'শুরু করুন';
+      } else {
+        const total = 114, read = 1, left = total - read;
+        const pct = Math.round((read / total) * 100);
+        titleEl.textContent = 'সহজ অনুবাদ কোরআন';
+        subEl.textContent = 'সূরা আল-ফাতিহা • বাংলা অনুবাদসহ';
+        labelEl.textContent = 'সূরা অগ্রগতি';
+        pctBadge.textContent = `${toBnDigits(pct)}%`;
+        progFill.style.width = `${Math.max(3, pct)}%`;
+        readEl.textContent = `${toBnDigits(read)} সূরা`;
+        leftEl.textContent = `${toBnDigits(left)} সূরা`;
+        confirmLbl.textContent = 'শুরু করুন';
+      }
+
+      document.getElementById('bookLaunchSheet')?.classList.add('open');
+      backdrop.classList.add('open');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('btnLaunchConfirm')?.addEventListener('click', () => {
+      const target = pendingLaunchBook;
+      closeAllOverlays();
+      if (target === 'mariful') openReaderAt(state.lastReadIndex + 1);
+      else if (target === 'hafezi') document.getElementById('hafeziQuranView').classList.add('active');
+      else if (target === 'translated') document.getElementById('translatedQuranView').classList.add('active');
+    });
+    document.getElementById('btnLaunchCancel')?.addEventListener('click', closeAllOverlays);
+    document.getElementById('btnCloseLaunchSheet')?.addEventListener('click', closeAllOverlays);
+
     document.getElementById('cardHafeziQuran')?.addEventListener('click', () => {
-      document.getElementById('hafeziQuranView').classList.add('active');
+      openBookLaunchSheet('hafezi');
     });
     document.getElementById('btnCloseHafezi')?.addEventListener('click', () => {
       document.getElementById('hafeziQuranView').classList.remove('active');
     });
     document.getElementById('cardTranslatedQuran')?.addEventListener('click', () => {
-      document.getElementById('translatedQuranView').classList.add('active');
+      openBookLaunchSheet('translated');
     });
     document.getElementById('btnCloseTranslated')?.addEventListener('click', () => {
       document.getElementById('translatedQuranView').classList.remove('active');
@@ -5488,6 +6153,7 @@
         } else {
           setTimeout(maybeShowLiveUpdateNotice, 350);
         }
+        setTimeout(playAiIntroHint, 650);
       };
       splashEl.addEventListener('click', hideSplash);
       setTimeout(hideSplash, 6200);
@@ -5498,6 +6164,8 @@
       initPageOrder(OFFICIAL_TOC.length, 'mq_order_official_443');
       loadUserStudyData();
       updateHomeDashboard();
+      loadAiOrbPos();
+      applyAiOrbPosition(true);
       await loadBuiltInOfficialPdf();
     })();
   </script>
