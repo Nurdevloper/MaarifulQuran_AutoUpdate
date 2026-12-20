@@ -1,7 +1,12 @@
-name: Build Initial APK and IPA
+name: Build Android APK and iOS IPA
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'scripts/inject-ota.js'
 
 permissions:
   contents: write
