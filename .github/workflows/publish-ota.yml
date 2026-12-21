@@ -62,7 +62,7 @@ jobs:
               url: `${baseUrl}/bootstrap.zip?v=${encodeURIComponent(process.env.BOOTSTRAP_VERSION)}`,
               sha256: process.env.BOOTSTRAP_SHA,
               targetVersion: process.env.TARGET_VERSION,
-              bundleUrl: `${baseUrl}/bundle.zip?v=${encodeURIComponent(process.env.TARGET_VERSION)}`,
+              bundleUrl: `https://github.com/Nurdevloper/MaarifulQuran_AutoUpdate/releases/download/ota-bundles/bundle.zip?v=${encodeURIComponent(process.env.TARGET_VERSION)}`,
               bundleSha256: process.env.BUNDLE_SHA,
               manifest: JSON.parse(fs.readFileSync("ota-manifest.json", "utf8")),
               published_at: process.env.PUBLISHED_AT
@@ -70,6 +70,19 @@ jobs:
             fs.writeFileSync("dist_web/version.json", JSON.stringify(release, null, 2) + "\n");
           '
           ls -lh dist_web/bootstrap.zip dist_web/bundle.zip dist_web/version.json
+
+      - name: Publish full OTA bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view ota-bundles >/dev/null 2>&1; then
+            gh release upload ota-bundles dist_web/bundle.zip --clobber
+          else
+            gh release create ota-bundles dist_web/bundle.zip \
+              --title "Maariful Quran OTA Bundle" \
+              --notes "Latest full OTA bundle. The version manifest and individual web assets are published on GitHub Pages."
+          fi
+          rm dist_web/bundle.zip
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

@@ -22,9 +22,11 @@
 
 Updater `version.json`-এর `targetVersion`-এর সঙ্গে বর্তমানে সক্রিয় native bundle-এর version মেলায়; `version` হলো bootstrap/recovery সংস্করণ, সেটি active bundle-এর সঙ্গে তুলনা করা যাবে না। Manifest-এর প্রতিটি ফাইলে SHA-256 hash থাকে। নতুন bundle সক্রিয় করতে `set()` app reload করে; ব্যর্থতা Settings-এ দেখায় এবং পরের foreground check-এ আবার চেষ্টা হয়। OTA পেতে অ্যাপকে ইন্টারনেটে চালু রাখুন।
 
+পূর্ণ OTA ZIP GitHub Release-এর `ota-bundles` tag-এ রাখা হয়, কারণ বড় ফাইল GitHub Pages-এ একক ফাইল হিসেবে প্রকাশ করা যায় না। Pages-এ manifest ও hash-সহ আলাদা web asset-গুলো থাকে; Android এবং iOS একই release manifest ব্যবহার করে।
+
 ## ঠিকানা
 
-- OTA bundle: `https://nurdevloper.github.io/MaarifulQuran_AutoUpdate/bundle.zip`
+- OTA bundle: `https://github.com/Nurdevloper/MaarifulQuran_AutoUpdate/releases/download/ota-bundles/bundle.zip`
 - Manifest: `https://nurdevloper.github.io/MaarifulQuran_AutoUpdate/version.json`
 - স্বয়ংক্রিয় প্রকাশ: `Publish OTA Update`
 - APK/IPA build: `Build Android APK and iOS IPA`
