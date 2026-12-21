@@ -5311,7 +5311,7 @@
         const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) return;
         const info = await res.json();
-        const remoteVer = String(info.version || '').trim();
+        const remoteVer = String(info.targetVersion || info.version || '').trim();
         if (!remoteVer || remoteVer === CURRENT_APP_VERSION) return;
 
         // Loop guard: reload at most once per version per tab session
