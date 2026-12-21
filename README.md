@@ -24,6 +24,12 @@ Updater `version.json`-এর `targetVersion`-এর সঙ্গে বর্�
 
 পূর্ণ OTA ZIP GitHub Release-এর `ota-bundles` tag-এ রাখা হয়, কারণ বড় ফাইল GitHub Pages-এ একক ফাইল হিসেবে প্রকাশ করা যায় না। Pages-এ manifest ও hash-সহ আলাদা web asset-গুলো থাকে; Android এবং iOS একই release manifest ব্যবহার করে।
 
+## আইকন আপডেট
+
+`web/apple-touch-icon.png`, `web/favicon.png`, `web/icon-192.png`, `web/icon-512.png` এবং `web/manifest.json` ওয়েব/PWA আইকন। এগুলো `web/`-এ বদলালে OTA workflow স্বয়ংক্রিয়ভাবে নতুন ফাইল প্রকাশ করবে। আগে থেকে Home Screen-এ যোগ করা PWA shortcut-এর icon OS/browser cache করতে পারে, তাই সেটি সঙ্গে সঙ্গে বদলাবে—এ নিশ্চয়তা নেই।
+
+ইনস্টল করা Android/iOS অ্যাপের হোম-স্ক্রিন/launcher আইকন APK/IPA-র native অংশ; ওয়েব OTA দিয়ে সেটি বদলানো যায় না। ওই আইকন বদলাতে নতুন installer তৈরি করে একবার ইনস্টল করতে হবে।
+
 ## ঠিকানা
 
 - OTA bundle: `https://github.com/Nurdevloper/MaarifulQuran_AutoUpdate/releases/download/ota-bundles/bundle.zip`
