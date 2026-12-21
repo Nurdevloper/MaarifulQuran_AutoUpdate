@@ -211,11 +211,17 @@
       pointer-events: none;
       opacity: 0.92;
     }
-    /* Fallback utility definitions for Tailwind v3.4 / iOS Safari */
+    /* iOS Safari / Tailwind v3.4 missing size utilities (keeps all original SVG icons exact size!) */
+    .w-3\.5 { width: 0.875rem; }
+    .h-3\.5 { height: 0.875rem; }
     .w-4\.5 { width: 1.125rem; }
     .h-4\.5 { height: 1.125rem; }
     .w-5\.5 { width: 1.375rem; }
     .h-5\.5 { height: 1.375rem; }
+    svg.w-4\.5, svg.h-4\.5, svg.w-5\.5, svg.h-5\.5 {
+      display: block;
+      flex-shrink: 0;
+    }
     .search-float-wrap {
       margin: 10px 16px 14px;
       position: relative;
@@ -793,7 +799,7 @@
     .modal-sheet {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
-    /* ===== EXACT UPLOADED BANNER HERO WITH 3D 360° ROTATING HQ QURAN BOOK (V0.7.2 iOS & SMALL-SCREEN LOCKED) ===== */
+    /* ===== EXACT UPLOADED BANNER HERO WITH 3D 360° ROTATING HQ QURAN BOOK (V0.7.3 iOS & SMALL-SCREEN LOCKED) ===== */
     .hero-banner-3d {
       position: relative;
       width: 100%;
@@ -818,21 +824,6 @@
     body.ios-safe-top .hero-banner-3d {
       padding-top: var(--sat);
     }
-    .hero-top-bar-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 12;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(10px + var(--sat)) 14px 0;
-      pointer-events: none;
-    }
-    .hero-top-bar-overlay button {
-      pointer-events: auto;
-    }
 
     /* Locked 780:325 coordinate frame so bg podium + text + 3D Quran ALWAYS align 1:1 on EVERY screen & iOS */
     .hero-art-frame {
@@ -852,7 +843,6 @@
       background-repeat: no-repeat;
       z-index: 0;
       transition: filter 0.35s ease;
-      /* Default Emerald Green tint from the rose/maroon banner image */
       filter: hue-rotate(176deg) saturate(1.14) brightness(0.92);
     }
     body[data-accent="rose"] .hero-banner-bg-layer {
@@ -1699,13 +1689,6 @@
       <div id="homeView" class="home-view">
         <!-- Exact Uploaded Banner with Centered Greeting & 3D 360° Rotating HQ Quran Book on Podium -->
         <div class="hero-banner-3d">
-          <!-- Top Bar Safely Above/Over Artwork (iOS Notch Friendly) -->
-          <div class="hero-top-bar-overlay">
-            <button id="homeBtnMenu" type="button" aria-label="মেনু" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm active:scale-90 transition">
-              <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-            </button>
-          </div>
-
           <!-- Locked 780:325 Scene Frame: Podium, Greeting & 3D Quran Always Stay Aligned -->
           <div class="hero-art-frame" id="heroArtFrame">
             <div class="hero-banner-bg-layer"></div>
@@ -1763,7 +1746,7 @@
             <button id="cardOpenMariful" type="button" class="home-card p-3.5 flex flex-col text-left">
               <div class="flex items-center gap-2.5 w-full">
                 <div class="w-10 h-10 rounded-2xl accent-bg text-amber-200 flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;">
+                  <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z" fill="rgba(253,230,138,0.16)"/>
                     <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5Z" fill="rgba(253,230,138,0.08)"/>
                     <path d="M6.5 8h2.5M6.5 11.5h2.5M15 8h2.5M15 11.5h2.5"/>
@@ -1782,7 +1765,7 @@
 
             <button id="cardSurahIndex" type="button" class="home-card p-3.5 flex items-center gap-2.5 text-left">
               <div class="w-10 h-10 rounded-2xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0 border accent-border">
-                <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;">
+                <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="4" width="16" height="16" rx="3.5" fill="var(--bg-card)" stroke-opacity="0.35"/>
                   <circle cx="8" cy="8.5" r="1" fill="currentColor"/>
                   <path d="M11 8.5h5.5"/>
@@ -1843,7 +1826,7 @@
           <div class="grid grid-cols-3 gap-2.5">
             <button id="cardBookmarks" type="button" class="home-card py-3.5 px-2 flex flex-col items-center justify-center gap-2 text-center hover:border-amber-500/40">
               <div class="relative w-10 h-10 rounded-xl accent-soft-bg flex items-center justify-center">
-                <svg class="w-[22px] h-[22px] accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;">
+                <svg class="w-5.5 h-5.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17l-6-4-6 4V4Z" fill="var(--bg-card)"/>
                   <path d="M9.5 7.5h5" stroke-opacity="0.7"/>
                 </svg>
@@ -1854,7 +1837,7 @@
 
             <button id="cardHighlights" type="button" class="home-card py-3.5 px-2 flex flex-col items-center justify-center gap-2 text-center hover:border-amber-500/40">
               <div class="relative w-10 h-10 rounded-xl accent-soft-bg flex items-center justify-center">
-                <svg class="w-[22px] h-[22px] accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;">
+                <svg class="w-5.5 h-5.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m9 11-6 6v3h9l3-3" fill="rgba(250,204,21,0.35)"/>
                   <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
                   <path d="M4 20h16" stroke="#eab308" stroke-width="2.2"/>
@@ -1866,7 +1849,7 @@
 
             <button id="cardNotes" type="button" class="home-card py-3.5 px-2 flex flex-col items-center justify-center gap-2 text-center hover:border-amber-500/40">
               <div class="relative w-10 h-10 rounded-xl accent-soft-bg flex items-center justify-center">
-                <svg class="w-[22px] h-[22px] accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;">
+                <svg class="w-5.5 h-5.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 3h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="var(--bg-card)"/>
                   <path d="M15 3v5h5"/>
                   <path d="M8 12h8M8 16h5"/>
@@ -1942,11 +1925,11 @@
         <header class="reader-v6-header">
           <div class="flex items-center justify-between">
             <button id="btnBackHome" type="button" aria-label="হোমে ফিরুন" class="p-1.5 -ml-1.5 rounded-xl hover:bg-black/5 active:scale-90 transition">
-              <svg class="w-[22px] h-[22px] flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              <svg class="lucide lucide-arrow-left w-5.5 h-5.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             </button>
             <h2 id="readerV6Title" class="text-[19px] font-bold tracking-tight" style="font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;">মারিফুল কোরআন</h2>
             <button id="btnReaderMore" type="button" aria-label="অপশন" class="p-1.5 -mr-1.5 rounded-xl hover:bg-black/5 active:scale-90 transition">
-              <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+              <svg class="lucide lucide-more-vertical w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
             </button>
           </div>
           <div class="reader-v6-subrow">
@@ -1963,29 +1946,29 @@
         <nav class="reader-v6-dock-wrap" aria-label="রিডার মেনু">
           <div class="reader-v6-dock">
             <button id="btnOpenDrawer" type="button" class="dock-item">
-              <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+              <svg class="lucide lucide-list w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
               <span>সূচিপত্র</span>
             </button>
             <button id="btnToggleBookmark" type="button" class="dock-item">
-              <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              <svg class="lucide lucide-bookmark w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
               <span>বুকমার্ক</span>
             </button>
             <button id="btnToggleHighlight" type="button" class="dock-item">
-              <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+              <svg class="lucide lucide-highlighter w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
               <span>হাইলাইট</span>
             </button>
             <button id="btnOpenPageNote" type="button" class="dock-item">
-              <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M8 18h1"/></svg>
+              <svg class="lucide lucide-file-pen-line w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M8 18h1"/></svg>
               <span>নোট</span>
               <span id="noteBtnBadge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-amber-500"></span>
             </button>
             <button id="btnToggleSearch" type="button" class="dock-item">
-              <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <svg class="lucide lucide-search w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <span>খুঁজুন</span>
             </button>
-            <button id="btnOpenSettings" type="button" class="dock-item">
-              <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
-              <span>সেটিংস</span>
+            <button id="btnDockHome" type="button" class="dock-item" aria-label="হোমে ফিরুন">
+              <svg class="w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span>হোম</span>
             </button>
           </div>
         </nav>
@@ -1996,7 +1979,7 @@
             <div class="relative flex-1">
               <input id="quickJumpInput" type="text" inputmode="numeric" placeholder="পৃষ্ঠা নম্বর লিখুন (যেমন: ১২ বা 12)..." class="w-full pl-3 pr-8 py-1.5 text-[13px] rounded-xl bg-white/95 text-stone-900 placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-300" />
               <button id="btnClearQuickSearch" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700">
-                <svg class="w-4 h-4 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                <svg class="lucide lucide-x w-4 h-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
               </button>
             </div>
             <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-[#0f3022] text-[13px] font-bold hover:bg-amber-300 transition">যান</button>
@@ -2023,10 +2006,10 @@
           <canvas id="pageCanvas"></canvas>
 
           <button id="btnEdgeLeft" type="button" aria-label="আগের পৃষ্ঠা" class="edge-tap left-2">
-            <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m15 18-6-6 6-6"/></svg>
+            <svg class="lucide lucide-chevron-left w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m15 18-6-6 6-6"/></svg>
           </button>
           <button id="btnEdgeRight" type="button" aria-label="পরের পৃষ্ঠা" class="edge-tap right-2">
-            <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
+            <svg class="lucide lucide-chevron-right w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
           </button>
 
           <button id="pageNotePill" type="button" class="page-note-pill" title="নোট দেখুন বা সম্পাদনা করুন">
@@ -2052,7 +2035,7 @@
         <header class="reader-v6-header">
           <div class="flex items-center justify-between">
             <button id="btnCloseHafezi" type="button" class="p-1.5 -ml-1.5 rounded-xl hover:bg-black/5">
-              <svg class="w-[22px] h-[22px] flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              <svg class="lucide lucide-arrow-left w-5.5 h-5.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             </button>
             <h2 class="text-[18px] font-bold" style="font-family: 'Noto Serif Bengali', serif;">হাফেজি কোরআন</h2>
             <span class="w-8"></span>
@@ -2088,7 +2071,7 @@
         <header class="reader-v6-header">
           <div class="flex items-center justify-between">
             <button id="btnCloseTranslated" type="button" class="p-1.5 -ml-1.5 rounded-xl hover:bg-black/5">
-              <svg class="w-[22px] h-[22px] flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              <svg class="lucide lucide-arrow-left w-5.5 h-5.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             </button>
             <h2 class="text-[18px] font-bold" style="font-family: 'Noto Serif Bengali', serif;">সহজ অনুবাদ কোরআন</h2>
             <span class="w-8"></span>
@@ -2131,7 +2114,7 @@
         <!-- Audio Recitation Coming Soon Footer -->
         <div class="p-3 border-t accent-border flex items-center gap-3 flex-shrink-0" style="background: var(--accent-soft); padding-bottom: calc(12px + var(--sab));">
           <div class="w-10 h-10 rounded-full accent-bg text-amber-200 flex items-center justify-center opacity-75 flex-shrink-0">
-            <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+            <svg class="lucide lucide-volume-2 w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
           </div>
           <div class="min-w-0">
             <div class="text-[12.5px] font-bold accent-text">অডিও তেলাওয়াত</div>
@@ -2147,10 +2130,10 @@
         <div class="drawer-header-safe px-4 py-3.5 text-[#f8f5ec] flex items-center justify-between border-b border-amber-300/35" style="background: var(--topbar-grad);">
           <div>
             <h2 id="drawerAppTitle" class="text-[16px] font-bold">মারিফুল কোরআন</h2>
-            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 0.7.5 • ৪৪৩ পৃষ্ঠা</p>
+            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 0.7.3 • ৪৪৩ পৃষ্ঠা</p>
           </div>
           <button id="btnCloseDrawer" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
-            <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <svg class="lucide lucide-x w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
 
@@ -2158,10 +2141,10 @@
         <div class="p-2.5 border-b accent-border accent-soft-bg">
           <label for="pdfFileInput" class="flex items-center justify-between gap-2 p-2 rounded-xl border accent-border cursor-pointer transition" style="background: var(--bg-card); color: var(--text-main);">
             <div class="flex items-center gap-2 min-w-0">
-              <svg class="w-4 h-4 accent-text flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg>
+              <svg class="lucide lucide-file-up w-4 h-4 accent-text flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg>
               <span id="labelTestPdf" class="text-[12px] font-semibold truncate">টেস্টের জন্য অন্য PDF খুলুন</span>
             </div>
-            <svg class="w-4 h-4 accent-text flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
+            <svg class="lucide lucide-chevron-right w-4 h-4 accent-text flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
           </label>
           <input id="pdfFileInput" type="file" accept="application/pdf,.pdf" class="hidden" />
         </div>
@@ -2192,7 +2175,7 @@
         <div class="px-4 py-3.5 border-b border-stone-200/70 flex items-center justify-between">
           <h3 id="collectionTitle" class="text-[15.5px] font-bold">বুকমার্ক</h3>
           <button id="btnCloseCollection" type="button" class="p-1 rounded-lg hover:bg-black/10">
-            <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <svg class="lucide lucide-x w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
         <div id="collectionBody" class="p-3.5 space-y-2 overflow-y-auto flex-1 text-[13px]"></div>
@@ -2206,7 +2189,7 @@
             <p id="noteEditorSubtitle" class="text-[11px]" style="color: var(--text-sub);">তাফসীর ও ব্যক্তিগত পড়াশোনার নোট</p>
           </div>
           <button id="btnCloseNoteEditor" type="button" class="p-1 rounded-lg hover:bg-black/10">
-            <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <svg class="lucide lucide-x w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
 
@@ -2249,7 +2232,7 @@
             <p id="themeSheetSub" class="text-[11px]" style="color: var(--text-sub);">অ্যাপের পছন্দের রঙ বেছে নিন</p>
           </div>
           <button id="btnCloseThemeSheet" type="button" class="p-1.5 rounded-lg hover:bg-black/10">
-            <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <svg class="lucide lucide-x w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
         <div class="p-4 space-y-4 overflow-y-auto text-[13px]">
@@ -2299,7 +2282,7 @@
         <header class="top-bar">
           <div class="flex items-center gap-2">
             <button id="btnCloseSettings" type="button" class="p-2 rounded-xl hover:bg-white/15 transition" aria-label="ফিরুন">
-              <svg class="w-5 h-5 flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              <svg class="lucide lucide-arrow-left w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             </button>
             <button id="btnSettingsBack" type="button" class="hidden px-2.5 py-1 rounded-lg bg-white/15 text-[12px] font-semibold hover:bg-white/25 transition">← তালিকা</button>
             <h3 id="settingsSheetTitle" class="text-[16px] font-bold tracking-tight">সেটিংস</h3>
@@ -2311,69 +2294,68 @@
           <button id="sRowProfile" type="button" class="settings-row">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0">
-                <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                <svg class="lucide lucide-user-round w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
               </div>
               <div class="min-w-0">
                 <div id="sLabelProfile" class="font-bold">তথ্য ও নাম পরিবর্তন</div>
                 <div id="sSubProfile" class="text-[11.5px] truncate" style="color: var(--text-sub);">আপনার নাম আপডেট করুন</div>
               </div>
             </div>
-            <svg class="w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
+            <svg class="lucide lucide-chevron-right w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
           </button>
 
           <button id="sRowTheme" type="button" class="settings-row">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0">
-                <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                <svg class="lucide lucide-palette w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
               </div>
               <div class="min-w-0">
                 <div id="sLabelTheme" class="font-bold">রঙ বা থিম পরিবর্তন</div>
                 <div id="sSubTheme" class="text-[11.5px] truncate" style="color: var(--text-sub);">অ্যাপের রঙ ও ডার্ক মোড</div>
               </div>
             </div>
-            <svg class="w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
+            <svg class="lucide lucide-chevron-right w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
           </button>
 
           <button id="sRowLanguage" type="button" class="settings-row">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0">
-                <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                <svg class="lucide lucide-languages w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
               </div>
               <div class="min-w-0">
                 <div id="sLabelLanguage" class="font-bold">ভাষা পরিবর্তন</div>
                 <div id="sSubLanguage" class="text-[11.5px] truncate" style="color: var(--text-sub);">বাংলা / English</div>
               </div>
             </div>
-            <svg class="w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
+            <svg class="lucide lucide-chevron-right w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
           </button>
 
           <button id="sRowAi" type="button" class="settings-row">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0">
-                <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+                <svg class="lucide lucide-sparkles w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
               </div>
               <div class="min-w-0">
                 <div id="sLabelAi" class="font-bold">এআই সহকারী</div>
                 <div id="sSubAi" class="text-[11.5px] truncate" style="color: var(--text-sub);">চালু আছে (দেখানো হচ্ছে)</div>
               </div>
             </div>
-            <svg class="w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
+            <svg class="lucide lucide-chevron-right w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
           </button>
 
           <button id="sRowReading" type="button" class="settings-row">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl accent-soft-bg accent-text flex items-center justify-center flex-shrink-0">
-                <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                <svg class="lucide lucide-book-open w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
               </div>
               <div class="min-w-0">
                 <div id="sLabelReading" class="font-bold">পড়ার সেটিংস</div>
                 <div id="sSubReading" class="text-[11.5px] truncate" style="color: var(--text-sub);">পৃষ্ঠা উল্টানোর দিক ও অটো-সোজা</div>
               </div>
             </div>
-            <svg class="w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
+            <svg class="lucide lucide-chevron-right w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
           </button>
-          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.7.5 (৪৪৩ পৃষ্ঠা • Fixed)</div>
-          <div id="otaUpdateStatus" class="hidden text-center pb-1 text-[10px] font-medium opacity-70" aria-live="polite"></div>
+          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.7.3 (৪৪৩ পৃষ্ঠা • Fixed)</div>
         </div>
 
         <!-- Sub-Pane: Profile & Name -->
@@ -2490,7 +2472,7 @@
             </div>
           </div>
           <button id="btnCloseAiChat" type="button" class="p-1.5 rounded-lg hover:bg-white/15">
-            <svg class="w-[18px] h-[18px] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <svg class="lucide lucide-x w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
 
@@ -2522,10 +2504,10 @@
             </svg>
           </div>
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-bold accent-soft-bg accent-text border accent-border mb-2">লাইভ আপডেট</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-bold accent-soft-bg accent-text border accent-border mb-2">Alpha 0.2 • লাইভ আপডেট টেস্ট</span>
             <h3 class="text-[18px] font-bold">নতুন আপডেট চালু হয়েছে</h3>
             <p id="liveNoticeBody" class="text-[13px] mt-1.5 leading-relaxed" style="color: var(--text-sub);">
-              এই সংস্করণে <strong>লাইভ আপডেট</strong> আছে। ইন্টারনেট থাকলে নতুন পৃষ্ঠা ও ডিজাইন অ্যাপ খুললে নিজে থেকে আসবে। পুরোনো APK/IPA হলে এই সুবিধার জন্য একবার নতুন installer লাগতে পারে।
+              আপনার অ্যাপটি এখন থেকে <strong>লাইভ আপডেট</strong> হবে। নতুন কোনো পরিবর্তন বা পৃষ্ঠা যোগ হলে আলাদা করে অ্যাপ ডাউনলোড করতে হবে না।
             </p>
           </div>
           <div id="liveNoticeBtnsMain" class="flex flex-col gap-2">
@@ -2538,6 +2520,7 @@
         </div>
       </div>
 
+      
       <!-- ==================== V0.7.1 TRIPLE CALENDAR MODAL (HIJRI + BANGLA + ENGLISH) ==================== -->
       <div id="tripleCalendarModal" class="cal-modal-backdrop" aria-hidden="true">
         <div class="cal-modal-card" role="dialog" aria-modal="true" aria-label="তিন ক্যালেন্ডার">
@@ -4084,7 +4067,7 @@
     document.getElementById('cardOpenMariful').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
     document.getElementById('qaLastRead').addEventListener('click', () => openReaderAt(state.lastReadIndex + 1));
 
-    document.getElementById('homeBtnMenu').addEventListener('click', () => openDrawer());
+    document.getElementById('homeBtnMenu')?.addEventListener('click', () => openDrawer());
     document.getElementById('cardSurahIndex').addEventListener('click', () => openDrawer());
     document.getElementById('cardBookmarks').addEventListener('click', () => openCollectionSheet('bookmarks'));
     document.getElementById('cardHighlights').addEventListener('click', () => openCollectionSheet('highlights'));
@@ -4453,7 +4436,8 @@
 
     document.getElementById('btnOpenDrawer').addEventListener('click', openDrawer);
     document.getElementById('btnCloseDrawer').addEventListener('click', closeAllOverlays);
-    document.getElementById('btnOpenSettings').addEventListener('click', openSettings);
+    document.getElementById('btnOpenSettings')?.addEventListener('click', openSettings);
+    document.getElementById('btnDockHome')?.addEventListener('click', backToHome);
     document.getElementById('btnCloseSettings').addEventListener('click', closeAllOverlays);
     backdrop.addEventListener('click', closeAllOverlays);
 
@@ -5313,13 +5297,13 @@
     if (btnYes) btnYes.addEventListener('click', () => { closeLiveNotice(); showToast('ধন্যবাদ! লাইভ আপডেট চালু আছে'); });
     if (btnOk) btnOk.addEventListener('click', closeLiveNotice);
     if (btnNo) btnNo.addEventListener('click', () => {
-      document.getElementById('liveNoticeBody').innerHTML = 'সহজ কথায়: এই OTA updater-সহ installer থাকলে ইন্টারনেট চালু রেখে অ্যাপ খুললেই নতুন পৃষ্ঠা ও ডিজাইন নিজে থেকে আপডেট হবে। পুরোনো updater-সহ APK/IPA হলে একবার নতুন installer লাগতে পারে।';
+      document.getElementById('liveNoticeBody').innerHTML = 'সহজ কথায়: যখনই আমরা নতুন ডিজাইন বা পৃষ্ঠা যোগ করব, ইন্টারনেট চালু রেখে অ্যাপ খুললেই তা <strong>নিজে থেকেই বদলে যাবে</strong>—আপনাকে নতুন করে কিছু ডাউনলোড করতে হবে না।';
       document.getElementById('liveNoticeBtnsMain').classList.add('hidden');
       document.getElementById('liveNoticeBtnsHelp').classList.remove('hidden');
     });
 
     // ===== BULLETPROOF AUTO-UPDATE CHECKER (NO RE-INSTALL / NO STALE iOS CACHE) =====
-    const CURRENT_APP_VERSION = '0.7.5';
+    const CURRENT_APP_VERSION = '0.7.3';
     async function checkRemoteAppUpdate() {
       // Only run when hosted over http/https (GitHub Pages / live server), skip file:// or Canvas srcdoc
       if (!/^https?:/.test(location.protocol)) return;
@@ -5327,7 +5311,7 @@
         const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) return;
         const info = await res.json();
-        const remoteVer = String(info.targetVersion || info.version || '').trim();
+        const remoteVer = String(info.version || '').trim();
         if (!remoteVer || remoteVer === CURRENT_APP_VERSION) return;
 
         // Loop guard: reload at most once per version per tab session
@@ -5349,7 +5333,7 @@
         nextUrl.searchParams.set('t', String(Date.now()));
         setTimeout(() => location.replace(nextUrl.toString()), 400);
       } catch (e) {
-        console.warn('[Maarif OTA] Browser version check failed:', e);
+        // Offline or unreachable — keep running smoothly on current version
       }
     }
     window.addEventListener('load', () => setTimeout(checkRemoteAppUpdate, 900));
@@ -5572,7 +5556,7 @@
     }
 
     (async () => {
-
+      
     // Keep 3D spinning Quran proportionally locked to the golden podium across all screen sizes & iOS
     (function setupHeroBookScale() {
       const frame = document.getElementById('heroArtFrame');
