@@ -48,10 +48,17 @@ jobs:
           VERSION="1.0.${{ github.run_number }}"
           node scripts/inject-ota.js web dist_web "$VERSION"
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capgo/capacitor-updater@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capgo/capacitor-updater@7 @capacitor/assets@4.0.0 sharp@^0.35.5
           npx cap init "Maarif ul Quran" "com.noorstudios.maarif" --web-dir dist_web
           node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));c.plugins={CapacitorUpdater:{autoUpdate:false}};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));"
+          mkdir -p assets
+          node -e "require('sharp')('web/icon-512.png').resize(1024,1024).png().toFile('assets/icon.png').then(()=>console.log('Prepared native app icon')).catch(e=>{console.error(e);process.exit(1)})"
           npx cap add android
+          npx @capacitor/assets generate --assetPath assets --android --iconBackgroundColor '#154632'
+          test -s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          grep -q 'MAARIF_OTA_INJECTED' dist_web/index.html
+          grep -q 'version.json?t=' dist_web/index.html
+          grep -q 'CapacitorUpdater' dist_web/index.html
           npx cap sync android
 
       - name: Build Android APK
@@ -89,10 +96,17 @@ jobs:
           VERSION="1.0.${{ github.run_number }}"
           node scripts/inject-ota.js web dist_web "$VERSION"
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7 @capgo/capacitor-updater@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7 @capgo/capacitor-updater@7 @capacitor/assets@4.0.0 sharp@^0.35.5
           npx cap init "Maarif ul Quran" "com.noorstudios.maarif" --web-dir dist_web
           node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));c.plugins={CapacitorUpdater:{autoUpdate:false}};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));"
+          mkdir -p assets
+          node -e "require('sharp')('web/icon-512.png').resize(1024,1024).png().toFile('assets/icon.png').then(()=>console.log('Prepared native app icon')).catch(e=>{console.error(e);process.exit(1)})"
           npx cap add ios
+          npx @capacitor/assets generate --assetPath assets --ios --iconBackgroundColor '#154632'
+          test -s ios/App/App/Assets.xcassets/AppIcon.appiconset/Contents.json
+          grep -q 'MAARIF_OTA_INJECTED' dist_web/index.html
+          grep -q 'version.json?t=' dist_web/index.html
+          grep -q 'CapacitorUpdater' dist_web/index.html
           npx cap sync ios
 
       - name: Build unsigned iOS IPA

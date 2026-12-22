@@ -6,7 +6,7 @@
 
 1. **Actions → Build Android APK and iOS IPA → Run workflow** চালান; `android`, `ios` বা `both` বাছুন।
 2. Actions run-এর artifact থেকে installer নামান। `ios` বাছলে IPA-টি **Releases → Maariful Quran Initial Installers**-এও প্রকাশ হবে; `both` বাছলে APK ও IPA দুটোই Release-এ পাবেন।
-3. Android-এ APK ইনস্টল করুন। iOS-এ unsigned IPA-টি Sideloadly/AltStore দিয়ে সাইন করে ইনস্টল করুন।
+3. Android-এ APK ইনস্টল করুন। iOS-এ unsigned IPA-টি Sideloadly/AltStore দিয়ে সাইন করে ইনস্টল করুন। দুটো installer-এই `web/icon-512.png` থেকে native app icon তৈরি হয় এবং OTA updater অন্তর্ভুক্ত থাকে।
 4. অ্যাপ ইন্টারনেটে চালু রেখে খুলুন। Settings-এ লাইভ আপডেটের অবস্থা দেখা যাবে।
 
 পুরোনো `Maarifulquran_Live` অ্যাপটি আগের আপডেট ঠিকানায় তৈরি এবং এতে এই রিপোজিটরির OTA updater নেই। নতুন Android APK অথবা iOS IPA একবার ইনস্টল করলেই HTML/CSS/JavaScript ও পৃষ্ঠা-ফাইলের পরের আপডেটগুলো OTA-তে আসবে; native plugin, permission বা app identifier বদলালে নতুন installer লাগবে।
@@ -28,7 +28,7 @@ Updater `version.json`-এর `targetVersion`-এর সঙ্গে বর্�
 
 `web/apple-touch-icon.png`, `web/favicon.png`, `web/icon-192.png`, `web/icon-512.png` এবং `web/manifest.json` ওয়েব/PWA আইকন। এগুলো `web/`-এ বদলালে OTA workflow স্বয়ংক্রিয়ভাবে নতুন ফাইল প্রকাশ করবে। আগে থেকে Home Screen-এ যোগ করা PWA shortcut-এর icon OS/browser cache করতে পারে, তাই সেটি সঙ্গে সঙ্গে বদলাবে—এ নিশ্চয়তা নেই।
 
-ইনস্টল করা Android/iOS অ্যাপের হোম-স্ক্রিন/launcher আইকন APK/IPA-র native অংশ; ওয়েব OTA দিয়ে সেটি বদলানো যায় না। ওই আইকন বদলাতে নতুন installer তৈরি করে একবার ইনস্টল করতে হবে।
+ইনস্টল করা Android/iOS অ্যাপের হোম-স্ক্রিন/launcher আইকন APK/IPA-র native অংশ; ওয়েব OTA দিয়ে সেটি বদলানো যায় না। ওই আইকন বদলাতে নতুন installer তৈরি করে একবার ইনস্টল করতে হবে। Installer workflow-তে নতুন native icon এবং OTA updater দুটোই build-এর মধ্যে যাচাই করা হয়।
 
 ## ঠিকানা
 
