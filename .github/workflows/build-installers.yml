@@ -78,7 +78,7 @@ jobs:
 
   build-ios:
     if: ${{ (github.event_name == 'push' && !contains(github.event.head_commit.message, '[ota-only]')) || (github.event_name == 'workflow_dispatch' && (inputs.target == 'ios' || inputs.target == 'both')) }}
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
