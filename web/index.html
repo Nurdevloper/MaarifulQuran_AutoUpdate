@@ -3543,11 +3543,42 @@
       font-style: normal;
       font-display: swap;
     }
-    #translatedQuranView {
-      --tq-ar-font: 'Al Mushaf Quran', 'Amiri Quran', 'Scheherazade New', 'Amiri', serif !important;
+    @font-face {
+      font-family: 'IndoPak Mushaf';
+      src: url('IndoPakMushaf.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
     }
-    .arabic-mushaf, .tq-ar-text, .tq-wbw-ar, .tq-ar-name {
-      font-family: 'Al Mushaf Quran', 'Amiri Quran', 'Scheherazade New', 'Amiri', serif !important;
+    @font-face {
+      font-family: 'Uthmanic Hafs';
+      src: url('UthmanicHafs.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    #translatedQuranView {
+      --tq-ar-font: 'IndoPak Mushaf', serif;
+    }
+    #translatedQuranView[data-script="uthmani"] {
+      --tq-ar-font: 'Uthmanic Hafs', serif;
+    }
+    #translatedQuranView .tq-ar-text,
+    #translatedQuranView .tq-wbw-ar {
+      font-family: var(--tq-ar-font) !important;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+      text-rendering: optimizeLegibility;
+    }
+    #translatedQuranView[data-script="indopak"] .tq-ar-text {
+      line-height: 2.55;
+      word-spacing: 2px;
+    }
+    #translatedQuranView[data-script="uthmani"] .tq-ar-text {
+      line-height: 2.35;
+      word-spacing: 2px;
+    }
+    .tq-ar-name {
+      font-family: 'Uthmanic Hafs', 'Amiri Quran', serif !important;
     }
 
     /* Inline Clear Mode Switcher inside Index Hub & Settings */
@@ -3622,6 +3653,199 @@
       transform: translateY(0) scale(1);
     }
 
+  
+    /* ==================== ALPHA 0.9.5: HANDS-ON INTERACTIVE CLICK-THROUGH TUTORIAL ==================== */
+    #tourWelcomeModal, #tourConfirmModal {
+      position: fixed; inset: 0; z-index: 9990;
+      background: rgba(8, 22, 16, 0.62);
+      backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    #tourWelcomeModal.open, #tourConfirmModal.open { display: flex; }
+    .tour-modal-card {
+      width: 100%; max-width: 342px; border-radius: 24px; padding: 22px 18px 18px;
+      background: var(--bg-card, #ffffff); color: var(--text-main, #162b22);
+      border: 1.5px solid var(--border-accent, rgba(14,74,49,0.2));
+      box-shadow: 0 22px 50px rgba(0,0,0,0.32); text-align: center;
+      animation: tourPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.theme-dark .tour-modal-card { background: #15211c; color: #edf5f0; border-color: rgba(255,255,255,0.14); }
+    @keyframes tourPop { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .tour-badge-ico {
+      width: 54px; height: 54px; border-radius: 17px; margin: 0 auto 12px;
+      background: var(--topbar-grad, linear-gradient(135deg, #0d3b28, #145439)); color: #fff6dc;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(14,74,49,0.28);
+    }
+    .tour-btn-primary {
+      width: 100%; height: 44px; border-radius: 14px; border: none;
+      background: var(--topbar-grad, linear-gradient(135deg, #0d3b28, #145439)); color: #fff8e6;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .tour-btn-ghost {
+      width: 100%; height: 40px; border-radius: 13px; margin-top: 8px;
+      border: 1.5px solid var(--border-accent, rgba(14,74,49,0.22));
+      background: transparent; color: var(--text-main, #162b22);
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    body.theme-dark .tour-btn-ghost { color: #dce6e0; border-color: rgba(255,255,255,0.18); }
+
+    /* 4-panel Dimmer allows REAL clicks straight through the spotlight hole! */
+    .tour-dim {
+      position: fixed; z-index: 9980;
+      background: rgba(7, 20, 14, 0.72);
+      display: none; pointer-events: auto;
+    }
+    body.tour-active .tour-dim { display: block; }
+    #tourRing {
+      position: fixed; z-index: 9982; border-radius: 16px;
+      pointer-events: none; display: none;
+      border: 3px solid #4ade80;
+      box-shadow: 0 0 22px rgba(74, 222, 128, 0.65);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: tourPulseRing 1.5s ease-in-out infinite;
+    }
+    body.tour-active #tourRing { display: block; }
+    @keyframes tourPulseRing {
+      0%, 100% { border-color: #4ade80; box-shadow: 0 0 16px rgba(74,222,128,0.45); }
+      50% { border-color: #86efac; box-shadow: 0 0 30px rgba(134,239,172,0.9); }
+    }
+    #tourCoachCard {
+      position: fixed; z-index: 9986;
+      width: min(318px, calc(100vw - 24px));
+      border-radius: 20px; padding: 14px 14px 12px;
+      background: var(--bg-card, #ffffff); color: var(--text-main, #162b22);
+      border: 1.5px solid #4ade80;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.34);
+      display: none;
+      transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1), left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.tour-active #tourCoachCard { display: block; }
+    body.theme-dark #tourCoachCard { background: #15221c; color: #edf5f0; }
+    .tour-coach-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .tour-step-pill {
+      font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); color: #0e7c49;
+    }
+    body.theme-dark .tour-step-pill { color: #6ee7b7; background: rgba(16,185,129,0.22); }
+    .tour-close-x {
+      width: 28px; height: 28px; border-radius: 999px; border: none;
+      background: rgba(128,128,128,0.16); color: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .tour-action-hint {
+      display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 700;
+      color: #0e8a52; background: rgba(16,185,129,0.12); padding: 3px 8px; border-radius: 8px;
+    }
+    body.theme-dark .tour-action-hint { color: #6ee7b7; }
+    .tour-coach-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .tour-skip-btn { border: none; background: transparent; color: var(--text-sub, #64748b); font-size: 12px; font-weight: 700; padding: 6px 8px; cursor: pointer; }
+    .tour-next-btn {
+      height: 34px; padding: 0 15px; border-radius: 999px; border: none;
+      background: var(--topbar-grad, linear-gradient(135deg, #0d3b28, #145439)); color: #fff8e6;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+  
+    /* ==================== ALPHA 1.0.3: SAFE AREA (iOS/ALL) + PRINTED BN FONT + HAFEZI DIGITAL INDEX ==================== */
+    .reader-v6-header,
+    .tq-header,
+    #hafeziQuranView header,
+    #readerView header {
+      padding-top: max(env(safe-area-inset-top, 0px), 12px) !important;
+    }
+    @supports (padding-top: constant(safe-area-inset-top)) {
+      .reader-v6-header, .tq-header, #hafeziQuranView header, #readerView header {
+        padding-top: max(constant(safe-area-inset-top), 12px) !important;
+      }
+    }
+    .hero-banner-3d {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .tq-bn-text {
+      font-family: 'Noto Serif Bengali', 'SolaimanLipi', 'Kalpurush', serif !important;
+      letter-spacing: 0.01em;
+    }
+
+    /* Ornate Digital 114-Surah Hafezi Index Overlay */
+    #hzDigitalIndexOverlay {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 60; overflow: hidden; border-radius: inherit;
+      background: #f8f2e2;
+      color: #163024;
+      display: none; flex-direction: column;
+      padding-top: max(env(safe-area-inset-top, 0px), 10px);
+    }
+    body.theme-dark #hzDigitalIndexOverlay {
+      background: #101915;
+      color: #efe9d8;
+    }
+    #hzDigitalIndexOverlay.open { display: flex; }
+    .hz-di-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 2px solid #c9a23b;
+      background: var(--topbar-grad, linear-gradient(135deg, #0d3b28, #145439));
+      color: #fff6dc;
+      flex-shrink: 0;
+    }
+    .hz-di-frame {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto;
+      padding: 10px;
+    }
+    .hz-di-ornate {
+      border: 2.5px double #c9a23b; max-width: 100%;
+      border-radius: 16px;
+      padding: 10px 8px;
+      background: rgba(255,255,255,0.72);
+      box-shadow: inset 0 0 0 1px rgba(201,162,59,0.28);
+    }
+    body.theme-dark .hz-di-ornate {
+      background: rgba(255,255,255,0.03);
+      border-color: rgba(201,162,59,0.55);
+    }
+    .hz-di-title {
+      text-align: center;
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 16px; font-weight: 700;
+      color: var(--accent-primary, #0e4a31);
+      padding-bottom: 8px; margin-bottom: 8px;
+      border-bottom: 1px dashed rgba(201,162,59,0.65);
+    }
+    body.theme-dark .hz-di-title { color: #f3d780; }
+    .hz-di-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 5px;
+    }
+    /* Locked to classic 2-column mobile book-page layout matching every other app page */
+    .hz-di-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 3px;
+      padding: 4.5px 6px; min-width: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(201,162,59,0.32);
+      background: rgba(255,255,255,0.85);
+      color: inherit;
+      font-size: 11px; font-weight: 600;
+      cursor: pointer; text-align: left;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    body.theme-dark .hz-di-row {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(201,162,59,0.28);
+    }
+    .hz-di-row:active { transform: scale(0.97); background: rgba(201,162,59,0.2); }
+    .hz-di-num {
+      font-weight: 700; color: var(--accent-primary, #0e4a31); min-width: 22px; flex-shrink: 0;
+    }
+    body.theme-dark .hz-di-num { color: #f3d780; }
+    .hz-di-pg {
+      font-size: 10px; opacity: 0.72; flex-shrink: 0;
+    }
+
+  
+    /* Alpha 1.0.5: Hide floating Hafezi serial/page number & old HTML index overlay */
+    #hzSubPage, #hzPageCounterBtn, #hzStepCounter, .hz-page-num-overlay, #hzDigitalIndexOverlay, #hzSbDigitalIndexBtn { display: none !important; }
+
   </style>
 </head>
 <body>
@@ -3630,7 +3854,7 @@
 
       <!-- ==================== AUTHENTIC WHITE BOOK TITLE PAGE OPENING ==================== -->
       <div id="splashScreen" class="splash-screen" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
-        <video id="splashVideo" src="splash.mp4" autoplay muted playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;background:#ffffff;display:block;"></video>
+        <video id="splashVideo" src="splash.mp4" autoplay muted playsinline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%;height:100%;object-fit:contain;background:#ffffff;display:block;opacity:0;transition:opacity 0.22s ease;"></video>
         <button id="splashSkipBtn" type="button" style="position:absolute;bottom:24px;right:20px;z-index:2;padding:7px 14px;border-radius:999px;background:rgba(17,46,33,0.08);color:#143325;font-size:12px;font-weight:700;border:1px solid rgba(17,46,33,0.14);backdrop-filter:blur(6px);">এগিয়ে যান</button>
       </div>
 
@@ -3974,7 +4198,7 @@
           </button>
           <div class="hz-hdr-center">
             <div class="hz-hdr-title">হাফেজি কোরআন</div>
-            <div class="hz-hdr-sub"><span id="hzSubSurah">সূরা আল-ফাতিহা</span> • <span id="hzSubPage">পৃষ্ঠা ১ / ৬১২</span></div>
+            <div class="hz-hdr-sub"><span id="hzSubSurah">সূরা আল-ফাতিহা</span><span id="hzSubPage" style="display:none;"></span></div>
           </div>
           <div class="flex items-center gap-1">
             <span id="hzParaBadge" class="hz-para-chip">পারা ১</span>
@@ -4086,6 +4310,24 @@
               <button type="button" class="hz-tab-btn" data-hztab="marks">মার্ক (<span id="hzMarksCount">০</span>)</button>
             </div>
             <div id="hzSheetBody" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+          </div>
+        </div>
+      
+        <!-- ==================== ALPHA 1.0.4: MOBILE BOOK-PAGE 114-SURAH HAFEZI INDEX ==================== -->
+        <div id="hzDigitalIndexOverlay" role="dialog" aria-label="হাফেজি কোরআন ডিজিটাল সূচিপত্র">
+          <div class="hz-di-head">
+            <div>
+              <div style="font-size:15px;font-weight:700;font-family:'Noto Serif Bengali',serif;">সূচিপত্র • ১১৪ সূরা</div>
+              <div style="font-size:10px;opacity:0.86;">যেকোনো সূরায় ট্যাপ করে সরাসরি পৃষ্ঠায় যান</div>
+            </div>
+            <button id="hzDiCloseBtn" type="button" style="border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.16);color:#fff6dc;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;">পড়া শুরু ✕</button>
+          </div>
+          <div class="hz-di-frame">
+            <div class="hz-di-ornate">
+              <div style="text-align:center;font-family:'IndoPak Mushaf','Amiri Quran',serif;font-size:20px;line-height:1.7;color:var(--accent-primary,#0e4a31);margin-bottom:2px;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+              <div class="hz-di-title">❖ সূরা সূচিপত্র (১–১১৪) ❖</div>
+              <div id="hzDiGrid" class="hz-di-grid"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -4240,6 +4482,14 @@
             </div>
 
             <div class="tq-set-group">
+              <div class="text-[12px] font-bold opacity-80 mb-1.5">কোরআন স্ক্রিপ্ট ও মুসহাফ ফন্ট</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <button id="tqScriptIndoPak" type="button" class="tq-imode-btn active">ইন্দো-পাক (হাফেজি)</button>
+                <button id="tqScriptUthmani" type="button" class="tq-imode-btn">মাদানি (উসমানী)</button>
+              </div>
+            </div>
+
+            <div class="tq-set-group">
               <div class="text-[12px] font-bold opacity-80">অনুবাদের ভাষা</div>
               <div class="tq-lang-seg">
                 <button type="button" class="tq-lang-btn active" data-tqlang="bn">বাংলা</button>
@@ -4308,7 +4558,7 @@
         <div class="drawer-header-safe px-4 py-3.5 text-[#f8f5ec] flex items-center justify-between border-b border-amber-300/35" style="background: var(--topbar-grad);">
           <div>
             <h2 id="drawerAppTitle" class="text-[16px] font-bold">মারিফুল কোরআন</h2>
-            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 0.8.9 • ৪৪৩ পৃষ্ঠা</p>
+            <p id="drawerSourceLabel" class="text-[11px] text-amber-200/90">Alpha 1.0.6 • ৪৪৩ পৃষ্ঠা</p>
           </div>
           <button id="btnCloseDrawer" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
             <svg class="lucide lucide-x w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -4533,7 +4783,7 @@
             </div>
             <svg class="lucide lucide-chevron-right w-4 h-4 opacity-60 flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="m9 18 6-6-6-6"/></svg>
           </button>
-          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 0.8.9 (৪৪৩ পৃষ্ঠা • Fixed)</div>
+          <div id="appVersionFooter" class="text-center pt-2 pb-1 text-[11px] font-medium opacity-65">মারিফুল কোরআন • Alpha 1.0.6 (৪৪৩ পৃষ্ঠা • Fixed)</div>
         </div>
 
         <!-- Sub-Pane: Profile & Name -->
@@ -6915,6 +7165,7 @@
       btn.addEventListener('click', () => {
         applyLanguage(btn.dataset.lang, true);
         showToast(btn.dataset.lang === 'en' ? 'Language switched to English' : 'ভাষা বাংলায় পরিবর্তন করা হয়েছে');
+        if (window.__mqApplyGlobalSweep) setTimeout(window.__mqApplyGlobalSweep, 30);
       });
     });
 
@@ -7685,7 +7936,7 @@
     });
 
     // ===== BULLETPROOF AUTO-UPDATE CHECKER (NO RE-INSTALL / NO STALE iOS CACHE) =====
-    const CURRENT_APP_VERSION = '0.8.9';
+    const CURRENT_APP_VERSION = '1.0.6';
     async function checkRemoteAppUpdate() {
       // Only run when hosted over http/https (GitHub Pages / live server), skip file:// or Canvas srcdoc
       if (!/^https?:/.test(location.protocol)) return;
@@ -7693,7 +7944,7 @@
         const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) return;
         const info = await res.json();
-        const remoteVer = String(info.targetVersion || info.version || '').trim();
+        const remoteVer = String(info.version || '').trim();
         if (!remoteVer || remoteVer === CURRENT_APP_VERSION) return;
 
         // Loop guard: reload at most once per version per tab session
@@ -7907,123 +8158,124 @@
 
     // ==================== HAFEZI QURAN ULTRA-HD REALISTIC PAGE-CURL CONTROLLER (v0.8.3) ====================
     (function() {
-      const HAFEZI_TOTAL_PAGES = 612;
+      const HAFEZI_TOTAL_PAGES = 613;
       const HAFEZI_SECTIONS = [
-        { id: 1, label: '১. আল-ফাতিহা', short: 'সূরা আল-ফাতিহা', ar: 'الفاتحة', type: 'মক্কী', startPage: 1, endPage: 1 },
-        { id: 2, label: '২. আল-বাকারা', short: 'সূরা আল-বাকারা', ar: 'البقرة', type: 'মাদানী', startPage: 2, endPage: 49 },
-        { id: 3, label: '৩. আলে ইমরান', short: 'সূরা আলে ইমরান', ar: 'آل عمران', type: 'মাদানী', startPage: 50, endPage: 76 },
-        { id: 4, label: '৪. আন-নিসা', short: 'সূরা আন-নিসা', ar: 'النساء', type: 'মাদানী', startPage: 77, endPage: 106 },
-        { id: 5, label: '৫. আল-মায়িদাহ', short: 'সূরা আল-মায়িদাহ', ar: 'المائدة', type: 'মাদানী', startPage: 106, endPage: 127 },
-        { id: 6, label: '৬. আল-আনআম', short: 'সূরা আল-আনআম', ar: 'الأنعام', type: 'মক্কী', startPage: 128, endPage: 150 },
-        { id: 7, label: '৭. আল-আরাফ', short: 'সূরা আল-আরাফ', ar: 'الأعراف', type: 'মক্কী', startPage: 151, endPage: 176 },
-        { id: 8, label: '৮. আল-আনফাল', short: 'সূরা আল-আনফাল', ar: 'الأنفال', type: 'মাদানী', startPage: 177, endPage: 186 },
-        { id: 9, label: '৯. আত-তাওবাহ', short: 'সূরা আত-তাওবাহ', ar: 'التوبة', type: 'মাদানী', startPage: 187, endPage: 207 },
-        { id: 10, label: '১০. ইউনুস', short: 'সূরা ইউনুস', ar: 'يونس', type: 'মক্কী', startPage: 208, endPage: 221 },
-        { id: 11, label: '১১. হুদ', short: 'সূরা হুদ', ar: 'هود', type: 'মক্কী', startPage: 221, endPage: 235 },
-        { id: 12, label: '১২. ইউসুফ', short: 'সূরা ইউসুফ', ar: 'يوسف', type: 'মক্কী', startPage: 235, endPage: 248 },
-        { id: 13, label: '১৩. আর-রাদ', short: 'সূরা আর-রাদ', ar: 'الرعد', type: 'মাদানী', startPage: 249, endPage: 255 },
-        { id: 14, label: '১৪. ইবরাহীম', short: 'সূরা ইবরাহীম', ar: 'إبراهيم', type: 'মক্কী', startPage: 255, endPage: 261 },
-        { id: 15, label: '১৫. আল-হিজর', short: 'সূরা আল-হিজর', ar: 'الحجر', type: 'মক্কী', startPage: 261, endPage: 267 },
-        { id: 16, label: '১৬. আন-নাহল', short: 'সূরা আন-নাহল', ar: 'النحل', type: 'মক্কী', startPage: 267, endPage: 281 },
-        { id: 17, label: '১৭. বনী ইসরাঈল', short: 'সূরা বনী ইসরাঈল', ar: 'الإسراء', type: 'মক্কী', startPage: 282, endPage: 292 },
-        { id: 18, label: '১৮. আল-কাহফ', short: 'সূরা আল-কাহফ', ar: 'الكهف', type: 'মক্কী', startPage: 293, endPage: 305 },
-        { id: 19, label: '১৯. মারইয়াম', short: 'সূরা মারইয়াম', ar: 'مريم', type: 'মক্কী', startPage: 305, endPage: 312 },
-        { id: 20, label: '২০. ত্বা-হা', short: 'সূরা ত্বা-হা', ar: 'طه', type: 'মক্কী', startPage: 312, endPage: 321 },
-        { id: 21, label: '২১. আল-আম্বিয়া', short: 'সূরা আল-আম্বিয়া', ar: 'الأنبياء', type: 'মক্কী', startPage: 322, endPage: 331 },
-        { id: 22, label: '২২. আল-হাজ্জ', short: 'সূরা আল-হাজ্জ', ar: 'الحج', type: 'মাদানী', startPage: 331, endPage: 341 },
-        { id: 23, label: '২৩. আল-মুমিনুন', short: 'সূরা আল-মুমিনুন', ar: 'المؤمنون', type: 'মক্কী', startPage: 342, endPage: 349 },
-        { id: 24, label: '২৪. আন-নূর', short: 'সূরা আন-নূর', ar: 'النور', type: 'মাদানী', startPage: 350, endPage: 359 },
-        { id: 25, label: '২৫. আল-ফুরকান', short: 'সূরা আল-ফুরকান', ar: 'الفرقان', type: 'মক্কী', startPage: 359, endPage: 366 },
-        { id: 26, label: '২৬. আশ-শুয়ারা', short: 'সূরা আশ-শুয়ারা', ar: 'الشعراء', type: 'মক্কী', startPage: 366, endPage: 376 },
-        { id: 27, label: '২৭. আন-নামল', short: 'সূরা আন-নামল', ar: 'النمل', type: 'মক্কী', startPage: 376, endPage: 385 },
-        { id: 28, label: '২৮. আল-কাসাস', short: 'সূরা আল-কাসাস', ar: 'القصص', type: 'মক্কী', startPage: 385, endPage: 396 },
-        { id: 29, label: '২৯. আল-আনকাবুত', short: 'সূরা আল-আনকাবুত', ar: 'العنكبوت', type: 'মক্কী', startPage: 396, endPage: 404 },
-        { id: 30, label: '৩০. আর-রূম', short: 'সূরা আর-রূম', ar: 'الروم', type: 'মক্কী', startPage: 404, endPage: 411 },
-        { id: 31, label: '৩১. লুকমান', short: 'সূরা লুকমান', ar: 'لقمان', type: 'মক্কী', startPage: 411, endPage: 414 },
-        { id: 32, label: '৩২. আস-সাজদাহ', short: 'সূরা আস-সাজদাহ', ar: 'السجدة', type: 'মক্কী', startPage: 415, endPage: 417 },
-        { id: 33, label: '৩৩. আল-আহযাব', short: 'সূরা আল-আহযাব', ar: 'الأحزاب', type: 'মাদানী', startPage: 418, endPage: 427 },
-        { id: 34, label: '৩৪. সাবা', short: 'সূরা সাবা', ar: 'سبأ', type: 'মক্কী', startPage: 428, endPage: 434 },
-        { id: 35, label: '৩৫. ফাতির', short: 'সূরা ফাতির', ar: 'فاطر', type: 'মক্কী', startPage: 434, endPage: 440 },
-        { id: 36, label: '৩৬. ইয়াসিন', short: 'সূরা ইয়াসিন', ar: 'يس', type: 'মক্কী', startPage: 440, endPage: 445 },
-        { id: 37, label: '৩৭. আস-সাফফাত', short: 'সূরা আস-সাফফাত', ar: 'الصافات', type: 'মক্কী', startPage: 445, endPage: 452 },
-        { id: 38, label: '৩৮. সোয়াদ', short: 'সূরা সোয়াদ', ar: 'ص', type: 'মক্কী', startPage: 452, endPage: 458 },
-        { id: 39, label: '৩৯. আয-যুমার', short: 'সূরা আয-যুমার', ar: 'الزمر', type: 'মক্কী', startPage: 458, endPage: 467 },
-        { id: 40, label: '৪০. আল-মুমিন (গাফির)', short: 'সূরা আল-মুমিন', ar: 'غافر', type: 'মক্কী', startPage: 467, endPage: 476 },
-        { id: 41, label: '৪১. হা-মীম সাজদাহ', short: 'সূরা হা-মীম সাজদাহ', ar: 'فصلت', type: 'মক্কী', startPage: 477, endPage: 482 },
-        { id: 42, label: '৪২. আশ-শূরা', short: 'সূরা আশ-শূরা', ar: 'الشورى', type: 'মক্কী', startPage: 483, endPage: 489 },
-        { id: 43, label: '৪৩. আয-যুখরুফ', short: 'সূরা আয-যুখরুফ', ar: 'الزخرف', type: 'মক্কী', startPage: 489, endPage: 495 },
-        { id: 44, label: '৪৪. আদ-দুখান', short: 'সূরা আদ-দুখান', ar: 'الدخان', type: 'মক্কী', startPage: 495, endPage: 498 },
-        { id: 45, label: '৪৫. আল-জাসিয়াহ', short: 'সূরা আল-জাসিয়াহ', ar: 'الجاثية', type: 'মক্কী', startPage: 498, endPage: 501 },
-        { id: 46, label: '৪৬. আল-আহকাফ', short: 'সূরা আল-আহকাফ', ar: 'الأحقاف', type: 'মক্কী', startPage: 502, endPage: 506 },
-        { id: 47, label: '৪৭. মুহাম্মদ', short: 'সূরা মুহাম্মদ', ar: 'محمد', type: 'মাদানী', startPage: 506, endPage: 510 },
-        { id: 48, label: '৪৮. আল-ফাতহ', short: 'সূরা আল-ফাতহ', ar: 'الفتح', type: 'মাদানী', startPage: 511, endPage: 515 },
-        { id: 49, label: '৪৯. আল-হুজুরাত', short: 'সূরা আল-হুজুরাত', ar: 'الحجرات', type: 'মাদানী', startPage: 515, endPage: 517 },
-        { id: 50, label: '৫০. কাফ', short: 'সূরা কাফ', ar: 'ق', type: 'মক্কী', startPage: 518, endPage: 520 },
-        { id: 51, label: '৫১. আয-যারিয়াত', short: 'সূরা আয-যারিয়াত', ar: 'الذاريات', type: 'মক্কী', startPage: 520, endPage: 523 },
-        { id: 52, label: '৫২. আত-তূর', short: 'সূরা আত-তূর', ar: 'الطور', type: 'মক্কী', startPage: 523, endPage: 525 },
-        { id: 53, label: '৫৩. আন-নাজম', short: 'সূরা আন-নাজম', ar: 'النجم', type: 'মক্কী', startPage: 526, endPage: 528 },
-        { id: 54, label: '৫৪. আল-কামার', short: 'সূরা আল-কামার', ar: 'القمر', type: 'মক্কী', startPage: 528, endPage: 531 },
-        { id: 55, label: '৫৫. আর-রাহমান', short: 'সূরা আর-রাহমান', ar: 'الرحمن', type: 'মাদানী', startPage: 531, endPage: 534 },
-        { id: 56, label: '৫৬. আল-ওয়াকিয়াহ', short: 'সূরা আল-ওয়াকিয়াহ', ar: 'الواقعة', type: 'মক্কী', startPage: 534, endPage: 537 },
-        { id: 57, label: '৫৭. আল-হাদীদ', short: 'সূরা আল-হাদীদ', ar: 'الحديد', type: 'মাদানী', startPage: 537, endPage: 541 },
-        { id: 58, label: '৫৮. আল-মুজাদিলাহ', short: 'সূরা আল-মুজাদিলাহ', ar: 'المجادلة', type: 'মাদানী', startPage: 542, endPage: 545 },
-        { id: 59, label: '৫৯. আল-হাশর', short: 'সূরা আল-হাশর', ar: 'الحشر', type: 'মাদানী', startPage: 545, endPage: 548 },
-        { id: 60, label: '৬০. আল-মুমতাহিনাহ', short: 'সূরা আল-মুমতাহিনাহ', ar: 'الممتحنة', type: 'মাদানী', startPage: 549, endPage: 551 },
-        { id: 61, label: '৬১. আস-সাফ', short: 'সূরা আস-সাফ', ar: 'الصف', type: 'মাদানী', startPage: 551, endPage: 553 },
-        { id: 62, label: '৬২. আল-জুমুআহ', short: 'সূরা আল-জুমুআহ', ar: 'الجمعة', type: 'মাদানী', startPage: 553, endPage: 554 },
-        { id: 63, label: '৬৩. আল-মুনাফিকুন', short: 'সূরা আল-মুনাফিকুন', ar: 'المنافقون', type: 'মাদানী', startPage: 554, endPage: 555 },
-        { id: 64, label: '৬৪. আত-তাগাবুন', short: 'সূরা আত-তাগাবুন', ar: 'التغابن', type: 'মাদানী', startPage: 556, endPage: 557 },
-        { id: 65, label: '৬৫. আত-তালাক', short: 'সূরা আত-তালাক', ar: 'الطلاق', type: 'মাদানী', startPage: 558, endPage: 559 },
-        { id: 66, label: '৬৬. আত-তাহরীম', short: 'সূরা আত-তাহরীম', ar: 'التحريم', type: 'মাদানী', startPage: 560, endPage: 561 },
-        { id: 67, label: '৬৭. আল-মুলক', short: 'সূরা আল-মুলক', ar: 'الملك', type: 'মক্কী', startPage: 562, endPage: 564 },
-        { id: 68, label: '৬৮. আল-কলম', short: 'সূরা আল-কলম', ar: 'القلم', type: 'মক্কী', startPage: 564, endPage: 567 },
-        { id: 69, label: '৬৯. আল-হাক্কাহ', short: 'সূরা আল-হাক্কাহ', ar: 'الحاقة', type: 'মক্কী', startPage: 567, endPage: 569 },
-        { id: 70, label: '৭০. আল-মাআরিজ', short: 'সূরা আল-মাআরিজ', ar: 'المعارج', type: 'মক্কী', startPage: 569, endPage: 571 },
-        { id: 71, label: '৭১. নূহ', short: 'সূরা নূহ', ar: 'نوح', type: 'মক্কী', startPage: 571, endPage: 573 },
-        { id: 72, label: '৭২. আল-জিন', short: 'সূরা আল-জিন', ar: 'الجن', type: 'মক্কী', startPage: 573, endPage: 576 },
-        { id: 73, label: '৭৩. আল-মুযযাম্মিল', short: 'সূরা আল-মুযযাম্মিল', ar: 'المزمل', type: 'মক্কী', startPage: 576, endPage: 577 },
-        { id: 74, label: '৭৪. আল-মুদ্দাসসির', short: 'সূরা আল-মুদ্দাসসির', ar: 'المدثر', type: 'মক্কী', startPage: 578, endPage: 580 },
-        { id: 75, label: '৭৫. আল-কিয়ামাহ', short: 'সূরা আল-কিয়ামাহ', ar: 'القيامة', type: 'মক্কী', startPage: 580, endPage: 581 },
-        { id: 76, label: '৭৬. আদ-দাহর (ইনসান)', short: 'সূরা আদ-দাহর', ar: 'الإنسان', type: 'মাদানী', startPage: 582, endPage: 584 },
-        { id: 77, label: '৭৭. আল-মুরসালাত', short: 'সূরা আল-মুরসালাত', ar: 'المرسلات', type: 'মক্কী', startPage: 584, endPage: 585 },
-        { id: 78, label: '৭৮. আন-নাবা', short: 'সূরা আন-নাবা', ar: 'النبأ', type: 'মক্কী', startPage: 586, endPage: 587 },
-        { id: 79, label: '৭৯. আন-নাযিয়াত', short: 'সূরা আন-নাযিয়াত', ar: 'النازعات', type: 'মক্কী', startPage: 587, endPage: 589 },
-        { id: 80, label: '৮০. আবাসা', short: 'সূরা আবাসা', ar: 'عبس', type: 'মক্কী', startPage: 589, endPage: 590 },
-        { id: 81, label: '৮১. আত-তাকভীর', short: 'সূরা আত-তাকভীর', ar: 'التكوير', type: 'মক্কী', startPage: 590, endPage: 591 },
-        { id: 82, label: '৮২. আল-ইনফিতার', short: 'সূরা আল-ইনফিতার', ar: 'الإنفطار', type: 'মক্কী', startPage: 591, endPage: 592 },
-        { id: 83, label: '৮৩. আল-মুতাফফিফীন', short: 'সূরা আল-মুতাফফিফীন', ar: 'المطففين', type: 'মক্কী', startPage: 592, endPage: 594 },
-        { id: 84, label: '৮৪. আল-ইনশিকাক', short: 'সূরা আল-ইনশিকাক', ar: 'الإنشقاق', type: 'মক্কী', startPage: 594, endPage: 595 },
-        { id: 85, label: '৮৫. আল-বুরূজ', short: 'সূরা আল-বুরূজ', ar: 'البروج', type: 'মক্কী', startPage: 595, endPage: 596 },
-        { id: 86, label: '৮৬. আত-তারিক', short: 'সূরা আত-তারিক', ar: 'الطارق', type: 'মক্কী', startPage: 596, endPage: 596 },
-        { id: 87, label: '৮৭. আল-আলা', short: 'সূরা আল-আলা', ar: 'الأعلى', type: 'মক্কী', startPage: 597, endPage: 597 },
-        { id: 88, label: '৮৮. আল-গাশিয়াহ', short: 'সূরা আল-গাশিয়াহ', ar: 'الغاشية', type: 'মক্কী', startPage: 597, endPage: 598 },
-        { id: 89, label: '৮৯. আল-ফাজর', short: 'সূরা আল-ফাজর', ar: 'الفجر', type: 'মক্কী', startPage: 598, endPage: 599 },
-        { id: 90, label: '৯০. আল-বালাদ', short: 'সূরা আল-বালাদ', ar: 'البلد', type: 'মক্কী', startPage: 600, endPage: 600 },
-        { id: 91, label: '৯১. আশ-শামস', short: 'সূরা আশ-শামস', ar: 'الشمس', type: 'মক্কী', startPage: 600, endPage: 601 },
-        { id: 92, label: '৯২. আল-লাইল', short: 'সূরা আল-লাইল', ar: 'الليل', type: 'মক্কী', startPage: 601, endPage: 602 },
-        { id: 93, label: '৯৩. আদ-দুহা', short: 'সূরা আদ-দুহা', ar: 'الضحى', type: 'মক্কী', startPage: 602, endPage: 602 },
-        { id: 94, label: '৯৪. আল-ইনশিরাহ', short: 'সূরা আল-ইনশিরাহ', ar: 'الشرح', type: 'মক্কী', startPage: 602, endPage: 602 },
-        { id: 95, label: '৯৫. আত-তীন', short: 'সূরা আত-তীন', ar: 'التين', type: 'মক্কী', startPage: 603, endPage: 603 },
-        { id: 96, label: '৯৬. আল-আলাক', short: 'সূরা আল-আলাক', ar: 'العلق', type: 'মক্কী', startPage: 603, endPage: 604 },
-        { id: 97, label: '৯৭. আল-কদর', short: 'সূরা আল-কদর', ar: 'القدر', type: 'মক্কী', startPage: 604, endPage: 604 },
-        { id: 98, label: '৯৮. আল-বাইয়্যিনাহ', short: 'সূরা আল-বাইয়্যিনাহ', ar: 'البينة', type: 'মাদানী', startPage: 604, endPage: 605 },
-        { id: 99, label: '৯৯. আয-যিলযাল', short: 'সূরা আয-যিলযাল', ar: 'الزلزلة', type: 'মাদানী', startPage: 605, endPage: 605 },
-        { id: 100, label: '১০০. আল-আদিয়াত', short: 'সূরা আল-আদিয়াত', ar: 'العاديات', type: 'মক্কী', startPage: 605, endPage: 606 },
-        { id: 101, label: '১০১. আল-কারিয়াহ', short: 'সূরা আল-কারিয়াহ', ar: 'القارعة', type: 'মক্কী', startPage: 606, endPage: 606 },
-        { id: 102, label: '১০২. আত-তাকাসুর', short: 'সূরা আত-তাকাসুর', ar: 'التكاثر', type: 'মক্কী', startPage: 606, endPage: 606 },
-        { id: 103, label: '১০৩. আল-আসর', short: 'সূরা আল-আসর', ar: 'العصر', type: 'মক্কী', startPage: 607, endPage: 607 },
-        { id: 104, label: '১০৪. আল-হুমাযাহ', short: 'সূরা আল-হুমাযাহ', ar: 'الهمزة', type: 'মক্কী', startPage: 607, endPage: 607 },
-        { id: 105, label: '১০৫. আল-ফীল', short: 'সূরা আল-ফীল', ar: 'الفيل', type: 'মক্কী', startPage: 607, endPage: 607 },
-        { id: 106, label: '১০৬. কুরাইশ', short: 'সূরা কুরাইশ', ar: 'قريش', type: 'মক্কী', startPage: 608, endPage: 608 },
-        { id: 107, label: '১০৭. আল-মাউন', short: 'সূরা আল-মাউন', ar: 'الماعون', type: 'মক্কী', startPage: 608, endPage: 608 },
-        { id: 108, label: '১০৮. আল-কাওসার', short: 'সূরা আল-কাওসার', ar: 'الكوثر', type: 'মক্কী', startPage: 608, endPage: 608 },
-        { id: 109, label: '১০৯. আল-কাফিরুন', short: 'সূরা আল-কাফিরুন', ar: 'الكافرون', type: 'মক্কী', startPage: 608, endPage: 609 },
-        { id: 110, label: '১১০. আন-নাসর', short: 'সূরা আন-নাসর', ar: 'النصر', type: 'মাদানী', startPage: 609, endPage: 609 },
-        { id: 111, label: '১১১. আল-লাহাব', short: 'সূরা আল-লাহাব', ar: 'المسد', type: 'মক্কী', startPage: 609, endPage: 609 },
-        { id: 112, label: '১১২. আল-ইখলাস', short: 'সূরা আল-ইখলাস', ar: 'الإخلاص', type: 'মক্কী', startPage: 609, endPage: 609 },
-        { id: 113, label: '১১৩. আল-ফালাক', short: 'সূরা আল-ফালাক', ar: 'الفلق', type: 'মক্কী', startPage: 610, endPage: 610 },
-        { id: 114, label: '১১৪. আন-নাস', short: 'সূরা আন-নাস', ar: 'الناس', type: 'মক্কী', startPage: 610, endPage: 610 },
-        { id: 115, label: 'দোয়ায়ে খতমুল কুরআন', short: 'দোয়ায়ে খতমুল কুরআন', ar: 'دعاء ختم القرآن', type: 'দোয়া', startPage: 611, endPage: 612 }
+        { id: 0, label: 'সূচিপত্র (১–১১৪ সূরা)', short: 'সূচিপত্র', startPage: 1, endPage: 1 },
+        { id: 1, label: '১. আল-ফাতিহা', short: 'সূরা আল-ফাতিহা', ar: 'الفاتحة', type: 'মক্কী', startPage: 2, endPage: 2 },
+        { id: 2, label: '২. আল-বাকারা', short: 'সূরা আল-বাকারা', ar: 'البقرة', type: 'মাদানী', startPage: 3, endPage: 50 },
+        { id: 3, label: '৩. আলে ইমরান', short: 'সূরা আলে ইমরান', ar: 'آل عمران', type: 'মাদানী', startPage: 51, endPage: 77 },
+        { id: 4, label: '৪. আন-নিসা', short: 'সূরা আন-নিসা', ar: 'النساء', type: 'মাদানী', startPage: 78, endPage: 107 },
+        { id: 5, label: '৫. আল-মায়িদাহ', short: 'সূরা আল-মায়িদাহ', ar: 'المائدة', type: 'মাদানী', startPage: 107, endPage: 128 },
+        { id: 6, label: '৬. আল-আনআম', short: 'সূরা আল-আনআম', ar: 'الأنعام', type: 'মক্কী', startPage: 129, endPage: 151 },
+        { id: 7, label: '৭. আল-আরাফ', short: 'সূরা আল-আরাফ', ar: 'الأعراف', type: 'মক্কী', startPage: 152, endPage: 177 },
+        { id: 8, label: '৮. আল-আনফাল', short: 'সূরা আল-আনফাল', ar: 'الأنفال', type: 'মাদানী', startPage: 178, endPage: 187 },
+        { id: 9, label: '৯. আত-তাওবাহ', short: 'সূরা আত-তাওবাহ', ar: 'التوبة', type: 'মাদানী', startPage: 188, endPage: 208 },
+        { id: 10, label: '১০. ইউনুস', short: 'সূরা ইউনুস', ar: 'يونس', type: 'মক্কী', startPage: 209, endPage: 222 },
+        { id: 11, label: '১১. হুদ', short: 'সূরা হুদ', ar: 'هود', type: 'মক্কী', startPage: 222, endPage: 236 },
+        { id: 12, label: '১২. ইউসুফ', short: 'সূরা ইউসুফ', ar: 'يوسف', type: 'মক্কী', startPage: 236, endPage: 249 },
+        { id: 13, label: '১৩. আর-রাদ', short: 'সূরা আর-রাদ', ar: 'الرعد', type: 'মাদানী', startPage: 250, endPage: 256 },
+        { id: 14, label: '১৪. ইবরাহীম', short: 'সূরা ইবরাহীম', ar: 'إبراهيم', type: 'মক্কী', startPage: 256, endPage: 262 },
+        { id: 15, label: '১৫. আল-হিজর', short: 'সূরা আল-হিজর', ar: 'الحجر', type: 'মক্কী', startPage: 262, endPage: 268 },
+        { id: 16, label: '১৬. আন-নাহল', short: 'সূরা আন-নাহল', ar: 'النحل', type: 'মক্কী', startPage: 268, endPage: 282 },
+        { id: 17, label: '১৭. বনী ইসরাঈল', short: 'সূরা বনী ইসরাঈল', ar: 'الإسراء', type: 'মক্কী', startPage: 283, endPage: 293 },
+        { id: 18, label: '১৮. আল-কাহফ', short: 'সূরা আল-কাহফ', ar: 'الكهف', type: 'মক্কী', startPage: 294, endPage: 306 },
+        { id: 19, label: '১৯. মারইয়াম', short: 'সূরা মারইয়াম', ar: 'مريم', type: 'মক্কী', startPage: 306, endPage: 313 },
+        { id: 20, label: '২০. ত্বা-হা', short: 'সূরা ত্বা-হা', ar: 'طه', type: 'মক্কী', startPage: 313, endPage: 322 },
+        { id: 21, label: '২১. আল-আম্বিয়া', short: 'সূরা আল-আম্বিয়া', ar: 'الأنبياء', type: 'মক্কী', startPage: 323, endPage: 332 },
+        { id: 22, label: '২২. আল-হাজ্জ', short: 'সূরা আল-হাজ্জ', ar: 'الحج', type: 'মাদানী', startPage: 332, endPage: 342 },
+        { id: 23, label: '২৩. আল-মুমিনুন', short: 'সূরা আল-মুমিনুন', ar: 'المؤمنون', type: 'মক্কী', startPage: 343, endPage: 350 },
+        { id: 24, label: '২৪. আন-নূর', short: 'সূরা আন-নূর', ar: 'النور', type: 'মাদানী', startPage: 351, endPage: 360 },
+        { id: 25, label: '২৫. আল-ফুরকান', short: 'সূরা আল-ফুরকান', ar: 'الفرقان', type: 'মক্কী', startPage: 360, endPage: 367 },
+        { id: 26, label: '২৬. আশ-শুয়ারা', short: 'সূরা আশ-শুয়ারা', ar: 'الشعراء', type: 'মক্কী', startPage: 367, endPage: 377 },
+        { id: 27, label: '২৭. আন-নামল', short: 'সূরা আন-নামল', ar: 'النمل', type: 'মক্কী', startPage: 377, endPage: 386 },
+        { id: 28, label: '২৮. আল-কাসাস', short: 'সূরা আল-কাসাস', ar: 'القصص', type: 'মক্কী', startPage: 386, endPage: 397 },
+        { id: 29, label: '২৯. আল-আনকাবুত', short: 'সূরা আল-আনকাবুত', ar: 'العنكبوت', type: 'মক্কী', startPage: 397, endPage: 405 },
+        { id: 30, label: '৩০. আর-রূম', short: 'সূরা আর-রূম', ar: 'الروم', type: 'মক্কী', startPage: 405, endPage: 412 },
+        { id: 31, label: '৩১. লুকমান', short: 'সূরা লুকমান', ar: 'لقمان', type: 'মক্কী', startPage: 412, endPage: 415 },
+        { id: 32, label: '৩২. আস-সাজদাহ', short: 'সূরা আস-সাজদাহ', ar: 'السجدة', type: 'মক্কী', startPage: 416, endPage: 418 },
+        { id: 33, label: '৩৩. আল-আহযাব', short: 'সূরা আল-আহযাব', ar: 'الأحزاب', type: 'মাদানী', startPage: 419, endPage: 428 },
+        { id: 34, label: '৩৪. সাবা', short: 'সূরা সাবা', ar: 'سبأ', type: 'মক্কী', startPage: 429, endPage: 435 },
+        { id: 35, label: '৩৫. ফাতির', short: 'সূরা ফাতির', ar: 'فاطر', type: 'মক্কী', startPage: 435, endPage: 441 },
+        { id: 36, label: '৩৬. ইয়াসিন', short: 'সূরা ইয়াসিন', ar: 'يس', type: 'মক্কী', startPage: 441, endPage: 446 },
+        { id: 37, label: '৩৭. আস-সাফফাত', short: 'সূরা আস-সাফফাত', ar: 'الصافات', type: 'মক্কী', startPage: 446, endPage: 453 },
+        { id: 38, label: '৩৮. সোয়াদ', short: 'সূরা সোয়াদ', ar: 'ص', type: 'মক্কী', startPage: 453, endPage: 459 },
+        { id: 39, label: '৩৯. আয-যুমার', short: 'সূরা আয-যুমার', ar: 'الزمر', type: 'মক্কী', startPage: 459, endPage: 468 },
+        { id: 40, label: '৪০. আল-মুমিন (গাফির)', short: 'সূরা আল-মুমিন', ar: 'غافر', type: 'মক্কী', startPage: 468, endPage: 477 },
+        { id: 41, label: '৪১. হা-মীম সাজদাহ', short: 'সূরা হা-মীম সাজদাহ', ar: 'فصلت', type: 'মক্কী', startPage: 478, endPage: 483 },
+        { id: 42, label: '৪২. আশ-শূরা', short: 'সূরা আশ-শূরা', ar: 'الشورى', type: 'মক্কী', startPage: 484, endPage: 490 },
+        { id: 43, label: '৪৩. আয-যুখরুফ', short: 'সূরা আয-যুখরুফ', ar: 'الزخرف', type: 'মক্কী', startPage: 490, endPage: 496 },
+        { id: 44, label: '৪৪. আদ-দুখান', short: 'সূরা আদ-দুখান', ar: 'الدخان', type: 'মক্কী', startPage: 496, endPage: 499 },
+        { id: 45, label: '৪৫. আল-জাসিয়াহ', short: 'সূরা আল-জাসিয়াহ', ar: 'الجاثية', type: 'মক্কী', startPage: 499, endPage: 502 },
+        { id: 46, label: '৪৬. আল-আহকাফ', short: 'সূরা আল-আহকাফ', ar: 'الأحقاف', type: 'মক্কী', startPage: 503, endPage: 507 },
+        { id: 47, label: '৪৭. মুহাম্মদ', short: 'সূরা মুহাম্মদ', ar: 'محمد', type: 'মাদানী', startPage: 507, endPage: 511 },
+        { id: 48, label: '৪৮. আল-ফাতহ', short: 'সূরা আল-ফাতহ', ar: 'الفتح', type: 'মাদানী', startPage: 512, endPage: 516 },
+        { id: 49, label: '৪৯. আল-হুজুরাত', short: 'সূরা আল-হুজুরাত', ar: 'الحجرات', type: 'মাদানী', startPage: 516, endPage: 518 },
+        { id: 50, label: '৫০. কাফ', short: 'সূরা কাফ', ar: 'ق', type: 'মক্কী', startPage: 519, endPage: 521 },
+        { id: 51, label: '৫১. আয-যারিয়াত', short: 'সূরা আয-যারিয়াত', ar: 'الذاريات', type: 'মক্কী', startPage: 521, endPage: 524 },
+        { id: 52, label: '৫২. আত-তূর', short: 'সূরা আত-তূর', ar: 'الطور', type: 'মক্কী', startPage: 524, endPage: 526 },
+        { id: 53, label: '৫৩. আন-নাজম', short: 'সূরা আন-নাজম', ar: 'النجم', type: 'মক্কী', startPage: 527, endPage: 529 },
+        { id: 54, label: '৫৪. আল-কামার', short: 'সূরা আল-কামার', ar: 'القمر', type: 'মক্কী', startPage: 529, endPage: 532 },
+        { id: 55, label: '৫৫. আর-রাহমান', short: 'সূরা আর-রাহমান', ar: 'الرحمن', type: 'মাদানী', startPage: 532, endPage: 535 },
+        { id: 56, label: '৫৬. আল-ওয়াকিয়াহ', short: 'সূরা আল-ওয়াকিয়াহ', ar: 'الواقعة', type: 'মক্কী', startPage: 535, endPage: 538 },
+        { id: 57, label: '৫৭. আল-হাদীদ', short: 'সূরা আল-হাদীদ', ar: 'الحديد', type: 'মাদানী', startPage: 538, endPage: 542 },
+        { id: 58, label: '৫৮. আল-মুজাদিলাহ', short: 'সূরা আল-মুজাদিলাহ', ar: 'المجادلة', type: 'মাদানী', startPage: 543, endPage: 546 },
+        { id: 59, label: '৫৯. আল-হাশর', short: 'সূরা আল-হাশর', ar: 'الحشر', type: 'মাদানী', startPage: 546, endPage: 549 },
+        { id: 60, label: '৬০. আল-মুমতাহিনাহ', short: 'সূরা আল-মুমতাহিনাহ', ar: 'الممتحنة', type: 'মাদানী', startPage: 550, endPage: 552 },
+        { id: 61, label: '৬১. আস-সাফ', short: 'সূরা আস-সাফ', ar: 'الصف', type: 'মাদানী', startPage: 552, endPage: 554 },
+        { id: 62, label: '৬২. আল-জুমুআহ', short: 'সূরা আল-জুমুআহ', ar: 'الجمعة', type: 'মাদানী', startPage: 554, endPage: 555 },
+        { id: 63, label: '৬৩. আল-মুনাফিকুন', short: 'সূরা আল-মুনাফিকুন', ar: 'المنافقون', type: 'মাদানী', startPage: 555, endPage: 556 },
+        { id: 64, label: '৬৪. আত-তাগাবুন', short: 'সূরা আত-তাগাবুন', ar: 'التغابن', type: 'মাদানী', startPage: 557, endPage: 558 },
+        { id: 65, label: '৬৫. আত-তালাক', short: 'সূরা আত-তালাক', ar: 'الطلاق', type: 'মাদানী', startPage: 559, endPage: 560 },
+        { id: 66, label: '৬৬. আত-তাহরীম', short: 'সূরা আত-তাহরীম', ar: 'التحريم', type: 'মাদানী', startPage: 561, endPage: 562 },
+        { id: 67, label: '৬৭. আল-মুলক', short: 'সূরা আল-মুলক', ar: 'الملك', type: 'মক্কী', startPage: 563, endPage: 565 },
+        { id: 68, label: '৬৮. আল-কলম', short: 'সূরা আল-কলম', ar: 'القلم', type: 'মক্কী', startPage: 565, endPage: 568 },
+        { id: 69, label: '৬৯. আল-হাক্কাহ', short: 'সূরা আল-হাক্কাহ', ar: 'الحاقة', type: 'মক্কী', startPage: 568, endPage: 570 },
+        { id: 70, label: '৭০. আল-মাআরিজ', short: 'সূরা আল-মাআরিজ', ar: 'المعارج', type: 'মক্কী', startPage: 570, endPage: 572 },
+        { id: 71, label: '৭১. নূহ', short: 'সূরা নূহ', ar: 'نوح', type: 'মক্কী', startPage: 572, endPage: 574 },
+        { id: 72, label: '৭২. আল-জিন', short: 'সূরা আল-জিন', ar: 'الجن', type: 'মক্কী', startPage: 574, endPage: 577 },
+        { id: 73, label: '৭৩. আল-মুযযাম্মিল', short: 'সূরা আল-মুযযাম্মিল', ar: 'المزمل', type: 'মক্কী', startPage: 577, endPage: 578 },
+        { id: 74, label: '৭৪. আল-মুদ্দাসসির', short: 'সূরা আল-মুদ্দাসসির', ar: 'المدثر', type: 'মক্কী', startPage: 579, endPage: 581 },
+        { id: 75, label: '৭৫. আল-কিয়ামাহ', short: 'সূরা আল-কিয়ামাহ', ar: 'القيامة', type: 'মক্কী', startPage: 581, endPage: 582 },
+        { id: 76, label: '৭৬. আদ-দাহর (ইনসান)', short: 'সূরা আদ-দাহর', ar: 'الإنسان', type: 'মাদানী', startPage: 583, endPage: 585 },
+        { id: 77, label: '৭৭. আল-মুরসালাত', short: 'সূরা আল-মুরসালাত', ar: 'المرسلات', type: 'মক্কী', startPage: 585, endPage: 586 },
+        { id: 78, label: '৭৮. আন-নাবা', short: 'সূরা আন-নাবা', ar: 'النبأ', type: 'মক্কী', startPage: 587, endPage: 588 },
+        { id: 79, label: '৭৯. আন-নাযিয়াত', short: 'সূরা আন-নাযিয়াত', ar: 'النازعات', type: 'মক্কী', startPage: 588, endPage: 590 },
+        { id: 80, label: '৮০. আবাসা', short: 'সূরা আবাসা', ar: 'عبس', type: 'মক্কী', startPage: 590, endPage: 591 },
+        { id: 81, label: '৮১. আত-তাকভীর', short: 'সূরা আত-তাকভীর', ar: 'التكوير', type: 'মক্কী', startPage: 591, endPage: 592 },
+        { id: 82, label: '৮২. আল-ইনফিতার', short: 'সূরা আল-ইনফিতার', ar: 'الإنفطار', type: 'মক্কী', startPage: 592, endPage: 593 },
+        { id: 83, label: '৮৩. আল-মুতাফফিফীন', short: 'সূরা আল-মুতাফফিফীন', ar: 'المطففين', type: 'মক্কী', startPage: 593, endPage: 595 },
+        { id: 84, label: '৮৪. আল-ইনশিকাক', short: 'সূরা আল-ইনশিকাক', ar: 'الإنشقاق', type: 'মক্কী', startPage: 595, endPage: 596 },
+        { id: 85, label: '৮৫. আল-বুরূজ', short: 'সূরা আল-বুরূজ', ar: 'البروج', type: 'মক্কী', startPage: 596, endPage: 597 },
+        { id: 86, label: '৮৬. আত-তারিক', short: 'সূরা আত-তারিক', ar: 'الطارق', type: 'মক্কী', startPage: 597, endPage: 597 },
+        { id: 87, label: '৮৭. আল-আলা', short: 'সূরা আল-আলা', ar: 'الأعلى', type: 'মক্কী', startPage: 598, endPage: 598 },
+        { id: 88, label: '৮৮. আল-গাশিয়াহ', short: 'সূরা আল-গাশিয়াহ', ar: 'الغاشية', type: 'মক্কী', startPage: 598, endPage: 599 },
+        { id: 89, label: '৮৯. আল-ফাজর', short: 'সূরা আল-ফাজর', ar: 'الفجر', type: 'মক্কী', startPage: 599, endPage: 600 },
+        { id: 90, label: '৯০. আল-বালাদ', short: 'সূরা আল-বালাদ', ar: 'البلد', type: 'মক্কী', startPage: 601, endPage: 601 },
+        { id: 91, label: '৯১. আশ-শামস', short: 'সূরা আশ-শামস', ar: 'الشمس', type: 'মক্কী', startPage: 601, endPage: 602 },
+        { id: 92, label: '৯২. আল-লাইল', short: 'সূরা আল-লাইল', ar: 'الليل', type: 'মক্কী', startPage: 602, endPage: 603 },
+        { id: 93, label: '৯৩. আদ-দুহা', short: 'সূরা আদ-দুহা', ar: 'الضحى', type: 'মক্কী', startPage: 603, endPage: 603 },
+        { id: 94, label: '৯৪. আল-ইনশিরাহ', short: 'সূরা আল-ইনশিরাহ', ar: 'الشرح', type: 'মক্কী', startPage: 603, endPage: 603 },
+        { id: 95, label: '৯৫. আত-তীন', short: 'সূরা আত-তীন', ar: 'التين', type: 'মক্কী', startPage: 604, endPage: 604 },
+        { id: 96, label: '৯৬. আল-আলাক', short: 'সূরা আল-আলাক', ar: 'العلق', type: 'মক্কী', startPage: 604, endPage: 605 },
+        { id: 97, label: '৯৭. আল-কদর', short: 'সূরা আল-কদর', ar: 'القدر', type: 'মক্কী', startPage: 605, endPage: 605 },
+        { id: 98, label: '৯৮. আল-বাইয়্যিনাহ', short: 'সূরা আল-বাইয়্যিনাহ', ar: 'البينة', type: 'মাদানী', startPage: 605, endPage: 606 },
+        { id: 99, label: '৯৯. আয-যিলযাল', short: 'সূরা আয-যিলযাল', ar: 'الزلزلة', type: 'মাদানী', startPage: 606, endPage: 606 },
+        { id: 100, label: '১০০. আল-আদিয়াত', short: 'সূরা আল-আদিয়াত', ar: 'العاديات', type: 'মক্কী', startPage: 606, endPage: 607 },
+        { id: 101, label: '১০১. আল-কারিয়াহ', short: 'সূরা আল-কারিয়াহ', ar: 'القارعة', type: 'মক্কী', startPage: 607, endPage: 607 },
+        { id: 102, label: '১০২. আত-তাকাসুর', short: 'সূরা আত-তাকাসুর', ar: 'التكاثر', type: 'মক্কী', startPage: 607, endPage: 607 },
+        { id: 103, label: '১০৩. আল-আসর', short: 'সূরা আল-আসর', ar: 'العصر', type: 'মক্কী', startPage: 608, endPage: 608 },
+        { id: 104, label: '১০৪. আল-হুমাযাহ', short: 'সূরা আল-হুমাযাহ', ar: 'الهمزة', type: 'মক্কী', startPage: 608, endPage: 608 },
+        { id: 105, label: '১০৫. আল-ফীল', short: 'সূরা আল-ফীল', ar: 'الفيل', type: 'মক্কী', startPage: 608, endPage: 608 },
+        { id: 106, label: '১০৬. কুরাইশ', short: 'সূরা কুরাইশ', ar: 'قريش', type: 'মক্কী', startPage: 609, endPage: 609 },
+        { id: 107, label: '১০৭. আল-মাউন', short: 'সূরা আল-মাউন', ar: 'الماعون', type: 'মক্কী', startPage: 609, endPage: 609 },
+        { id: 108, label: '১০৮. আল-কাওসার', short: 'সূরা আল-কাওসার', ar: 'الكوثر', type: 'মক্কী', startPage: 609, endPage: 609 },
+        { id: 109, label: '১০৯. আল-কাফিরুন', short: 'সূরা আল-কাফিরুন', ar: 'الكافرون', type: 'মক্কী', startPage: 609, endPage: 610 },
+        { id: 110, label: '১১০. আন-নাসর', short: 'সূরা আন-নাসর', ar: 'النصر', type: 'মাদানী', startPage: 610, endPage: 610 },
+        { id: 111, label: '১১১. আল-লাহাব', short: 'সূরা আল-লাহাব', ar: 'المسد', type: 'মক্কী', startPage: 610, endPage: 610 },
+        { id: 112, label: '১১২. আল-ইখলাস', short: 'সূরা আল-ইখলাস', ar: 'الإخلاص', type: 'মক্কী', startPage: 610, endPage: 610 },
+        { id: 113, label: '১১৩. আল-ফালাক', short: 'সূরা আল-ফালাক', ar: 'الفلق', type: 'মক্কী', startPage: 611, endPage: 611 },
+        { id: 114, label: '১১৪. আন-নাস', short: 'সূরা আন-নাস', ar: 'الناس', type: 'মক্কী', startPage: 611, endPage: 611 },
+        { id: 115, label: 'দোয়ায়ে খতমুল কুরআন', short: 'দোয়ায়ে খতমুল কুরআন', ar: 'دعاء ختم القرآن', type: 'দোয়া', startPage: 612, endPage: 613 }
       ];
       const HAFEZI_PARAS = [
         { num: 1, name: 'আলিফ-লাম-মীম', startPage: 1, endPage: 21 },
@@ -8159,7 +8411,8 @@
       }
 
       function pageUrl(pageNum) {
-        return 'HafeziPages/page_' + String(pageNum).padStart(4, '0') + '.webp';
+        if (pageNum === 1) return 'HafeziPages/page_index.webp';
+        return 'HafeziPages/page_' + String(pageNum - 1).padStart(4, '0') + '.webp';
       }
 
       function loadPageImg(idx) {
@@ -8215,7 +8468,7 @@
 
         paraBadge.textContent = 'পারা ' + toBn(para.num);
         subSurah.textContent = sec.id === 0
-          ? 'প্রচ্ছদ • পারা ১–২০'
+          ? 'সূচিপত্র • ১–১১৪ সূরা'
           : (sec.short + ' • সূরার পৃ. ' + toBn(localPage) + '/' + toBn(localTotal));
         subPage.textContent = 'পৃষ্ঠা ' + toBn(pageNum) + ' / ' + toBn(HAFEZI_TOTAL_PAGES);
 
@@ -8784,7 +9037,7 @@
 
     renderDualDates();
 
-    // Alpha 0.8.9 Video Splash Screen (splash.mp4) -> direct to Welcome Name / Home
+    // Alpha 1.0.6 Video Splash Screen (splash.mp4) -> direct to Welcome Name / Home
     const splashEl = document.getElementById('splashScreen');
     const splashVideo = document.getElementById('splashVideo');
     const splashSkipBtn = document.getElementById('splashSkipBtn');
@@ -8804,6 +9057,9 @@
         }
       };
       if (splashVideo) {
+        const revealSplashVid = () => { if (splashVideo.currentTime > 0 || splashVideo.readyState >= 2) splashVideo.style.opacity = '1'; };
+        splashVideo.addEventListener('playing', revealSplashVid);
+        splashVideo.addEventListener('timeupdate', revealSplashVid);
         splashVideo.addEventListener('ended', hideSplash);
         splashVideo.addEventListener('error', () => setTimeout(hideSplash, 600));
         const p = splashVideo.play();
@@ -8860,7 +9116,7 @@
             <div class="tp-divider tp-d2 tp-space-div"></div>
 
             <div class="tp-anim tp-l4 font-medium text-[#4a6156]" style="font-size:clamp(11px,2.9vw,13px);">মূলঃ তফসীর মাআরেফুল কোরআন</div>
-            <div class="tp-anim tp-l5 font-bold text-[#143325] mt-1" style="font-size:clamp(14px,4.1vw,18px);line-height:1.3;">হযরত মাওলানা মুফতী মুহাম্মদ শাফী' (রহঃ)</div>
+            <div class="tp-anim tp-l5 font-bold text-[#143325] mt-1" style="font-size:clamp(14px,4.1vw,18px);line-height:1.3;">হযরত মাওলানা মুফতী মুহাম্মদ শাফী’ (রহঃ)</div>
 
             <div class="tp-anim tp-l6 font-medium text-[#4a6156]" style="font-size:clamp(11px,2.9vw,13px);margin-top:clamp(8px,1.8vh,14px);">অনুবাদ ও সম্পাদনাঃ</div>
             <div class="tp-anim tp-l7 font-bold text-[#143325] mt-0.5" style="font-size:clamp(14.5px,4.3vw,19px);line-height:1.3;">মাওলানা মুহিউদ্দীন খান</div>
@@ -8892,7 +9148,7 @@
           </div>
           <h3 class="v83-detail-title">বিস্তারিত পরিচিতি ও সূচিপত্র</h3>
           <p class="v83-detail-text">
-            হযরত মাওলানা মুফতী মুহাম্মদ শাফী' (রহঃ) রচিত <strong>তাফসীরে মারেফুল কোরআন</strong> এবং মাওলানা মুহিউদ্দীন খান অনূদিত বাংলা সংস্করণের বিস্তারিত লেখক পরিচিতি, বিশেষ পৃষ্ঠা ও সূচিপত্র পরবর্তীতে এখানে যুক্ত করা হবে।
+            হযরত মাওলানা মুফতী মুহাম্মদ শাফী’ (রহঃ) রচিত <strong>তাফসীরে মারেফুল কোরআন</strong> এবং মাওলানা মুহিউদ্দীন খান অনূদিত বাংলা সংস্করণের বিস্তারিত লেখক পরিচিতি, বিশেষ পৃষ্ঠা ও সূচিপত্র পরবর্তীতে এখানে যুক্ত করা হবে।
           </p>
           <p class="v83-detail-text" style="margin-top:8px;opacity:0.85;">
             আপনি এখনই মূল কিতাবটি পড়া শুরু করতে পারেন।
@@ -8942,7 +9198,7 @@
 
 
   <script>
-    // ==================== ALPHA 0.8.9 GLOBAL FEATURES ====================
+    // ==================== ALPHA 0.9.1 GLOBAL FEATURES ====================
     (function() {
       const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
       const bn = (v) => String(v).replace(/\d/g, d => BN_DIGITS[d]);
@@ -9099,6 +9355,7 @@
 
   <script src="quran_bn.js"></script>
   <script src="quran_en.js"></script>
+  <script src="quran_uthmani.js"></script>
   <script>
     // ==================== TRANSLATED QURAN v0.8.8 (DUAL ENTRY + 10-DOT SCROLL + SURAH BM + 3 FONTS + TRANSLATORS) ====================
     (function() {
@@ -9251,6 +9508,8 @@
 
       if (qariSelect) qariSelect.value = currentQari;
       if (translatorSelect) translatorSelect.value = currentTrans;
+      if (langMode !== 'bn' && langMode !== 'en' && langMode !== 'both') langMode = 'bn';
+      setTimeout(() => applyLangUI(), 0);
 
       function getData() { return Array.isArray(window.MQ_TRANSLATED_QURAN) ? window.MQ_TRANSLATED_QURAN : []; }
       function getEnData() { return Array.isArray(window.MQ_TRANSLATED_EN) ? window.MQ_TRANSLATED_EN : []; }
@@ -9638,7 +9897,9 @@
               '<span class="tq-wbw-item" data-wi="' + wi + '"><span class="tq-wbw-ar">' + w[0] + '</span>' + (w[1] ? '<span class="tq-wbw-bn">' + w[1] + '</span>' : '') + '</span>'
             ).join('');
           } else {
-            const toks = String(a[2] || '').trim().split(/\s+/);
+            const useUth = (localStorage.getItem('mq_tq_script') === 'uthmani') && Array.isArray(window.MQ_UTHMANI_AR);
+            const rawAr = (useUth && window.MQ_UTHMANI_AR[surahIdx] && window.MQ_UTHMANI_AR[surahIdx][idx]) ? window.MQ_UTHMANI_AR[surahIdx][idx] : a[2];
+            const toks = String(rawAr || '').trim().split(/\s+/);
             let wi = 0;
             arInner = toks.map(tok => WAQF_RE.test(tok) ? '<span style="opacity:0.7;font-size:0.85em;">' + tok + '</span>' : '<span class="tq-w" data-wi="' + (wi++) + '">' + tok + '</span>').join(' ') + ' <span class="ayah-num-circle">' + bn(aNum) + '</span>';
           }
@@ -9689,6 +9950,7 @@
         ayahList.appendChild(frag);
         if (resetScroll) ayahList.scrollTop = 0;
         activateCard(true, !resetScroll);
+        applyLangUI();
         statusText.textContent = entryMode === 'read'
           ? 'নিরব পড়ার মোড • নিচের Play বাটনে অটো-স্ক্রল চালু করুন'
           : (wbwMode ? 'শব্দে শব্দে বাংলা অর্থসহ • শব্দে ট্যাপ করুন' : 'যেকোনো আয়াতে ট্যাপ করে লাইভ তেলাওয়াত শুরু করুন');
@@ -10057,7 +10319,26 @@
 
         bubble.classList.add('show');
         if (bubbleTimer) clearTimeout(bubbleTimer);
-        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 4800);
+        if (window.__aiBubbleRaf) cancelAnimationFrame(window.__aiBubbleRaf);
+        const followOrb = () => {
+          if (!bubble.classList.contains('show')) return;
+          const rr = orb.getBoundingClientRect();
+          const rightSide = (rr.left + rr.width / 2) > window.innerWidth / 2;
+          if (rightSide) {
+            bubble.style.right = Math.max(10, window.innerWidth - rr.left + 8) + 'px';
+            bubble.style.left = 'auto';
+          } else {
+            bubble.style.left = Math.max(10, rr.right + 8) + 'px';
+            bubble.style.right = 'auto';
+          }
+          bubble.style.top = Math.max(16, Math.min(window.innerHeight - 110, rr.top - 4)) + 'px';
+          window.__aiBubbleRaf = requestAnimationFrame(followOrb);
+        };
+        window.__aiBubbleRaf = requestAnimationFrame(followOrb);
+        bubbleTimer = setTimeout(() => {
+          bubble.classList.remove('show');
+          if (window.__aiBubbleRaf) cancelAnimationFrame(window.__aiBubbleRaf);
+        }, 4800);
       };
 
       bubble?.addEventListener('click', () => bubble.classList.remove('show'));
@@ -10195,6 +10476,798 @@
       };
     })();
   </script>
+
+
+  <script>
+    // ==================== ALPHA 0.9.1: FULL ENGLISH MODE SWEEP + FUZZY BANGLISH & BILINGUAL AI ====================
+    (function() {
+      const SURAH_EXACT = {"আল-ফাতিহা": "Al-Faatiha", "আল-বাকারা": "Al-Baqara", "আলে ইমরান": "Aal-i-Imraan", "আন-নিসা": "An-Nisaa", "আল-মায়েদা": "Al-Maaida", "আল-আনআম": "Al-An'aam", "আল-আরাফ": "Al-A'raaf", "আল-আনফাল": "Al-Anfaal", "আত-তাওবাহ": "At-Tawba", "ইউনুস": "Yunus", "হুদ": "Hud", "ইউসুফ": "Yusuf", "আর-রাদ": "Ar-Ra'd", "ইবরাহিম": "Ibrahim", "আল-হিজর": "Al-Hijr", "আন-নাহল": "An-Nahl", "বনি ইসরাইল": "Al-Israa", "আল-কাহফ": "Al-Kahf", "মারইয়াম": "Maryam", "ত্বহা": "Taa-Haa", "আল-আম্বিয়া": "Al-Anbiyaa", "আল-হজ": "Al-Hajj", "আল-মুমিনুন": "Al-Muminoon", "আন-নুর": "An-Noor", "আল-ফুরকান": "Al-Furqaan", "আশ-শুআরা": "Ash-Shu'araa", "আন-নামল": "An-Naml", "আল-কাসাস": "Al-Qasas", "আল-আনকাবুত": "Al-Ankaboot", "আর-রুম": "Ar-Room", "লুকমান": "Luqman", "আস-সাজদাহ": "As-Sajda", "আল-আহযাব": "Al-Ahzaab", "সাবা": "Saba", "ফাতির": "Faatir", "ইয়াসিন": "Yaseen", "আস-সাফফাত": "As-Saaffaat", "সোয়াদ": "Saad", "আয-যুমার": "Az-Zumar", "গাফির": "Ghafir", "ফুসসিলাত": "Fussilat", "আশ-শুরা": "Ash-Shura", "আয-যুখরুফ": "Az-Zukhruf", "আদ-দুখান": "Ad-Dukhaan", "আল-জাসিয়াহ": "Al-Jaathiya", "আল-আহকাফ": "Al-Ahqaf", "মুহাম্মদ": "Muhammad", "আল-ফাতহ": "Al-Fath", "আল-হুজুরাত": "Al-Hujuraat", "ক্বাফ": "Qaaf", "আয-যারিয়াত": "Adh-Dhaariyat", "আত-তুর": "At-Tur", "আন-নাজম": "An-Najm", "আল-কামার": "Al-Qamar", "আর-রহমান": "Ar-Rahmaan", "আল-ওয়াকিয়া": "Al-Waaqia", "আল-হাদিদ": "Al-Hadid", "আল-মুজাদালা": "Al-Mujaadila", "আল-হাশর": "Al-Hashr", "আল-মুমতাহিনা": "Al-Mumtahana", "আস-সাফ": "As-Saff", "আল-জুমুআ": "Al-Jumu'a", "আল-মুনাফিকুন": "Al-Munaafiqoon", "আত-তাগাবুন": "At-Taghaabun", "আত-তালাক": "At-Talaaq", "আত-তাহরিম": "At-Tahrim", "আল-মুলক": "Al-Mulk", "আল-কালাম": "Al-Qalam", "আল-হাক্কাহ": "Al-Haaqqa", "আল-মাআরিজ": "Al-Ma'aarij", "নূহ": "Nooh", "আল-জিন": "Al-Jinn", "আল-মুযযাম্মিল": "Al-Muzzammil", "আল-মুদ্দাসসির": "Al-Muddaththir", "আল-কিয়ামাহ": "Al-Qiyaama", "আদ-দাহর": "Al-Insaan", "আল-মুরসালাত": "Al-Mursalaat", "আন-নাবা": "An-Naba", "আন-নাযিয়াত": "An-Naazi'aat", "আবাসা": "Abasa", "আত-তাকভির": "At-Takwir", "আল-ইনফিতার": "Al-Infitaar", "আল-মুতাফফিফিন": "Al-Mutaffifin", "আল-ইনশিকাক": "Al-Inshiqaaq", "আল-বুরুজ": "Al-Burooj", "আত-তারিক": "At-Taariq", "আল-আলা": "Al-A'laa", "আল-গাশিয়াহ": "Al-Ghaashiya", "আল-ফাজর": "Al-Fajr", "আল-বালাদ": "Al-Balad", "আশ-শামস": "Ash-Shams", "আল-লাইল": "Al-Lail", "আদ-দুহা": "Ad-Dhuhaa", "আশ-শারহ": "Ash-Sharh", "আত-তিন": "At-Tin", "আল-আলাক": "Al-Alaq", "আল-কদর": "Al-Qadr", "আল-বাইয়্যিনাহ": "Al-Bayyina", "আয-যিলযাল": "Az-Zalzala", "আল-আদিয়াত": "Al-Aadiyaat", "আল-কারিআ": "Al-Qaari'a", "আত-তাকাসুর": "At-Takaathur", "আল-আসর": "Al-Asr", "আল-হুমাযাহ": "Al-Humaza", "আল-ফিল": "Al-Fil", "কুরাইশ": "Quraish", "আল-মাউন": "Al-Maa'un", "আল-কাওসার": "Al-Kawthar", "আল-কাফিরুন": "Al-Kaafiroon", "আন-নাসর": "An-Nasr", "আল-লাহাব": "Al-Masad", "আল-ইখলাস": "Al-Ikhlaas", "আল-ফালাক": "Al-Falaq", "আন-নাস": "An-Naas"};
+      const EXACT_MAP = {
+        'বুকমার্ক তালিকা': 'Bookmarks List',
+        'Bookmarks তালিকা': 'Bookmarks List',
+        'এখনো কোনো পৃষ্ঠা বুকমার্ক করা হয়নি। রিডারে গিয়ে বুকমার্ক আইকনে ট্যাপ করুন।': 'No pages bookmarked yet. Tap the Bookmark icon in the reader to save a page.',
+        'এখনো কোনো পৃষ্ঠা Bookmarks করা হয়নি। রিডারে গিয়ে Bookmarks আইকনে ট্যাপ করুন।': 'No pages bookmarked yet. Tap the Bookmark icon in the reader to save a page.',
+        'হাইলাইট করা পৃষ্ঠাসমূহ': 'Highlighted Pages',
+        'এখনো কোনো হাইলাইট করা হয়নি। রিডারের ওপরের হাইলাইট আইকনে ট্যাপ করে পৃষ্ঠায় দাগ দিতে পারবেন।': 'No highlights yet. Tap the highlight icon in the reader to mark a page.',
+        'সংরক্ষিত নোটস': 'Saved Notes',
+        'এখনো কোনো নোট লেখা হয়নি। রিডারে গিয়ে নোট আইকনে ট্যাপ করে লিখতে পারবেন।': 'No notes yet. Tap the Note icon in the reader to add one.',
+        'কোনো বুকমার্ক নেই।': 'No bookmarks saved yet.',
+        'সূরা অথবা আয়াতের বুকমার্ক আইকনে ট্যাপ করে সংরক্ষণ করুন।': 'Tap the bookmark icon on any Surah or Ayah to save it.',
+        'আজকের তারিখ ও ক্যালেন্ডার': "Today's Date & Calendar",
+        'বাংলা ক্যালেন্ডার (বাংলাদেশ)': 'Bangla Calendar (Bangladesh)',
+        'আরবি (হিজরি)': 'Arabic (Hijri)',
+        'হিজরি': 'Hijri',
+        'বাংলা': 'Bangla',
+        'ইংরেজি': 'English',
+        'বঙ্গাব্দ': 'Bangla Era',
+        'রবি': 'Sun', 'সোম': 'Mon', 'মঙ্গল': 'Tue', 'বুধ': 'Wed', 'বৃহঃ': 'Thu', 'শুক্র': 'Fri', 'শনি': 'Sat',
+        'হাফেজি কোরআন': 'Hafezi Quran',
+        'সহজ অনুবাদ কোরআন': 'Translated Quran',
+        'তাফসীরে মারেফুল কোরআন': 'Tafseer Maariful Quran',
+        'মারিফুল কোরআন': 'Maariful Quran',
+        'পরিষ্কার তেলাওয়াত': 'Clear Recitation',
+        'অর্থ ও অডিও তে...': 'Meaning & Audio',
+        'পছন্দমতো নির্বাচন করুন': 'Choose an option',
+        'ডার্ক মোড': 'Dark Mode',
+        'লাইট মোড': 'Light Mode',
+        '← তালিকা': '← Back',
+        'তালিকা': 'Back',
+        'শুধুমাত্র অ্যাপের ইন্টারফেস ভাষা পরিবর্তন হবে। মূল PDF অপরিবর্তিত থাকবে।': 'Only the app interface language changes. Original PDF pages stay unchanged.',
+        'সহজ বাংলা অনুবাদ • ১১৪ সূরা • ৩০ পারা': 'Easy Translation • 114 Surahs • 30 Paras',
+        'আল কুরআন': 'Al-Quran',
+        'সূরা (১১৪)': 'Surah (114)',
+        'পারা (৩০)': 'Para (30)',
+        'বুকমার্ক': 'Bookmarks',
+        'সূচিপত্র': 'Index',
+        'মার্ক করুন': 'Bookmark',
+        'মার্ক করা': 'Bookmarked',
+        'সর্বশেষ পঠিত': 'Last Read',
+        'সর্বশেষ পড়া': 'Last Read',
+        'শব্দে শব্দে': 'Word by Word',
+        'অটো স্ক্রল': 'Auto Scroll',
+        'স্ক্রল চালু': 'Scroll On',
+        'স্ক্রল বন্ধ': 'Scroll Off',
+        'অডিও': 'Audio',
+        'বিরতি': 'Pause',
+        'সেটিংস': 'Settings',
+        'হোম': 'Home',
+        'নোট': 'Note',
+        'খুঁজুন': 'Search',
+        'বন্ধ করুন': 'Close',
+        'যান': 'Go',
+        'রঙ ও থিম': 'Appearance & Theme',
+        'অ্যাপের পছন্দের রঙ বেছে নিন': 'Pick your preferred color theme',
+        'সহজ অনুবাদ সেটিংস': 'Reader Settings',
+        'পড়ার মোড পরিবর্তন করুন': 'Switch Reading Mode',
+        'কোরআন স্ক্রিপ্ট ও মুসহাফ ফন্ট': 'Quran Script & Mushaf Font',
+        'ইন্দো-পাক (হাফেজি)': 'IndoPak (Hafezi)',
+        'মাদানি (উসমানী)': 'Madani (Uthmani)',
+        'অনুবাদের ভাষা': 'Translation Language',
+        'বাংলা অনুবাদক': 'Bangla Translator',
+        'ক্বারী পরিবর্তন করুন': 'Change Reciter',
+        'আলাদা ফন্ট সাইজ': 'Independent Font Sizes',
+        'আরবি ফন্ট': 'Arabic Font',
+        'বাংলা ফন্ট': 'Bangla Font',
+        'ইংরেজি ফন্ট': 'English Font',
+        '🎧 শুনুন ও পড়ুন': '🎧 Listen & Read',
+        '📖 শুধু পড়ুন': '📖 Read Only',
+        'শুনুন এবং পড়ুন': 'Listen & Read',
+        'শুধু পড়ুন': 'Read Only',
+        'আপনি কীভাবে পড়তে চান?': 'How would you like to read?',
+        'তেলাওয়াত, লাইভ হাইলাইট ও অটো-স্ক্রল': 'Recitation, live highlight & auto-scroll',
+        'অডিও ছাড়া নিরব কন্টিনিউয়াস অটো-স্ক্রল': 'Silent continuous auto-scroll without audio',
+        'পেছনে হোমে ফিরুন': 'Back to Home',
+        'যেকোনো আয়াতে ট্যাপ করে পড়া শুরু করুন': 'Tap any Ayah to start reading',
+        'যেকোনো আয়াতে ট্যাপ করে লাইভ তেলাওয়াত শুরু করুন': 'Tap any Ayah to start live recitation',
+        'নিরব পড়ার মোড • নিচের Play বাটনে অটো-স্ক্রল চালু করুন': 'Read-only mode • Tap Play below for auto-scroll',
+        'মাক্কী': 'Meccan',
+        'মাদানী': 'Medinan',
+        'এগিয়ে যান': 'Skip',
+        'সূরা, পারা ও মার্ক তালিকা': 'Surah, Para & Bookmarks',
+        'সরাসরি পৃষ্ঠা লিখুন (১–৬১২)...': 'Jump to page (1–612)...',
+        'পৃষ্ঠা নম্বর (যেমন ১১)...': 'Page number (e.g. 11)...',
+        'বিষয় বা সূরা খুঁজুন...': 'Filter topic or Surah...',
+        'সূরার নাম বা নম্বর লিখুন...': 'Search Surah name or number...',
+        ...SURAH_EXACT
+      };
+
+      const BN_DIGITS_MAP = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+      const toEnDigits = (s) => s.replace(/[০-৯]/g, d => BN_DIGITS_MAP[d] || d);
+      const WEEK_BN_EN = {'শনিবার':'Saturday','রবিবার':'Sunday','সোমবার':'Monday','মঙ্গলবার':'Tuesday','বুধবার':'Wednesday','বৃহস্পতিবার':'Thursday','শুক্রবার':'Friday'};
+      const origTextMap = new WeakMap();
+      let sweeping = false;
+
+      // STRICT single source of truth — NEVER guesses from DOM text!
+      function isEnActive() {
+        try {
+          if (typeof state !== 'undefined' && state.lang) return state.lang === 'en';
+          return localStorage.getItem('mq_lang') === 'en';
+        } catch (_) { return false; }
+      }
+      window.__mqIsEn = isEnActive;
+
+      function shouldSkipEl(el) {
+        if (!el) return true;
+        const tag = el.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return true;
+        if (el.closest('.tq-ar-text, .tq-bn-text, .tq-wbw-ar, .tq-wbw-bn, .tq-ar-name, .arabic-mushaf')) return true;
+        return false;
+      }
+
+      function exactTranslate(str) {
+        const lead = str.match(/^\s*/)[0];
+        const trail = str.match(/\s*$/)[0];
+        const t = str.trim();
+        if (!t) return str;
+        // 1. Exact whole-string match (ZERO broken substrings like "Banglaদেশ"!)
+        if (Object.prototype.hasOwnProperty.call(EXACT_MAP, t)) return lead + EXACT_MAP[t] + trail;
+        // 2. Clean structured patterns ONLY
+        if (/^আজ\s+(শনিবার|রবিবার|সোমবার|মঙ্গলবার|বুধবার|বৃহস্পতিবার|শুক্রবার)$/.test(t)) {
+          const day = t.replace(/^আজ\s+/, '');
+          return lead + 'Today, ' + (WEEK_BN_EN[day] || day) + trail;
+        }
+        if (/^পৃষ্ঠা\s+[০-৯0-9]+$/.test(t)) {
+          return lead + 'Page ' + toEnDigits(t.replace(/^পৃষ্ঠা\s+/, '')) + trail;
+        }
+        if (/^[০-৯0-9]+\s*আয়াত$/.test(t)) {
+          return lead + toEnDigits(t.replace(/\s*আয়াত$/, '')) + ' Ayahs' + trail;
+        }
+        if (/^আয়াত\s+[০-৯0-9]+$/.test(t)) {
+          return lead + 'Ayah ' + toEnDigits(t.replace(/^আয়াত\s+/, '')) + trail;
+        }
+        if (/^সূরা\s+(.+)$/.test(t)) {
+          const rest = t.replace(/^সূরা\s+/, '').replace(/\s*▾$/, '');
+          if (SURAH_EXACT[rest]) return lead + 'Surah ' + SURAH_EXACT[rest] + (t.endsWith('▾') ? ' ▾' : '') + trail;
+        }
+        if (/^পারা\s+[০-৯0-9]+$/.test(t)) {
+          return lead + 'Para ' + toEnDigits(t.replace(/^পারা\s+/, '')) + trail;
+        }
+        if (/^[০-৯\s\/•%–-]+$/.test(t)) {
+          return lead + toEnDigits(t) + trail;
+        }
+        if (/^সূরা বুকমার্ক \(([০-৯0-9]+)\)$/.test(t)) {
+          return lead + 'Surah Bookmarks (' + toEnDigits(t.match(/([০-৯0-9]+)/)[1]) + ')' + trail;
+        }
+        if (/^আয়াত বুকমার্ক \(([০-৯0-9]+)\)$/.test(t)) {
+          return lead + 'Ayah Bookmarks (' + toEnDigits(t.match(/([০-৯0-9]+)/)[1]) + ')' + trail;
+        }
+        return str;
+      }
+
+      function applyGlobalSweep() {
+        if (sweeping) return;
+        sweeping = true;
+        try {
+          const en = isEnActive();
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+            acceptNode: (n) => {
+              if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+              if (shouldSkipEl(n.parentElement)) return NodeFilter.FILTER_REJECT;
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          let node;
+          while ((node = walker.nextNode())) {
+            const cur = node.nodeValue;
+            if (en) {
+              if (/[\u0980-\u09FF]/.test(cur)) {
+                const next = exactTranslate(cur);
+                if (next !== cur) {
+                  if (!origTextMap.has(node)) origTextMap.set(node, cur);
+                  node.nodeValue = next;
+                }
+              }
+            } else {
+              // ALWAYS restore exact original Bengali text instantaneously!
+              if (origTextMap.has(node)) {
+                const orig = origTextMap.get(node);
+                if (cur !== orig) node.nodeValue = orig;
+                origTextMap.delete(node);
+              }
+            }
+          }
+          document.querySelectorAll('input[placeholder]').forEach(inp => {
+            if (!inp.dataset.origPh) inp.dataset.origPh = inp.placeholder;
+            inp.placeholder = en ? exactTranslate(inp.dataset.origPh) : inp.dataset.origPh;
+          });
+        } finally {
+          sweeping = false;
+        }
+      }
+      window.__mqApplyGlobalSweep = applyGlobalSweep;
+
+      // Wrap applyLanguage so switching Bangla <-> English triggers an immediate clean sweep!
+      if (typeof window.applyLanguage === 'function') {
+        const _origApplyLang = window.applyLanguage;
+        window.applyLanguage = function(lang, persist = true) {
+          const res = _origApplyLang.call(this, lang, persist);
+          requestAnimationFrame(applyGlobalSweep);
+          setTimeout(applyGlobalSweep, 80);
+          return res;
+        };
+      }
+
+      // Lightweight MutationObserver only runs in English mode (restores cleanly when switched to Bangla!)
+      const mo = new MutationObserver(() => {
+        if (isEnActive()) requestAnimationFrame(applyGlobalSweep);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+
+      // Run once cleanly on startup
+      setTimeout(applyGlobalSweep, 200);
+
+      // Override sweet greeting bubble to be Bilingual (English when English mode is ON!)
+      const EN_SWEET = {
+        home: [
+          'Assalamu Alaikum! Spending a few minutes with the Quran brings peace to the heart.',
+          'Welcome back! Tap me anytime if you need help navigating or changing settings.',
+          'In the remembrance of Allah do hearts find rest. Would you like to read a Surah?'
+        ],
+        tq_audio: [
+          'Listen and follow along with the live word-by-word highlight!',
+          'MashaAllah! Tap any word in Word-by-Word mode to hear its exact pronunciation.'
+        ],
+        tq_read: [
+          'Enjoy quiet reading! Tap Play below to start smooth continuous auto-scrolling.',
+          'Need larger fonts or dual Bangla + English? Just open Settings or ask me!'
+        ],
+        hafezi: ['Welcome to the Hafezi Mushaf! Pinch with two fingers to zoom cleanly.'],
+        tafseer: ['Tafseer Maariful Quran — understanding the meaning deepens our faith.']
+      };
+      const origSweet = window.aiSaySweet;
+      window.aiSaySweet = function(ctx) {
+        if (isEnActive()) {
+          const b = document.getElementById('aiSweetBubble');
+          const o = document.getElementById('aiOrbBtn');
+          if (!b || !o) return;
+          const pool = EN_SWEET[ctx] || EN_SWEET.home;
+          b.textContent = pool[Math.floor(Math.random() * pool.length)];
+          const r = o.getBoundingClientRect();
+          if ((r.left + r.width / 2) > window.innerWidth / 2) {
+            b.style.right = Math.max(12, window.innerWidth - r.left + 8) + 'px'; b.style.left = 'auto';
+          } else {
+            b.style.left = Math.max(12, r.right + 8) + 'px'; b.style.right = 'auto';
+          }
+          b.style.top = Math.max(18, Math.min(window.innerHeight - 110, r.top - 6)) + 'px';
+          b.classList.add('show');
+          setTimeout(() => b.classList.remove('show'), 4600);
+          return;
+        }
+        if (typeof origSweet === 'function') return origSweet(ctx);
+      };
+
+      // Upgrade handleAiCommand with SMART FUZZY BANGLISH + BILINGUAL REPLIES!
+      const prevHandle = window.handleAiCommand;
+      window.handleAiCommand = function(rawInput) {
+        const text = String(rawInput || '').trim();
+        if (!text) return;
+        // Normalize spaces & common Banglish typos
+        const t = text.toLowerCase().replace(/[^a-z0-9ঀ-৿\s]/g, ' ').replace(/\s+/g, ' ').trim();
+        const en = isEnActive();
+        const say = (bnMsg, enMsg) => {
+          if (typeof appendAiMsg === 'function') {
+            appendAiMsg(text, 'user');
+            setTimeout(() => appendAiMsg(en ? enMsg : bnMsg, 'bot'), 200);
+          }
+        };
+
+        // Fuzzy Banglish & English Greetings ("kemon aso", "kmn aco", "kemon acho", "ki khobor", "salam", etc.)
+        if (/(k[ea]?m[eo]?n\s*a[cs][ho]|kmn\s*a[cs][ho]|how\s*r\s*u|how\s*are\s*you|ki\s*khobor|khbr\s*ki|kemon\s*ch[eo]l|whats\s*up)/i.test(t)) {
+          say(
+            'আলহামদুলিল্লাহ, আমি একদম ভালো আছি! 😊 আপনার সাথে কথা বলে খুব ভালো লাগছে। আপনি কেমন আছেন? আজ কোন সূরা খুলে দেব?',
+            'Alhamdulillah, I am doing great! 😊 How are you today? Would you like me to open a Surah or adjust any setting?'
+          );
+          return;
+        }
+        if (/(a?s+a?l+a?m|slm|salam|walai|hello|hi|hey|good\s*morn)/i.test(t)) {
+          say(
+            'ওয়ালাইকুমুস সালাম ওয়া রহমাতুল্লাহ! 🌸 আলহামদুলিল্লাহ ভালো আছি। বলুন, কীভাবে আপনাকে সাহায্য করতে পারি?',
+            'Wa Alaikum Assalam wa Rahmatullah! 🌸 How can I help you with your reading today?'
+          );
+          return;
+        }
+        if (/(bhalo\s*a[cs]i|valo\s*a[cs]i|valoi|alhamdulillah|i\s*am\s*fine|im\s*good|ami\s*valo)/i.test(t)) {
+          say(
+            'মাশাআল্লাহ! শুনে অনেক খুশি হলাম। আল্লাহ আপনাকে সবসময় সুস্থ ও শান্তিতে রাখুন। 🌿',
+            'MashaAllah, so glad to hear that! May Allah keep you blessed and peaceful. 🌿'
+          );
+          return;
+        }
+        if (/(dhon+obad|tnx|thnx|thanks|thank\s*u|thank\s*you|jazak|mashallah|osadharon|shundor|sundor|khub\s*valo)/i.test(t)) {
+          say(
+            'ওয়া ইয়্যাকুম! আপনার ভালো লেগেছে শুনেই আমার আনন্দ। যেকোনো সময় আমাকে ডাকবেন! 🤍',
+            'Wa iyyakum! So happy you like it—feel free to ask anytime! 🤍'
+          );
+          return;
+        }
+        if (/(টিউটোরিয়াল|টিউটোরিয়াল|tutorial|tour|ঘুরিয়ে দেখাও|ঘুরিয়ে দেখাও|শিখিয়ে দাও)/i.test(t)) {
+          if (window.showMqTourWelcome) { window.showMqTourWelcome(); }
+          else if (window.startMqTutorial) { window.startMqTutorial(); }
+          say('✨ টিউটোরিয়াল চালু করে দিয়েছি!', '✨ Starting the guided tour!');
+          return;
+        }
+        if (/(tomar\s*nam|tumi\s*ke|who\s*are\s*you|what\s*is\s*your\s*name)/i.test(t)) {
+          say(
+            'আমি আপনার মারিফুল কোরআন অ্যাপের স্মার্ট সহকারী! 😊 সূরা খোলা, ক্বারী বদলানো, শব্দে শব্দে অর্থ, ফন্ট ছোট-বড় করা বা থিম বদলানো—সবই আমি করে দিতে পারি।',
+            'I am your smart Maariful Quran assistant! 😊 I can open Surahs/Paras, switch Qari, toggle Word-by-Word meanings, resize fonts, and change themes.'
+          );
+          return;
+        }
+        // Banglish commands for mode / qari / font / dark mode
+        const api = window.MQ_TQ_API;
+        if (api) {
+          if (/(shudhu\s*por|sudhu\s*por|read\s*only|silent\s*mode)/i.test(t)) {
+            api.setMode('read');
+            say('📖 **শুধু পড়ুন (নিরব অটো-স্ক্রল)** মোডে নিয়ে গেলাম!', '📖 Switched to **Read Only (Silent Auto-Scroll)** mode!');
+            return;
+          }
+          if (/(shun|audio\s*mode|listen\s*mode|telawat)/i.test(t)) {
+            api.setMode('audio');
+            say('🎧 **শুনুন ও পড়ুন** মোডে নিয়ে গেলাম!', '🎧 Switched to **Listen & Read** mode!');
+            return;
+          }
+          if (/(shobde\s*shobde|sobde\s*sobde|word\s*by\s*word|wbw)/i.test(t)) {
+            api.setWbw(true);
+            say('✨ **শব্দে শব্দে বাংলা অর্থ** মোড চালু করা হয়েছে!', '✨ Enabled **Word-by-Word** mode!');
+            return;
+          }
+          if (/(font\s*boro|bodo\s*koro|bigger\s*font|large\s*font)/i.test(t)) {
+            api.adjustFont(2);
+            say('🔠 ফন্ট বড় করে দিয়েছি!', '🔠 Increased font size!');
+            return;
+          }
+          if (/(font\s*choto|soto\s*koro|smaller\s*font)/i.test(t)) {
+            api.adjustFont(-2);
+            say('🔡 ফন্ট ছোট করে দিয়েছি!', '🔡 Decreased font size!');
+            return;
+          }
+        }
+        if (typeof prevHandle === 'function') return prevHandle(rawInput);
+      };
+    })();
+  </script>
+
+
+  <script>
+    // ==================== ALPHA 0.9.1: OFFICIAL MATCHED MUSHAF SCRIPT SWITCHER ====================
+    (function() {
+      const viewEl = document.getElementById('translatedQuranView');
+      const btnIp = document.getElementById('tqScriptIndoPak');
+      const btnUt = document.getElementById('tqScriptUthmani');
+      const LS_SCRIPT = 'mq_tq_script';
+
+      function applyScript(sc) {
+        const mode = (sc === 'uthmani') ? 'uthmani' : 'indopak';
+        try { localStorage.setItem(LS_SCRIPT, mode); } catch (_) {}
+        if (viewEl) viewEl.setAttribute('data-script', mode);
+        btnIp?.classList.toggle('active', mode === 'indopak');
+        btnUt?.classList.toggle('active', mode === 'uthmani');
+      }
+
+      const init = localStorage.getItem(LS_SCRIPT) || 'indopak';
+      applyScript(init);
+
+      btnIp?.addEventListener('click', () => {
+        applyScript('indopak');
+        if (window.MQ_TQ_API) {
+          const curTitle = document.getElementById('tqReaderSurahTitle')?.textContent || '';
+          const saved = JSON.parse(localStorage.getItem('mq_tq_last_pos') || '{"s":0,"a":0}');
+          window.MQ_TQ_API.openSurahByIndex(saved.s || 0, saved.a || 0);
+        }
+      });
+      btnUt?.addEventListener('click', () => {
+        applyScript('uthmani');
+        if (window.MQ_TQ_API) {
+          const saved = JSON.parse(localStorage.getItem('mq_tq_last_pos') || '{"s":0,"a":0}');
+          window.MQ_TQ_API.openSurahByIndex(saved.s || 0, saved.a || 0);
+        }
+      });
+    })();
+  </script>
+
+
+  <!-- ==================== ALPHA 1.0.2: FINAL CLEAN 14-STEP GUIDED TUTORIAL ==================== -->
+  <div id="tourWelcomeModal" role="dialog" aria-modal="true">
+    <div class="tour-modal-card">
+      <div class="tour-badge-ico">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
+      </div>
+      <div style="display:inline-grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:210px;margin:0 auto 12px;background:rgba(128,128,128,0.12);padding:3px;border-radius:999px;">
+        <button id="tourLangBn" type="button" style="height:30px;border-radius:999px;border:none;font-size:12px;font-weight:700;cursor:pointer;background:var(--topbar-grad,#0d3b28);color:#fff8e6;">বাংলা</button>
+        <button id="tourLangEn" type="button" style="height:30px;border-radius:999px;border:none;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:inherit;">English</button>
+      </div>
+      <h3 id="tourWelcomeTitle" class="text-[18px] font-bold mb-1.5" style="font-family:'Noto Serif Bengali',serif;">হ্যালো, স্বাগতম প্রিয় পাঠক!</h3>
+      <p id="tourWelcomeDesc" class="text-[12.8px] opacity-80 leading-relaxed mb-4">
+        চলুন আপনাকে দ্রুত ও সহজভাবে পুরো অ্যাপটির সব সুন্দর ফিচার ঘুরিয়ে দেখাই।
+      </p>
+      <button id="tourStartBtn" type="button" class="tour-btn-primary">হ্যাঁ, আমি নতুন — চলুন ঘুরিয়ে দেখান</button>
+      <button id="tourSkipAllInitBtn" type="button" class="tour-btn-ghost">না, আমি আগে থেকেই জানি (পুরাতন ইউজার)</button>
+    </div>
+  </div>
+
+  <div id="tourDimTop" class="tour-dim"></div>
+  <div id="tourDimBottom" class="tour-dim"></div>
+  <div id="tourDimLeft" class="tour-dim"></div>
+  <div id="tourDimRight" class="tour-dim"></div>
+  <div id="tourRing"></div>
+
+  <div id="tourCoachCard" role="dialog">
+    <div class="tour-coach-head">
+      <span id="tourStepPill" class="tour-step-pill">ধাপ ১ / ১৪</span>
+      <button id="tourCloseX" type="button" class="tour-close-x" aria-label="বন্ধ করুন">✕</button>
+    </div>
+    <div id="tourCoachTitle" class="text-[14.5px] font-bold mb-1"></div>
+    <p id="tourCoachText" class="text-[12.5px] leading-relaxed opacity-85"></p>
+    <div id="tourActionHint" class="tour-action-hint"></div>
+    <div class="tour-coach-actions">
+      <button id="tourSkipStepBtn" type="button" class="tour-skip-btn">এই ধাপ স্কিপ</button>
+      <button id="tourNextBtn" type="button" class="tour-next-btn">পরবর্তী →</button>
+    </div>
+  </div>
+
+  <div id="tourConfirmModal" role="dialog" aria-modal="true">
+    <div class="tour-modal-card" style="max-width:308px;">
+      <h3 id="tourConfirmTitle" class="text-[16px] font-bold mb-2">আপনি কি টিউটোরিয়াল শেষ করতে চান?</h3>
+      <p id="tourConfirmDesc" class="text-[12.5px] opacity-75 mb-4">হ্যাঁ চাপলে এখনই পুরো অ্যাপটি উন্মুক্ত হয়ে যাবে।</p>
+      <button id="tourConfirmYes" type="button" class="tour-btn-primary">হ্যাঁ, শেষ করুন</button>
+      <button id="tourConfirmNo" type="button" class="tour-btn-ghost">না, চালিয়ে যান</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const LS_TOUR = 'mq_tour_final_done';
+      const BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      const bn = (v) => String(v).replace(/\d/g, d => BN[d]);
+      const isEn = () => (typeof state !== 'undefined' && state.lang === 'en');
+
+      const dTop = document.getElementById('tourDimTop');
+      const dBot = document.getElementById('tourDimBottom');
+      const dLeft = document.getElementById('tourDimLeft');
+      const dRight = document.getElementById('tourDimRight');
+      const ring = document.getElementById('tourRing');
+      const card = document.getElementById('tourCoachCard');
+      const pill = document.getElementById('tourStepPill');
+      const cTitle = document.getElementById('tourCoachTitle');
+      const cText = document.getElementById('tourCoachText');
+      const cHint = document.getElementById('tourActionHint');
+      const btnNext = document.getElementById('tourNextBtn');
+      const btnSkip = document.getElementById('tourSkipStepBtn');
+      const btnClose = document.getElementById('tourCloseX');
+      const welcomeModal = document.getElementById('tourWelcomeModal');
+      const confirmModal = document.getElementById('tourConfirmModal');
+      const langBnBtn = document.getElementById('tourLangBn');
+      const langEnBtn = document.getElementById('tourLangEn');
+
+      let tourActive = false;
+      let stepIdx = 0;
+      let activeEl = null;
+      let activeCleanup = null;
+      let trackRaf = null;
+      let allowFreePage = false;
+
+      function hideOverlayHard() {
+        [dTop, dBot, dLeft, dRight, ring, card].forEach(el => { if (el) el.style.display = 'none'; });
+      }
+      function closeDrawerClean() {
+        if (document.getElementById('drawerPanel')?.classList.contains('open')) {
+          document.getElementById('btnCloseDrawer')?.click();
+        }
+      }
+      function resetScroll() {
+        try {
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+          const sh = document.querySelector('.app-shell'); if (sh) sh.scrollTop = 0;
+          const hv = document.getElementById('homeView'); if (hv) hv.scrollTop = 0;
+          const hs = hv?.querySelector('.overflow-y-auto'); if (hs) hs.scrollTop = 0;
+        } catch (_) {}
+      }
+
+      function syncWelcomeLangUI() {
+        const en = isEn();
+        if (langBnBtn && langEnBtn) {
+          langBnBtn.style.background = en ? 'transparent' : 'var(--topbar-grad,#0d3b28)';
+          langBnBtn.style.color = en ? 'inherit' : '#fff8e6';
+          langEnBtn.style.background = en ? 'var(--topbar-grad,#0d3b28)' : 'transparent';
+          langEnBtn.style.color = en ? '#fff8e6' : 'inherit';
+        }
+        let uName = '';
+        try { uName = (localStorage.getItem('mq_user_name') || '').trim(); } catch (_) {}
+        document.getElementById('tourWelcomeTitle').textContent = en
+          ? `Hello, Welcome ${uName || 'Dear Reader'}!`
+          : `হ্যালো, স্বাগতম ${uName || 'প্রিয় পাঠক'}!`;
+        document.getElementById('tourWelcomeDesc').textContent = en
+          ? 'Let us give you a smooth, concise tour of all features in Maariful Quran.'
+          : 'চলুন আপনাকে দ্রুত ও সহজভাবে পুরো অ্যাপটির সব সুন্দর ফিচার ঘুরিয়ে দেখাই।';
+        document.getElementById('tourStartBtn').textContent = en ? "Yes, I'm new — Show me around" : 'হ্যাঁ, আমি নতুন — চলুন ঘুরিয়ে দেখান';
+        document.getElementById('tourSkipAllInitBtn').textContent = en ? 'No, I already know (Skip)' : 'না, আমি আগে থেকেই জানি (পুরাতন ইউজার)';
+      }
+
+      langBnBtn?.addEventListener('click', () => {
+        if (typeof window.applyLanguage === 'function') window.applyLanguage('bn', true);
+        setTimeout(syncWelcomeLangUI, 40);
+      });
+      langEnBtn?.addEventListener('click', () => {
+        if (typeof window.applyLanguage === 'function') window.applyLanguage('en', true);
+        setTimeout(syncWelcomeLangUI, 40);
+      });
+
+      function clickGuard(e) {
+        if (!tourActive || allowFreePage) return;
+        if (confirmModal?.classList.contains('open')) {
+          if (confirmModal.contains(e.target)) return;
+          e.preventDefault(); e.stopPropagation(); return;
+        }
+        if (card?.contains(e.target)) return;
+        if (activeEl && activeEl.contains(e.target)) return;
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      }
+      document.addEventListener('click', clickGuard, true);
+      document.addEventListener('keydown', (e) => { if (tourActive && e.key === 'Escape') finishTour(); });
+
+      // FINAL CLEAN 14-STEP FLOW:
+      // Inside ONLY Tafseer Maariful Quran (auto-closing Drawer on Next!),
+      // then concise Home-only highlights for Hafezi, Translated Quran, Bookmarks, Theme, Settings & AI!
+      const STEPS = [
+        {
+          sel: '#homeView', fullBox: true,
+          bnT: 'হোম পেজ',
+          bnD: 'এটি আপনার হোম পেজ! এখান থেকে তাফসীরে মারেফুল কোরআন, হাফেজি কোরআন, সহজ অনুবাদ, বুকমার্ক, থিম ও সেটিংস—সবকিছু পাবেন।',
+          enT: 'Home Page',
+          enD: 'Access Tafseer Maariful Quran, Hafezi Quran, Translated Quran, Bookmarks, Themes & Settings right here.'
+        },
+        {
+          sel: '#cardOpenMariful', waitClick: true, delay: 460,
+          bnT: 'মারেফুল কোরআন খুলুন',
+          bnD: 'চলুন প্রথমে তাফসীরে মারেফুল কোরআনের ভেতরের ফিচারগুলো দেখি—এই কার্ডে ট্যাপ করুন।',
+          enT: 'Open Maariful Quran',
+          enD: 'Tap this card to explore the tools inside Tafseer Maariful Quran.'
+        },
+        {
+          sel: '#readerView', fullBox: true,
+          prepare: () => { if (!document.getElementById('readerView')?.classList.contains('active') && typeof openReaderAt === 'function') openReaderAt(1); },
+          bnT: 'তাফসীরে মারেফুল কোরআন',
+          bnD: 'হযরত মাওলানা মুফতী মুহাম্মদ শাফী’ (রহঃ) রচিত মূল তাফসীরে মারেফুল কোরআন (৪৪৩ পৃষ্ঠা)। এখানে আরবি আয়াত, অনুবাদ ও বিস্তারিত তাফসীর পড়তে পারবেন।',
+          enT: 'Tafseer Maariful Quran',
+          enD: 'Mufti Muhammad Shafi (R.A.) — 443 pages with Arabic verses, translation & detailed tafseer.'
+        },
+        {
+          sel: '#drawerPanel',
+          prepare: () => { if (!document.getElementById('drawerPanel')?.classList.contains('open')) document.getElementById('btnOpenDrawer')?.click(); },
+          bnT: 'সূচিপত্র ও বিষয়',
+          bnD: 'এখান থেকে সূরা বা বিষয় সিলেক্ট করে সরাসরি সেই পৃষ্ঠায় যেতে পারবেন। “পরবর্তী” চাপলে সূচিপত্র অটোমেটিক বন্ধ হয়ে যাবে!',
+          enT: 'Index & Topics',
+          enD: 'Pick any Surah or topic to jump straight there. Pressing Next will automatically close this drawer!'
+        },
+        {
+          sel: '#btnToggleBookmark', afterClickText: true,
+          prepare: closeDrawerClean,
+          bnT: 'বুকমার্ক করুন',
+          bnD: 'এই বাটনের মাধ্যমে যেকোনো পৃষ্ঠা বুকমার্ক করতে পারবেন। একবার ক্লিক করে দেখুন!',
+          bnDone: 'মাশাআল্লাহ! এই বুকমার্কটি হোম পেজে গেলেই পেয়ে যাবেন।',
+          enT: 'Bookmark Page',
+          enD: 'Save this page with one tap. Try clicking it!',
+          enDone: 'Great! You can find this saved bookmark on the Home screen.'
+        },
+        {
+          sel: '#highlightToolbar',
+          prepare: () => {
+            const tb = document.getElementById('highlightToolbar');
+            if (tb && getComputedStyle(tb).display === 'none') document.getElementById('btnToggleHighlight')?.click();
+          },
+          bnT: 'হাইলাইট রঙ ও কন্ট্রোল',
+          bnD: 'এখান থেকে রঙ বেছে নিয়ে পৃষ্ঠায় দাগ দিতে পারবেন, “মুছুন” দিয়ে দাগ মুছতে পারবেন, আর কাজ শেষে “শেষ” চাপবেন।',
+          enT: 'Highlight Colors',
+          enD: 'Pick a color to highlight lines, tap Clear to remove marks, and Done when finished.'
+        },
+        {
+          sel: '#btnOpenPageNote',
+          prepare: () => { document.getElementById('btnDoneHighlight')?.click(); },
+          bnT: 'পৃষ্ঠায় নোট লিখুন',
+          bnD: 'এই বাটন দিয়ে যেকোনো পৃষ্ঠায় আপনার ব্যক্তিগত নোট লিখে সেভ করতে পারবেন—বুকমার্কের মতোই নোটটি হোম পেজের নোটস তালিকায় থাকবে।',
+          enT: 'Page Notes',
+          enD: 'Write and save personal notes on any page—they stay accessible from Home.'
+        },
+        {
+          sel: '#btnToggleSearch',
+          prepare: () => { if (typeof closeAllOverlays === 'function') closeAllOverlays(); },
+          bnT: 'দ্রুত খুঁজুন (সার্চ)',
+          bnD: 'এখানে ক্লিক করে পৃষ্ঠা নম্বর বা বিষয় লিখে মুহূর্তেই কাঙ্ক্ষিত অংশে যেতে পারবেন।',
+          enT: 'Quick Search',
+          enD: 'Type a page number or topic here to jump straight to it.'
+        },
+        {
+          sel: '#cardHafeziQuran',
+          prepare: () => {
+            document.getElementById('readerView')?.classList.remove('active');
+            resetScroll();
+          },
+          bnT: 'হাফেজি কোরআন (৬১২ পৃষ্ঠা)',
+          bnD: 'পরিষ্কার এইচডি হাফেজি কোরআন! ভেতরে দুই আঙুলে পিঞ্চ করে জুম, পাতা উল্টিয়ে পড়া এবং উপরের ৩-ডটে নোট ও মার্ক পাবেন।',
+          enT: 'Hafezi Quran (612 Pages)',
+          enD: 'HD Hafezi pages with 2-finger pinch zoom, smooth page flipping & a 3-dot menu for notes and bookmarks.'
+        },
+        {
+          sel: '#cardTranslatedQuran',
+          bnT: 'সহজ অনুবাদ কোরআন (১১৪ সূরা)',
+          bnD: 'এখানে ইন্দো-পাক ও মাদানি মুসহাফ, বাংলা + ইংরেজি অনুবাদ ও শব্দে শব্দে অর্থ পাবেন। দুইভাবে পড়তে পারবেন—শুনুন ও পড়ুন (তেলাওয়াত + লাইভ হাইলাইট) এবং শুধু পড়ুন (নিরব অটো-স্ক্রল)!',
+          enT: 'Translated Quran (114 Surahs)',
+          enD: 'IndoPak & Madani scripts, Bangla + English, word-by-word meanings, 5 Qaris & two modes: Listen & Read or Read Only auto-scroll!'
+        },
+        {
+          sel: '#cardBookmarks',
+          bnT: 'বুকমার্ক, হাইলাইট ও নোটস',
+          bnD: 'আপনার সেভ করা সব বুকমার্ক, হাইলাইট করা পৃষ্ঠা ও নোট এখানে এক জায়গায় সাজানো থাকবে।',
+          enT: 'Bookmarks, Highlights & Notes',
+          enD: 'All your saved bookmarks, highlights, and notes stay neatly organized right here.'
+        },
+        {
+          sel: '#qaLastRead',
+          bnT: 'থিম ও রঙ পরিবর্তন',
+          bnD: 'এক ট্যাপেই অ্যাপের রঙ (সবুজ, গোলাপি, বেগুনি, নীল, হলুদ) ও ডার্ক/লাইট মোড বদলাতে পারবেন।',
+          enT: 'Themes & Colors',
+          enD: 'Switch between Emerald, Rose, Purple, Blue, Gold & Dark/Light mode in one tap.'
+        },
+        {
+          sel: '#qaSettings',
+          bnT: 'ভাষা ও সেটিংস',
+          bnD: 'এখান থেকে পুরো অ্যাপের ভাষা বাংলা বা ইংরেজি করতে এবং অন্যান্য সেটিংস সাজাতে পারবেন।',
+          enT: 'Language & Settings',
+          enD: 'Switch the full app interface between Bangla and English anytime.'
+        },
+        {
+          sel: '#aiOrbBtn',
+          bnT: 'আপনার স্মার্ট এআই সহকারী',
+          bnD: 'ব্যাস, সব শেষ! আমি সবসময় আপনার পাশেই আছি—ড্র্যাগ করে যেকোনো পাশে রাখতে পারবেন ও যেকোনো সূরা খুলতে বা কথা বলতে ট্যাপ করুন।',
+          enT: 'Your Smart AI Assistant',
+          enD: 'All set! Drag me to either side—tap anytime to chat or control Surahs, fonts & themes.'
+        }
+      ];
+
+      function updateGeometry() {
+        if (!tourActive) { hideOverlayHard(); return; }
+        const vw = window.innerWidth, vh = window.innerHeight;
+        if (activeEl) {
+          const r = activeEl.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            const pad = STEPS[stepIdx]?.fullBox ? 0 : 5;
+            const l = Math.max(0, r.left - pad);
+            const t = Math.max(0, r.top - pad);
+            const ri = Math.min(vw, r.right + pad);
+            const b = Math.min(vh, r.bottom + pad);
+            dTop.style.cssText = `display:block;top:0;left:0;width:${vw}px;height:${t}px;`;
+            dBot.style.cssText = `display:block;top:${b}px;left:0;width:${vw}px;height:${Math.max(0, vh - b)}px;`;
+            dLeft.style.cssText = `display:block;top:${t}px;left:0;width:${l}px;height:${Math.max(0, b - t)}px;`;
+            dRight.style.cssText = `display:block;top:${t}px;left:${ri}px;width:${Math.max(0, vw - ri)}px;height:${Math.max(0, b - t)}px;`;
+            ring.style.display = 'block';
+            ring.style.left = l + 'px'; ring.style.top = t + 'px';
+            ring.style.width = Math.max(0, ri - l) + 'px'; ring.style.height = Math.max(0, b - t) + 'px';
+
+            card.style.display = 'block';
+            const cW = card.offsetWidth || 300;
+            const cH = card.offsetHeight || 150;
+            const cLeft = Math.max(12, Math.min(vw - cW - 12, (l + ri) / 2 - cW / 2));
+            let cTop = STEPS[stepIdx]?.fullBox ? Math.max(18, vh - cH - 22) : b + 14;
+            if (!STEPS[stepIdx]?.fullBox && cTop + cH > vh - 14) cTop = Math.max(14, t - cH - 14);
+            card.style.left = cLeft + 'px'; card.style.top = cTop + 'px';
+          }
+        }
+        trackRaf = requestAnimationFrame(updateGeometry);
+      }
+
+      function clearStepListeners() {
+        if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+      }
+
+      function finishTour() {
+        tourActive = false;
+        allowFreePage = false;
+        clearStepListeners();
+        if (trackRaf) { cancelAnimationFrame(trackRaf); trackRaf = null; }
+        activeEl = null;
+        document.body.classList.remove('tour-active');
+        hideOverlayHard();
+        welcomeModal?.classList.remove('open');
+        confirmModal?.classList.remove('open');
+        closeDrawerClean();
+        if (typeof closeAllOverlays === 'function') closeAllOverlays();
+        document.getElementById('readerView')?.classList.remove('active');
+        document.getElementById('hafeziQuranView')?.classList.remove('active');
+        document.getElementById('translatedQuranView')?.classList.remove('active');
+        resetScroll();
+        try { localStorage.setItem(LS_TOUR, '1'); } catch (_) {}
+        if (window.aiSaySweet) setTimeout(() => window.aiSaySweet('home'), 300);
+      }
+
+      function showStep(i) {
+        clearStepListeners();
+        if (i >= STEPS.length) { finishTour(); return; }
+        stepIdx = i;
+        const st = STEPS[stepIdx];
+        if (typeof st.prepare === 'function') { try { st.prepare(); } catch (_) {} }
+
+        const en = isEn();
+        pill.textContent = en ? `Step ${stepIdx + 1} / ${STEPS.length}` : `ধাপ ${bn(stepIdx + 1)} / ${bn(STEPS.length)}`;
+        cTitle.textContent = en ? st.enT : st.bnT;
+        cText.textContent = en ? st.enD : st.bnD;
+        cHint.textContent = st.waitClick
+          ? (en ? '👆 Tap the highlighted button' : '👆 হাইলাইট করা বাটনে ট্যাপ করুন')
+          : (en ? '🔒 Guided mode' : '🔒 গাইডেড মোড');
+        btnNext.textContent = (stepIdx === STEPS.length - 1) ? (en ? 'Finish ✓' : 'শেষ করুন ✓') : (en ? 'Next →' : 'পরবর্তী →');
+        btnSkip.textContent = en ? 'Skip step' : 'এই ধাপ স্কিপ';
+
+        setTimeout(() => {
+          const el = document.querySelector(st.sel);
+          if (!el) { showStep(stepIdx + 1); return; }
+          activeEl = el;
+          if (st.waitClick) {
+            const onTap = () => {
+              clearStepListeners();
+              setTimeout(() => { if (tourActive) showStep(stepIdx + 1); }, st.delay || 380);
+            };
+            el.addEventListener('click', onTap, { once: true });
+            activeCleanup = () => el.removeEventListener('click', onTap);
+          } else if (st.afterClickText) {
+            const onTap = () => {
+              cText.textContent = isEn() ? (st.enDone || st.enD) : (st.bnDone || st.bnD);
+              cHint.textContent = isEn() ? '✅ Done! Tap Next' : '✅ হয়ে গেছে! এবার “পরবর্তী” চাপুন';
+            };
+            el.addEventListener('click', onTap, { once: true });
+            activeCleanup = () => el.removeEventListener('click', onTap);
+          }
+        }, 280);
+      }
+
+      function startTour() {
+        welcomeModal?.classList.remove('open');
+        tourActive = true;
+        document.body.classList.add('tour-active');
+        resetScroll();
+        if (trackRaf) cancelAnimationFrame(trackRaf);
+        trackRaf = requestAnimationFrame(updateGeometry);
+        showStep(0);
+      }
+      window.startMqTutorial = startTour;
+      window.finishMqTutorial = finishTour;
+
+      function showWelcome() {
+        if (!localStorage.getItem('mq_lang') && typeof window.applyLanguage === 'function') {
+          window.applyLanguage('bn', true);
+        }
+        syncWelcomeLangUI();
+        welcomeModal?.classList.add('open');
+      }
+      window.showMqTourWelcome = showWelcome;
+
+      document.getElementById('tourStartBtn')?.addEventListener('click', startTour);
+      document.getElementById('tourSkipAllInitBtn')?.addEventListener('click', finishTour);
+      btnNext?.addEventListener('click', () => showStep(stepIdx + 1));
+      btnSkip?.addEventListener('click', () => showStep(stepIdx + 1));
+      btnClose?.addEventListener('click', () => {
+        const en = isEn();
+        document.getElementById('tourConfirmTitle').textContent = en ? 'End the tutorial?' : 'আপনি কি টিউটোরিয়াল শেষ করতে চান?';
+        document.getElementById('tourConfirmYes').textContent = en ? 'Yes, End Tour' : 'হ্যাঁ, শেষ করুন';
+        document.getElementById('tourConfirmNo').textContent = en ? 'No, Continue' : 'না, চালিয়ে যান';
+        confirmModal?.classList.add('open');
+      });
+      document.getElementById('tourConfirmYes')?.addEventListener('click', finishTour);
+      document.getElementById('tourConfirmNo')?.addEventListener('click', () => confirmModal?.classList.remove('open'));
+
+      function checkOnce() {
+        try { if (localStorage.getItem(LS_TOUR) === '1') return; } catch (_) {}
+        const sp = document.getElementById('splashScreen');
+        const wm = document.getElementById('welcomeNameModal');
+        const spVis = sp && sp.style.display !== 'none' && !sp.classList.contains('hide');
+        const wmVis = wm && !wm.classList.contains('hidden');
+        if (spVis || wmVis) { setTimeout(checkOnce, 700); return; }
+        setTimeout(showWelcome, 450);
+      }
+      setTimeout(checkOnce, 1800);
+    })();
+  </script>
+  </div>
 
 </body>
 </html>
