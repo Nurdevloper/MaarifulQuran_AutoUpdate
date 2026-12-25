@@ -1,0 +1,24 @@
+{
+  "name": "মারিফুল কোরআন",
+  "short_name": "মারিফুল কোরআন",
+  "description": "তাফসীরে মারেফুল কোরআন বাংলা — অফলাইন ও লাইভ ডিজিটাল রিডার",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#154632",
+  "theme_color": "#154632",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
